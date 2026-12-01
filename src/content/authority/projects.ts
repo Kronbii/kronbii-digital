@@ -848,6 +848,95 @@ export const projects: ProjectRecord[] = [
     ],
   },
   {
+    slug: 'satellite-image-super-resolution',
+    state: 'ready',
+    title: 'Satellite image super-resolution',
+    metaTitle:
+      'Satellite image super-resolution for CNRS-L, in progress',
+    metaDescription:
+      'A super-resolution system I’m building for the satellite imagery CNRS-L works with, so its analysts can zoom in and label buildings and small objects. It starts from a benchmark on public satellite imagery that anyone can rebuild.',
+    summary:
+      'A super-resolution system I’m building for the satellite imagery CNRS-L works with, so its analysts can zoom in and label buildings and small objects. It starts from a benchmark on public satellite imagery that anyone can rebuild. It’s in progress, with no results yet.',
+    role: 'I’m building it for CNRS-L, where I work in research and development.',
+    form: 'diagram',
+    schemaType: 'CreativeWork',
+    hero: {
+      kind: 'diagram',
+      diagramId: 'satellite-benchmark',
+      caption:
+        'The plan: a benchmark on public satellite imagery first, where IMDN, as it comes and fine-tuned, is measured against bicubic enlargement; then stronger methods and combinations of them, until the system is robust enough for analysts to rely on.',
+      alt: 'Diagram of the satellite super-resolution work: public satellite imagery feeds a benchmark where bicubic enlargement, IMDN as it comes from RGB training, and IMDN fine-tuned on satellite imagery are compared the same way; below, stronger methods, combinations of methods, and the goal, images analysts can label.',
+    },
+    answer: {
+      what: 'A super-resolution system for satellite imagery: it enlarges a scene so an analyst can zoom in and label what’s in it.',
+      problem:
+        'CNRS-L’s analysts need to zoom into satellite imagery far enough to label buildings and small objects. Enlarging an image by plain interpolation only makes it blurrier, and the tool has to be dependable enough for daily work, not just a demo.',
+      how: 'First I measure where things stand. On a benchmark built from public satellite imagery, I compare bicubic enlargement with IMDN, the network from my thermal super-resolution project, both as it comes from RGB training and fine-tuned on satellite imagery. Then I try stronger super-resolution methods, and combinations of them, until the system is robust.',
+      role: 'I’m building it for CNRS-L. I started in December 2026.',
+    },
+    stages: [
+      {
+        step: '01',
+        title: 'Benchmark',
+        detail:
+          'A benchmark built from public satellite imagery that anyone can rebuild, so every method is scored on the same images, the same way.',
+      },
+      {
+        step: '02',
+        title: 'Baseline',
+        detail:
+          'IMDN, the network from my thermal super-resolution project, measured against bicubic enlargement: once as it comes from RGB training, once fine-tuned on satellite imagery.',
+      },
+      {
+        step: '03',
+        title: 'Explore',
+        detail:
+          'Stronger super-resolution methods, and combinations of them, tried on the same benchmark.',
+      },
+      {
+        step: '04',
+        title: 'Ship',
+        detail:
+          'A tool CNRS-L’s analysts can rely on when they zoom in to label buildings and small objects.',
+      },
+    ],
+    measurements: [
+      {
+        label: 'Status',
+        value: 'In progress',
+        context: 'since December 2026, no results yet',
+      },
+    ],
+    limits: [
+      'It has just started, so there are no results yet. The benchmark’s results and images will go here once they exist.',
+      'A super-resolved image can show detail that was never in the original. For labeling, that matters more than looking sharp, so the comparison can’t stop at how the images look.',
+    ],
+    sources: [
+      {
+        label: 'CNRS-L, the National Council for Scientific Research, Lebanon',
+        href: 'https://www.cnrs.edu.lb/',
+        kind: 'institution',
+      },
+      {
+        label: 'IMDN: Lightweight Image Super-Resolution with Information Multi-distillation Network',
+        href: 'https://arxiv.org/abs/1909.11856',
+        kind: 'article',
+        note: 'The network I start from, the same one behind my thermal super-resolution project.',
+      },
+    ],
+    articleSlug: '',
+    topics: ['computer-vision', 'applied-ai'],
+    keywords: [
+      'satellite image super-resolution',
+      'super-resolution',
+      'satellite imagery',
+      'remote sensing',
+      'IMDN',
+      'CNRS-L',
+      'benchmark',
+    ],
+  },
+  {
     slug: 'pid-light-tracking-robot',
     state: 'ready',
     title: 'PID light tracker',

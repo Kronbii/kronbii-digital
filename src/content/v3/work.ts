@@ -101,6 +101,13 @@ export const plain: Record<string, PlainWork> = {
       alt: 'A low-resolution thermal street scene beside the same frame upscaled three times.',
     },
   },
+  'satellite-image-super-resolution': {
+    kind: 'AI · satellite imagery',
+    line: 'A system to enlarge satellite images so analysts at CNRS-L can zoom in and label buildings and small objects.',
+    proof: 'In progress since December 2026',
+    part: 'Building it for CNRS-L',
+    field: 'vision',
+  },
   'posture-aware-classroom-desk': {
     kind: 'Robotics · product',
     line: 'A desk that sees how you sit and adjusts its own height and tilt, with instant light feedback and a dashboard of longer-term patterns.',
