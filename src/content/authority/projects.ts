@@ -848,6 +848,154 @@ export const projects: ProjectRecord[] = [
     ],
   },
   {
+    slug: 'satellite-image-super-resolution',
+    state: 'ready',
+    title: 'Satellite image super-resolution',
+    metaTitle:
+      'Satellite image super-resolution for CNRS-L, trained on real sensor pairs',
+    metaDescription:
+      'A small IMDN network I trained on the satellite’s own band pairs for CNRS-L: ahead of bicubic on all 44 real test tiles at ×4 and ×10, and ahead of the HAT transformer at ×4 at about 1/130th of its runtime.',
+    summary:
+      'A super-resolution system I’m building for the satellite imagery CNRS-L works with, so its analysts can zoom in and label buildings and small objects. Trained on the satellite’s own low-resolution bands rather than on simulated blur, a small IMDN network comes out closer to the real 0.5 m image than bicubic on all 44 test tiles, at ×4 and at ×10. At ×4 it’s also ahead of HAT, a much larger transformer, and runs about 130 times faster.',
+    role: 'I’m building it for CNRS-L, where I work in research and development.',
+    form: 'artifact',
+    schemaType: 'CreativeWork',
+    hero: {
+      kind: 'image',
+      media: {
+        src: '/images/authority/satellite-super-resolution/compare-x4.webp',
+        alt: 'Five versions of two 100 m satellite crops, a storage tank with a pipeline and a group of buildings and sheds: the satellite’s own 2 m input, bicubic, HAT, my IMDN tuned on real pairs, and the 0.5 m reference.',
+        caption:
+          '×4, from 2 m to 0.5 m. Left to right: the satellite’s own input, bicubic, HAT, my IMDN tuned on real pairs, and the 0.5 m reference; a storage tank above, buildings and sheds below. Imagery: Maxar Technologies, Maxar Open Data Program, CC BY-NC 4.0; cropped, resampled and super-resolved.',
+        step: 'Compare',
+      },
+    },
+    answer: {
+      what: 'A super-resolution system for satellite imagery: it enlarges a scene so an analyst can zoom in and label what’s in it, and it tries to stay faithful to the scene rather than invent detail.',
+      problem:
+        'CNRS-L’s analysts need to zoom into satellite imagery far enough to label buildings and small objects. Plain interpolation only makes the picture blurrier. The usual fix, a network trained on images blurred by a simulated sensor, didn’t survive real satellite data: on the satellite’s own bands it did worse than bicubic.',
+      how: 'I trained on the real thing. From Maxar’s open satellite imagery I built pairs where the low-resolution input is the satellite’s own colour bands, recorded at the same moment as the 0.5 m image, not a blurred copy of it: 467 training tiles, mixed half-and-half with random blur and noise. A small IMDN network, the one from my thermal super-resolution project, learns from those pairs at ×4 and at ×10.',
+      role: 'I’m building it for CNRS-L. I started in December 2026.',
+    },
+    stages: [
+      {
+        step: '01',
+        title: 'Benchmark',
+        detail:
+          '44 test tiles, 1000 × 1000 pixels at 0.5 m, from the Maxar Open Data Program: the Libya floods and the Morocco earthquake, both in September 2023, shot by GeoEye-1, WorldView-3 and WorldView-4. Each holds at least 20 buildings, picked with Microsoft’s building footprints, and no training tile comes from these places.',
+      },
+      {
+        step: '02',
+        title: 'Input',
+        detail:
+          'The low-resolution input is the satellite’s own multispectral bands, natively 1.3–1.7 m, resampled to 2 m for ×4 and to 5 m for ×10. The reference is Maxar’s pan-sharpened 0.5 m colour image.',
+      },
+      {
+        step: '03',
+        title: 'Simulate',
+        detail:
+          'The usual approach first: IMDN fine-tuned on a simulated sensor blur. It gained 2.47 dB on simulated inputs, then scored 1.33 dB below bicubic at ×4 and 2.91 dB below at ×10 on real ones, over-sharpening into halos.',
+      },
+      {
+        step: '04',
+        title: 'Retrain',
+        detail:
+          '467 training tiles of real input and target pairs from the satellite’s own bands, mixed half-and-half with random blur and noise. The model still keeps a 2.15 dB gain at ×4 on simulated inputs.',
+      },
+      {
+        step: '05',
+        title: 'Compare',
+        detail:
+          'Against bicubic, IMDN off the shelf and HAT, a state-of-the-art transformer, on the same 44 tiles. Every gain is a per-tile difference from bicubic, averaged, with a 95% confidence interval.',
+      },
+    ],
+    measurements: [
+      {
+        label: '×4 on real input',
+        value: '+0.73 dB',
+        context: 'PSNR over bicubic (±0.12), ahead on 44 of 44 test tiles',
+      },
+      {
+        label: '×10 on real input',
+        value: '+0.56 dB',
+        context: 'PSNR over bicubic (±0.07), ahead on 44 of 44 tiles',
+      },
+      {
+        label: 'Against HAT, ×4',
+        value: '+0.37 dB',
+        context: 'ahead on 34 of 44 tiles; LPIPS 0.405 to HAT’s 0.447',
+      },
+      {
+        label: 'Speed, ×4',
+        value: '19 ms',
+        context: 'per 1000 × 1000 output, to HAT’s 2.5 s; fp16 on an RTX 5050 laptop GPU',
+      },
+      {
+        label: 'Parameters',
+        value: '0.72M',
+        context: 'at ×4 (0.86M at ×10), to HAT’s 20.8M',
+      },
+    ],
+    limits: [
+      'At ×10 the output is faithful but soft. It doesn’t bring back individual buildings, and I haven’t found open work that does at ×10 from real input.',
+      'At ×10 HAT looks sharper and scores better on LPIPS, a perceptual measure (0.558 to my 0.632), but it invents structure, like stripes on roofs that aren’t there. For labeling, faithful matters more than sharp.',
+      'Most of the blur at 5 m comes from averaging the bands over an area, so ×10 is only partly real sensor blur. At ×4 the blur is the sensor’s own.',
+      'These are image measures, PSNR and LPIPS, on one benchmark of 44 tiles from two regions. There’s no building-detection result yet, and it hasn’t been tested on CNRS-L’s own imagery; which sensor that will come from is still open.',
+    ],
+    media: [
+      {
+        src: '/images/authority/satellite-super-resolution/compare-x10.webp',
+        alt: 'The same two satellite crops at ×10: the satellite’s own 5 m input, bicubic, HAT with sharp but invented roof stripes, my IMDN soft but faithful, and the 0.5 m reference.',
+        caption:
+          '×10, from 5 m to 0.5 m, on the same ground. HAT looks sharper but invents structure, like the stripes on the roofs below; mine stays faithful to the scene but soft. Imagery: Maxar Technologies, Maxar Open Data Program, CC BY-NC 4.0; cropped, resampled and super-resolved.',
+        step: 'Compare',
+      },
+    ],
+    sources: [
+      {
+        label: 'CNRS-L, the National Council for Scientific Research, Lebanon',
+        href: 'https://www.cnrs.edu.lb/',
+        kind: 'institution',
+      },
+      {
+        label: 'Maxar Open Data Program',
+        href: 'https://registry.opendata.aws/maxar-open-data/',
+        kind: 'listing',
+        note: 'The satellite imagery the benchmark and the pictures here come from, under CC BY-NC 4.0.',
+      },
+      {
+        label: 'Microsoft Global ML Building Footprints',
+        href: 'https://github.com/microsoft/GlobalMLBuildingFootprints',
+        kind: 'listing',
+        note: 'Used to pick test tiles with at least 20 buildings; not shown in any picture.',
+      },
+      {
+        label: 'IMDN: Lightweight Image Super-Resolution with Information Multi-distillation Network',
+        href: 'https://arxiv.org/abs/1909.11856',
+        kind: 'article',
+        note: 'The network I start from, the same one behind my thermal super-resolution project.',
+      },
+      {
+        label: 'HAT: Activating More Pixels in Image Super-Resolution Transformer',
+        href: 'https://arxiv.org/abs/2205.04437',
+        kind: 'article',
+        note: 'The state-of-the-art transformer I compare against, off the shelf.',
+      },
+    ],
+    articleSlug: '',
+    topics: ['computer-vision', 'applied-ai'],
+    keywords: [
+      'satellite image super-resolution',
+      'super-resolution',
+      'satellite imagery',
+      'remote sensing',
+      'IMDN',
+      'HAT',
+      'Maxar Open Data',
+      'CNRS-L',
+    ],
+  },
+  {
     slug: 'pid-light-tracking-robot',
     state: 'ready',
     title: 'PID light tracker',

@@ -101,6 +101,17 @@ export const plain: Record<string, PlainWork> = {
       alt: 'A low-resolution thermal street scene beside the same frame upscaled three times.',
     },
   },
+  'satellite-image-super-resolution': {
+    kind: 'AI · satellite imagery',
+    line: 'Enlarges satellite images for CNRS-L’s analysts, trained on the satellite’s own low-resolution bands instead of simulated blur.',
+    proof: 'Ahead of bicubic on all 44 real test tiles, at ×4 and ×10',
+    part: 'Building it for CNRS-L',
+    field: 'vision',
+    image: {
+      src: '/images/authority/satellite-super-resolution/plate.webp',
+      alt: 'One patch of buildings and sheds split down the middle: blocky on the left in the satellite’s own 2 m colour bands, enlarged four times by my network on the right.',
+    },
+  },
   'posture-aware-classroom-desk': {
     kind: 'Robotics · product',
     line: 'A desk that sees how you sit and adjusts its own height and tilt, with instant light feedback and a dashboard of longer-term patterns.',

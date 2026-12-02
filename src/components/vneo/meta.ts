@@ -24,6 +24,8 @@ const OG_CROP: Record<string, string> = {
     '/images/authority/thermal-super-resolution/og.jpg',
   '/images/authority/thermal-super-resolution/x3-showcase.webp':
     '/images/authority/thermal-super-resolution/og-x3.jpg',
+  '/images/authority/satellite-super-resolution/compare-x4.webp':
+    '/images/authority/satellite-super-resolution/og.jpg',
 }
 
 /** The image a page shares, with its size wherever it is known. */
