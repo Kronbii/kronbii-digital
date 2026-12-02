@@ -34,8 +34,8 @@ thermal-super-resolution/x3-showcase.png
   source:   https://github.com/Kronbii/thermal-super-resolution/blob/main/results/showcase/_x3_showcase.png
 satellite-super-resolution/compare-x4.webp, compare-x10.webp, plate.webp, og.jpg
   source:   Rami's satellite super-resolution benchmark (its repository is not public yet): the
-            comparison figures and 200 x 200 panels it exports; plate.webp splits one x4 panel down the
-            middle, input on the left, output on the right, og.jpg pads the x4 figure to 1200 x 630
+            comparison figures and 200 x 200 panels it exports; plate.webp splits a 400 x 400 x4 pair (200 m
+            across) down the middle, input on the left, output on the right, og.jpg pads the x4 figure to 1200 x 630
   imagery:  Maxar Technologies, Maxar Open Data Program, https://registry.opendata.aws/maxar-open-data/,
             CC BY-NC 4.0 (Libya floods, WorldView-3; cropped, resampled and super-resolved; no metadata)
 fine-crack/test-frame.png
