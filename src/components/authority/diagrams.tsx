@@ -148,25 +148,6 @@ function postureLoop() {
   )
 }
 
-function satelliteBenchmark() {
-  return (
-    <div className={styles.diagram}>
-      <div className={styles.diagramRow}>
-        <Node title="Public satellite imagery" detail="A benchmark anyone can rebuild, from openly available scenes." />
-        <Arrow />
-        <Node title="The starting point" detail="Bicubic enlargement, IMDN as it comes from RGB training, and IMDN fine-tuned on satellite imagery." />
-        <Arrow />
-        <Node title="Compare" detail="Every method scored on the same images, the same way." />
-      </div>
-      <div className={styles.diagramRowThree} style={{ marginTop: '1rem' }}>
-        <Node title="Stronger methods" detail="Newer super-resolution networks, tried on the same benchmark." />
-        <Node title="Combinations" detail="Methods combined until the system is robust." />
-        <Node title="For analysts" detail="Enlarged images they can zoom into and label." />
-      </div>
-    </div>
-  )
-}
-
 function uavFod() {
   return (
     <div className={styles.diagram}>
@@ -471,7 +452,6 @@ const RENDERERS: Record<string, () => JSX.Element> = {
   'sign-translation': signTranslation,
   'posture-loop': postureLoop,
   'uav-fod': uavFod,
-  'satellite-benchmark': satelliteBenchmark,
   'fpv-stack': fpvStack,
   'emotion-pipeline': emotionPipeline,
 }

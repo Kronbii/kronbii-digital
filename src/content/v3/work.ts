@@ -103,10 +103,14 @@ export const plain: Record<string, PlainWork> = {
   },
   'satellite-image-super-resolution': {
     kind: 'AI · satellite imagery',
-    line: 'A system to enlarge satellite images so analysts at CNRS-L can zoom in and label buildings and small objects.',
-    proof: 'In progress since December 2026',
+    line: 'Enlarges satellite images for CNRS-L’s analysts, trained on the satellite’s own low-resolution bands instead of simulated blur.',
+    proof: 'Ahead of bicubic on all 44 real test tiles, at ×4 and ×10',
     part: 'Building it for CNRS-L',
     field: 'vision',
+    image: {
+      src: '/images/authority/satellite-super-resolution/plate.webp',
+      alt: 'One patch of buildings and sheds split down the middle: blocky on the left in the satellite’s own 2 m colour bands, enlarged four times by my network on the right.',
+    },
   },
   'posture-aware-classroom-desk': {
     kind: 'Robotics · product',
