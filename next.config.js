@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // `next dev` only: let a phone, iPad or Mac on the same network (or on Tailscale)
+  // open the dev server by this laptop's address; without it Next refuses the
+  // dev scripts to them and the page loads with none of its motion
+  allowedDevOrigins: ['192.168.0.236', '100.81.4.28'],
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
