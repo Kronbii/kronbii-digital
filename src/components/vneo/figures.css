@@ -43,8 +43,10 @@
 }
 @container (min-width: 600px) {
   [data-vneo] .vn-diagram-plate > figure > div > div:has(> span) {
-    grid-template-columns:
-      minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+        0,
+        1fr
+      );
   }
   [data-vneo] .vn-diagram-plate > figure > div > div:not(:has(> span)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -145,7 +147,7 @@
   margin: 0;
 }
 [data-vneo] .vn-article-hero {
-  margin-top: clamp(28px, 5vh, 44px);
+  margin-top: clamp(28px, calc(5 * var(--vh, 1vh)), 44px);
 }
 [data-vneo] .vn-article-figure {
   margin: 1.8em 0;
@@ -156,7 +158,7 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: min(72svh, 680px);
+  max-height: min(calc(72 * var(--svh, 1svh)), 680px);
   border-radius: 20px;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--hair);
@@ -207,7 +209,7 @@
 [data-vneo] .vn-case-video video {
   display: block;
   width: 100%;
-  max-height: 72svh;
+  max-height: calc(72 * var(--svh, 1svh));
   object-fit: contain;
   border-radius: 26px;
   background: #121614;
@@ -251,7 +253,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 72vh;
+  max-height: calc(72 * var(--vh, 1vh));
   object-fit: contain;
   border-radius: 18px;
   box-shadow: 0 0 0 1px var(--hair);

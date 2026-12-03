@@ -26,11 +26,21 @@ const MAX_TEXT = 2.9
 const MAX_IMG = 2.6
 const CONTROLS =
   'a, button, input, select, textarea, label, summary, canvas, [role="button"], [role="slider"], [data-lock]'
+/** The shortest gaps, in ms, between two fringes for type and for photographs (about 30 and 60 a second, whatever the screen's refresh rate). */
+const TYPE_GAP = 30
+const IMG_GAP = 15
 
 export function Lens() {
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = matchMedia('(pointer: fine)').matches
+    // Chrome (and every browser built on it) repaints a block of type from
+    // scratch for each new fringe, on the threads that also paint the page
+    // coming into view, so a fringe that breathes with the scroll makes the
+    // scroll itself stutter and flicker; there, type keeps a still fringe
+    // while the page moves (only its place in the frame changes it) and the
+    // photographs alone breathe. Safari draws it without cost and keeps both.
+    const blink = 'userAgentData' in navigator
 
     let els: HTMLElement[] = []
     let stale = true
@@ -83,7 +93,8 @@ export function Lens() {
     let lastY = sy
     let raf = 0
     let last = 0
-    let turn = 0
+    let lastType = -1e9
+    let lastImg = -1e9
     let busy = false
     const root = document.documentElement
     const prev = new WeakMap<HTMLElement, number>()
@@ -116,20 +127,35 @@ export function Lens() {
         (holdGoal - hold) * (1 - Math.exp(-dt * (holdGoal > hold ? 2.6 : 6)))
 
       // every fringe change repaints big display type, so type takes a new fringe
-      // every other frame while the lens moves (the eye can't tell 30 steps a
-      // second from 60 in a shift of a pixel or two), and while the page scrolls
+      // about 30 times a second while the lens moves (the eye can't tell 30 steps
+      // a second from 60 in a shift of a pixel or two), and while the page scrolls
       // it also drops to its outer pair of shadows (vneo.css); photographs only
-      // move their layers, so they keep every frame
-      const moving = Math.abs(vy) > 60
+      // move their layers, so they take one about 60 times a second. Both go by
+      // the clock, not by the frame: a 120 Hz screen would otherwise do it twice
+      // (in Chrome, type barely changes while the page scrolls, so it keeps all four)
+      const moving = !blink && Math.abs(vy) > 60
       if (moving !== busy) {
         busy = moving
         if (busy) root.dataset.lensBusy = ''
         else delete root.dataset.lensBusy
       }
-      turn = (turn + 1) % 2
+      const settling =
+        Math.abs(gx - axis.x) + Math.abs(gy - axis.y) > 0.4 ||
+        breath > 0.004 ||
+        Math.abs(vy) > 4 ||
+        Math.abs(hold - holdGoal) > 0.004 ||
+        hold > 0.004
+      // the last frame, once it settles, gives everything its final fringe
+      const doType = !settling || now - lastType >= TYPE_GAP
+      const doImg = !settling || now - lastImg >= IMG_GAP
+      if (doType) lastType = now
+      if (doImg) lastImg = now
 
       const dyn = GAIN * (1 + breath + hold * 4.5)
       const trail = GAIN * Math.max(-1, Math.min(1, vy / 2600)) * 2
+      // type's own fringe in Chrome: no breath and no trail from the scroll (see blink)
+      const dynType = blink ? GAIN * (1 + hold * 4.5) : dyn
+      const trailType = blink ? 0 : trail
       const half = Math.hypot(vw, vh) / 2
 
       for (let i = 0; i < els.length; i++) {
@@ -138,15 +164,17 @@ export function Lens() {
         const cy = b.y - y
         if (cy + b.h / 2 < -80 || cy - b.h / 2 > vh + 80 || b.w === 0) continue
         const img = b.img
-        if (turn && !img) continue
+        if (img ? !doImg : !doType) continue
         const w = b.k
         const max = img ? MAX_IMG : MAX_TEXT
+        const d = img ? dyn : dynType
+        const tr = img ? trail : trailType
         const dx = (b.x - axis.x) / half
         const dy = (cy - axis.y) / half
         // quarter-pixel steps: finer than the eye reads a fringe, and display
         // type only repaints when a step changes
-        const qx = Math.round(dx * max * dyn * w * 4)
-        const qy = Math.round((dy * max * dyn * w + trail * w) * 4)
+        const qx = Math.round(dx * max * d * w * 4)
+        const qy = Math.round((dy * max * d * w + tr * w) * 4)
         const key = qx * 100003 + qy
         if (prev.get(el) === key) continue
         prev.set(el, key)
@@ -154,15 +182,7 @@ export function Lens() {
         el.style.setProperty('--ly', String(qy / 4))
       }
 
-      const settling =
-        Math.abs(gx - axis.x) + Math.abs(gy - axis.y) > 0.4 ||
-        breath > 0.004 ||
-        Math.abs(vy) > 4 ||
-        Math.abs(hold - holdGoal) > 0.004 ||
-        hold > 0.004
-      // one more frame once it settles, so type takes its final fringe too
-      if ((settling || turn) && !document.hidden)
-        raf = requestAnimationFrame(frame)
+      if (settling && !document.hidden) raf = requestAnimationFrame(frame)
       else {
         last = 0
         if (busy) {

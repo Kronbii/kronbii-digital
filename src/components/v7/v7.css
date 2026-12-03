@@ -49,7 +49,7 @@
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
 
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh, 1svh));
   background: var(--bg);
   color: var(--ink);
   font-family: var(--f-display);
@@ -202,12 +202,13 @@ html:has([data-v7]) body {
 /* ---------- hero ---------- */
 [data-v7] .v7-hero {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh, 1svh));
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: clamp(32px, 5vw, 96px);
-  padding: clamp(96px, 14vh, 140px) var(--gutter) clamp(48px, 8vh, 80px);
+  padding: clamp(96px, calc(14 * var(--vh, 1vh)), 140px) var(--gutter)
+    clamp(48px, calc(8 * var(--vh, 1vh)), 80px);
 }
 [data-v7] .v7-name {
   display: flex;
@@ -226,7 +227,7 @@ html:has([data-v7]) body {
   color: var(--sage);
 }
 [data-v7] .v7-role {
-  margin-top: clamp(20px, 3.2vh, 32px);
+  margin-top: clamp(20px, calc(3.2 * var(--vh, 1vh)), 32px);
   font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   font-weight: 500;
   color: var(--ink2);
@@ -238,7 +239,7 @@ html:has([data-v7]) body {
   color: var(--ink3);
 }
 [data-v7] .v7-for {
-  margin-top: clamp(28px, 5vh, 52px);
+  margin-top: clamp(28px, calc(5 * var(--vh, 1vh)), 52px);
   font-weight: 600;
   font-size: clamp(2rem, 4.2vw, 3.75rem);
   line-height: 1.08;
@@ -256,7 +257,7 @@ html:has([data-v7]) body {
   font-size: 1.08em;
 }
 [data-v7] .v7-now {
-  margin-top: clamp(24px, 4vh, 40px);
+  margin-top: clamp(24px, calc(4 * var(--vh, 1vh)), 40px);
   max-width: 48ch;
   color: var(--ink2);
   font-size: 1rem;
@@ -276,7 +277,7 @@ html:has([data-v7]) body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: clamp(28px, 4.6vh, 44px);
+  margin-top: clamp(28px, calc(4.6 * var(--vh, 1vh)), 44px);
   padding: 12px 20px;
   border-radius: 999px;
   background: var(--sage);
@@ -461,12 +462,12 @@ html:has([data-v7]) body {
 
 /* ---------- a chapter: one sentence, one scene ---------- */
 [data-v7] .v7-ch {
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh, 1svh));
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(32px, 6vw, 120px);
-  padding: clamp(72px, 12vh, 120px) var(--gutter);
+  padding: clamp(72px, calc(12 * var(--vh, 1vh)), 120px) var(--gutter);
   scroll-margin-top: 0;
 }
 [data-v7] .v7-ch.flip {
@@ -561,7 +562,7 @@ html:has([data-v7]) body {
 [data-v7] .v7-scene {
   position: relative;
   width: 100%;
-  max-width: min(720px, calc(100svh - 150px));
+  max-width: min(720px, calc(calc(100 * var(--svh, 1svh)) - 150px));
   margin-inline: auto;
 }
 [data-v7] .v7-frame {
@@ -1299,7 +1300,7 @@ html:has([data-v7]) body {
 
 /* ---------- more of the work ---------- */
 [data-v7] .v7-more {
-  padding: clamp(80px, 14vh, 140px) var(--gutter);
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) var(--gutter);
 }
 [data-v7] .v7-more h2 {
   font-weight: 600;
@@ -1314,7 +1315,7 @@ html:has([data-v7]) body {
 [data-v7] .v7-groups {
   columns: 3 300px;
   column-gap: 44px;
-  margin-top: clamp(32px, 5vh, 52px);
+  margin-top: clamp(32px, calc(5 * var(--vh, 1vh)), 52px);
 }
 [data-v7] .v7-group {
   break-inside: avoid;
@@ -1351,11 +1352,11 @@ html:has([data-v7]) body {
 
 /* ---------- contact ---------- */
 [data-v7] .v7-contact {
-  min-height: 80svh;
+  min-height: calc(80 * var(--svh, 1svh));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(80px, 14vh, 140px) var(--gutter);
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) var(--gutter);
   border-top: 1px solid var(--hair);
 }
 [data-v7] .v7-contact h2 {
@@ -1376,7 +1377,7 @@ html:has([data-v7]) body {
   gap: 14px;
   width: max-content;
   max-width: 100%;
-  margin-top: clamp(28px, 5vh, 48px);
+  margin-top: clamp(28px, calc(5 * var(--vh, 1vh)), 48px);
   padding: 18px 28px;
   border-radius: 999px;
   background: var(--sage);
@@ -1448,7 +1449,8 @@ html:has([data-v7]) body {
 
 /* ---------- projects index ---------- */
 [data-v7] .v7-index {
-  padding: clamp(110px, 16vh, 160px) var(--gutter) clamp(64px, 10vh, 110px);
+  padding: clamp(110px, calc(16 * var(--vh, 1vh)), 160px) var(--gutter)
+    clamp(64px, calc(10 * var(--vh, 1vh)), 110px);
 }
 [data-v7] .v7-index-title {
   margin-top: 22px;
@@ -1467,14 +1469,14 @@ html:has([data-v7]) body {
 
 /* ---------- a project ---------- */
 [data-v7] .v7-case {
-  padding-top: clamp(96px, 13vh, 130px);
+  padding-top: clamp(96px, calc(13 * var(--vh, 1vh)), 130px);
 }
 [data-v7] .v7-case > .v7-crumbs {
   padding: 0 var(--gutter);
 }
 [data-v7] .v7-case-head {
-  min-height: calc(100svh - 160px);
-  padding-top: clamp(24px, 4vh, 40px);
+  min-height: calc(calc(100 * var(--svh, 1svh)) - 160px);
+  padding-top: clamp(24px, calc(4 * var(--vh, 1vh)), 40px);
 }
 [data-v7] .v7-case-title {
   margin-top: 18px;
@@ -1486,7 +1488,7 @@ html:has([data-v7]) body {
 }
 [data-v7] .v7-plate {
   width: 100%;
-  max-width: min(720px, calc(100svh - 150px));
+  max-width: min(720px, calc(calc(100 * var(--svh, 1svh)) - 150px));
   margin-inline: auto;
 }
 [data-v7] .v7-plate > * {
@@ -1506,7 +1508,7 @@ html:has([data-v7]) body {
 [data-v7] .v7-case-sec {
   max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(56px, 9vh, 96px) var(--gutter) 0;
+  padding: clamp(56px, calc(9 * var(--vh, 1vh)), 96px) var(--gutter) 0;
 }
 [data-v7] .v7-case-h {
   font-weight: 600;
@@ -1524,7 +1526,7 @@ html:has([data-v7]) body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(28px, 4vw, 64px);
-  margin-top: clamp(24px, 4vh, 40px);
+  margin-top: clamp(24px, calc(4 * var(--vh, 1vh)), 40px);
 }
 [data-v7] .v7-answer > div {
   padding: 20px 0 24px;
@@ -1539,7 +1541,7 @@ html:has([data-v7]) body {
   color: var(--ink2);
 }
 [data-v7] .v7-steps {
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }
 [data-v7] .v7-steps li {
   display: grid;
@@ -1573,7 +1575,7 @@ html:has([data-v7]) body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 12px 32px;
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }
 [data-v7] .v7-results > div {
   display: flex;
@@ -1602,7 +1604,7 @@ html:has([data-v7]) body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 16px;
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }
 [data-v7] .v7-media img {
   width: 100%;
@@ -1618,7 +1620,7 @@ html:has([data-v7]) body {
   font-size: 0.92rem;
 }
 [data-v7] .v7-limits {
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }
 [data-v7] .v7-limits li {
   position: relative;
@@ -1637,7 +1639,7 @@ html:has([data-v7]) body {
   background: var(--sage);
 }
 [data-v7] .v7-sources {
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }
 [data-v7] .v7-sources a {
   display: grid;
@@ -1663,7 +1665,8 @@ html:has([data-v7]) body {
 }
 [data-v7] .v7-next {
   max-width: 1200px;
-  margin: clamp(64px, 11vh, 120px) auto clamp(48px, 8vh, 80px);
+  margin: clamp(64px, calc(11 * var(--vh, 1vh)), 120px) auto
+    clamp(48px, calc(8 * var(--vh, 1vh)), 80px);
   padding: 0 var(--gutter);
 }
 [data-v7] .v7-next a {

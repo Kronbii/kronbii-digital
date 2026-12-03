@@ -22,6 +22,8 @@ if (typeof window !== 'undefined') gsap.registerPlugin(SplitText)
  * into focus once, letter by letter, on first sight. Everything before is a
  * quiet index under them, on the same two columns: pointing at a line floats
  * a preview by the pointer, and opening it sets the whole entry inline.
+ * Whichever name or line passes the middle of the screen (or is pointed at)
+ * is the one in focus, and the rest soften around it.
  * Community work is one line at the end; its home is the Community section.
  */
 
@@ -88,15 +90,17 @@ export function ExperienceV3({
 
     const ctx = gsap.context(() => {
       const leads = gsap.utils.toArray<HTMLElement>('.vn-xv3-lead', el)
-      // until first sight: no names, no captions, no hairlines
+      // until first sight: no names, no captions, no hairlines. The entrance
+      // never touches the opacity or blur of a name, a caption or an org's long
+      // name themselves (only their letters and lines): those belong to the
+      // focus that follows your reading (below), which can then run alongside
+      // the entrance from the first frame instead of waiting for it to end
       gsap.set('.vn-xv3-leads-h', { opacity: 0, '--draw': 0 })
       gsap.set(leads, { '--draw': 0 })
-      gsap.set(
-        el.querySelectorAll('.vn-xv3-name, .vn-xv3-cap > *, .vn-xv3-long'),
-        {
-          opacity: 0,
-        }
-      )
+      gsap.set(el.querySelectorAll('.vn-xv3-name'), { visibility: 'hidden' })
+      gsap.set(el.querySelectorAll('.vn-xv3-cap > *, .vn-xv3-long > *'), {
+        opacity: 0,
+      })
       const pull = () => {
         const tl = gsap.timeline()
         tl.to('.vn-xv3-leads-h', {
@@ -107,10 +111,9 @@ export function ExperienceV3({
         })
         leads.forEach((li, i) => {
           const name = li.querySelector<HTMLElement>('.vn-xv3-name')!
-          // the word keeps its width while it is in letters, so nothing beside it moves
-          const r = document.createRange()
-          r.selectNodeContents(name)
-          name.style.width = `${r.getBoundingClientRect().width}px`
+          // the word keeps its box while it is in letters, so nothing beside it moves
+          // (its column is as wide as the widest name: a box hugging this word would narrow it)
+          name.style.width = `${name.getBoundingClientRect().width}px`
           const split = SplitText.create(name, {
             type: 'chars',
             charsClass: 'fx',
@@ -120,7 +123,6 @@ export function ExperienceV3({
             (ch) => ((ch as HTMLElement).style.display = 'inline')
           )
           splits.push(split)
-          gsap.set(name, { opacity: 1 })
           const at = 0.25 * B + i * 0.8 * B
           tl.fromTo(
             li,
@@ -143,6 +145,8 @@ export function ExperienceV3({
             },
             at
           )
+          // the letters are hidden now (the line above sets them at once): show the word
+          gsap.set(name, { visibility: 'visible' })
           tl.fromTo(
             split.chars,
             { '--ca': 18 },
@@ -156,7 +160,7 @@ export function ExperienceV3({
           )
           focusIn(
             tl,
-            li.querySelectorAll('.vn-xv3-cap > *, .vn-xv3-long'),
+            li.querySelectorAll('.vn-xv3-cap > *, .vn-xv3-long > *'),
             at + 0.7 * B,
             {
               dur: 1.3 * B,
@@ -171,13 +175,13 @@ export function ExperienceV3({
         // the letters go back to one word once they are sharp
         tl.call(() => {
           splits.splice(0).forEach((s) => s.revert())
-          // and hand the type back to the stylesheet (the rack focus below)
-          gsap.set(
-            el.querySelectorAll('.vn-xv3-name, .vn-xv3-cap > *, .vn-xv3-long'),
-            {
-              clearProps: 'opacity,transform,width',
-            }
-          )
+          // and hand the type back to the stylesheet
+          gsap.set(el.querySelectorAll('.vn-xv3-name'), {
+            clearProps: 'visibility,width',
+          })
+          gsap.set(el.querySelectorAll('.vn-xv3-cap > *, .vn-xv3-long > *'), {
+            clearProps: 'opacity,transform',
+          })
         })
       }
       once(el.querySelector('.vn-xv3-leads'), () => ctx.add(pull))
@@ -217,6 +221,78 @@ export function ExperienceV3({
       ios.forEach((io) => io.disconnect())
       splits.forEach((s) => s.revert())
       ctx.revert()
+    }
+  }, [])
+
+  // focus follows your reading: the name or line passing the middle of the
+  // screen comes into focus as you scroll, the way pointing at one does; a
+  // mouse that moves takes over until the page scrolls again
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const ITEM = '.vn-xv3-lead, .vn-xv3-row'
+    const items = Array.from(el.querySelectorAll<HTMLElement>(ITEM))
+    // the items crossing a thin band at the middle of the screen, in the order they
+    // entered it: the newest is the one the middle is moving into, either way
+    const mid: HTMLElement[] = []
+    let pointed: HTMLElement | null = null
+    let shown: HTMLElement | null = null
+    const apply = () => {
+      const next = pointed ?? mid[mid.length - 1] ?? null
+      if (next === shown) return
+      shown?.removeAttribute('data-focus')
+      next?.setAttribute('data-focus', '')
+      shown = next
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const t = e.target as HTMLElement
+          const i = mid.indexOf(t)
+          if (i >= 0) mid.splice(i, 1)
+          if (e.isIntersecting) mid.push(t)
+        }
+        apply()
+      },
+      { rootMargin: '-49% 0px -49% 0px' }
+    )
+    items.forEach((it) => io.observe(it))
+
+    let px = NaN
+    let py = NaN
+    const point = (t: EventTarget | null) => {
+      pointed = (t as Element | null)?.closest?.<HTMLElement>(ITEM) ?? null
+      apply()
+    }
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      // the pointer itself moved, not the page under a resting one
+      if (e.clientX === px && e.clientY === py) return
+      px = e.clientX
+      py = e.clientY
+      point(e.target)
+    }
+    const onLeave = () => {
+      if (!pointed) return
+      pointed = null
+      apply()
+    }
+    const onKey = (e: FocusEvent) => {
+      if ((e.target as Element).matches(':focus-visible')) point(e.target)
+    }
+    el.addEventListener('pointermove', onMove, { passive: true })
+    el.addEventListener('pointerleave', onLeave)
+    el.addEventListener('focusin', onKey)
+    el.addEventListener('focusout', onLeave)
+    addEventListener('scroll', onLeave, { passive: true })
+    return () => {
+      io.disconnect()
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', onLeave)
+      el.removeEventListener('focusin', onKey)
+      el.removeEventListener('focusout', onLeave)
+      removeEventListener('scroll', onLeave)
+      shown?.removeAttribute('data-focus')
     }
   }, [])
 
@@ -310,7 +386,11 @@ export function ExperienceV3({
                 <h4 className="vn-xv3-name" data-lens="">
                   {r.org}
                 </h4>
-                {r.orgLong ? <p className="vn-xv3-long">{r.orgLong}</p> : null}
+                {r.orgLong ? (
+                  <p className="vn-xv3-long">
+                    <span>{r.orgLong}</span>
+                  </p>
+                ) : null}
               </div>
               <div className="vn-xv3-cap">
                 <p className="vn-xv3-when">
