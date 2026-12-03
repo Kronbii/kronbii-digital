@@ -45,14 +45,20 @@
     position: relative;
     scroll-behavior: auto;
     scrollbar-width: none;
+    /* Chrome nudges the scroll position whenever something above the screen
+       changes size (a picture or font arriving, an entrance settling), which
+       reads as the page jumping up and back while you scroll; Safari never
+       does, and the page is built for that */
+    overflow-anchor: none;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     cursor: default;
     font-family: var(--font-sans), system-ui, sans-serif;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: calc(100 * var(--vh, 1vh));
+    min-height: calc(100 * var(--svh, 1svh));
+    overflow-anchor: none;
     text-rendering: optimizeLegibility;
   }
 

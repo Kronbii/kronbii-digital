@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 
 import { StructuredData } from '@/components/structured-data'
+import { ViewportUnits } from '@/components/viewport-units'
 import { siteConfig } from '@/lib/site'
 import '@/styles/globals.css'
 
@@ -89,7 +90,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <StructuredData />
-        <div className="min-h-svh bg-background text-foreground">
+        <ViewportUnits />
+        <div className="min-h-[calc(100*var(--svh,1svh))] bg-background text-foreground">
           {children}
         </div>
       </body>
