@@ -21,7 +21,7 @@
   --name: 23vw;
   --gap: clamp(28px, 3.6vw, 64px);
   position: relative;
-  padding: clamp(80px, 14vh, 140px) 0 0;
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0 0;
 }
 [data-vneo] .vn-xv3-lede {
   max-width: 52ch;
@@ -109,6 +109,11 @@
   font-size: 0.72rem;
   line-height: 1.5;
   transition: opacity 0.5s var(--ease);
+}
+/* its words come into focus on their own, inside it (the entrance), so the
+   line itself stays free to soften with the focus */
+[data-vneo] .vn-xv3-long > span {
+  display: block;
 }
 [data-vneo] .vn-xv3-cap {
   max-width: 31rem;
@@ -512,31 +517,33 @@
     calc(var(--k) * 1px) 0 0 rgba(var(--fr-g), 0.7);
 }
 
-/* ---------- the pointer: focus follows it ---------- */
-@media (hover: hover) and (pointer: fine) {
-  /* a rack focus: the name you point at stays sharp, the others soften */
-  [data-vneo]
-    .vn-xv3-leads:has(.vn-xv3-lead:hover)
-    .vn-xv3-lead:not(:hover)
-    .vn-xv3-name {
-    opacity: 0.3;
-    filter: blur(3px);
-  }
-  [data-vneo]
-    .vn-xv3-leads:has(.vn-xv3-lead:hover)
-    .vn-xv3-lead:not(:hover)
-    :is(.vn-xv3-cap, .vn-xv3-long) {
-    opacity: 0.4;
-  }
-  [data-vneo] .vn-xv3-index:has(.vn-xv3-hit:hover) .vn-xv3-hit:not(:hover) {
-    opacity: 0.36;
-  }
-  [data-vneo] .vn-xv3-hit:hover .vn-xv3-org {
-    transform: translateX(0.22em);
-  }
-  [data-vneo] .vn-xv3-hit:hover .vn-xv3-mark {
-    color: var(--sage);
-  }
+/* ---------- focus follows your reading (experience-v3.tsx): the name or line
+   passing the middle of the screen, or the one you point at ---------- */
+/* a rack focus: the name in focus stays sharp, the others soften */
+[data-vneo]
+  .vn-xv3-leads:has(> [data-focus])
+  > .vn-xv3-lead:not([data-focus])
+  .vn-xv3-name {
+  opacity: 0.3;
+  filter: blur(3px);
+}
+[data-vneo]
+  .vn-xv3-leads:has(> [data-focus])
+  > .vn-xv3-lead:not([data-focus])
+  :is(.vn-xv3-cap, .vn-xv3-long) {
+  opacity: 0.4;
+}
+[data-vneo]
+  .vn-xv3-index:has(> [data-focus])
+  > .vn-xv3-row:not([data-focus])
+  .vn-xv3-hit {
+  opacity: 0.36;
+}
+[data-vneo] .vn-xv3-row[data-focus] .vn-xv3-org {
+  transform: translateX(0.22em);
+}
+[data-vneo] .vn-xv3-row[data-focus] .vn-xv3-mark {
+  color: var(--sage);
 }
 
 /* ---------- two columns: names and orgs on the left, words on the right ---------- */
@@ -633,12 +640,12 @@
     scale: none;
   }
   [data-vneo]
-    .vn-xv3-leads:has(.vn-xv3-lead:hover)
-    .vn-xv3-lead:not(:hover)
+    .vn-xv3-leads:has(> [data-focus])
+    > .vn-xv3-lead:not([data-focus])
     .vn-xv3-name {
     filter: none;
   }
-  [data-vneo] .vn-xv3-hit:hover .vn-xv3-org {
+  [data-vneo] .vn-xv3-row[data-focus] .vn-xv3-org {
     transform: none;
   }
 }
