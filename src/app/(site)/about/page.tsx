@@ -52,6 +52,18 @@ const profileJsonLd = {
       },
       {
         '@type': 'Occupation',
+        name: 'Research and development engineer',
+        description:
+          'At CNRS-L, the National Council for Scientific Research, Lebanon: data analysis, embedded, vision and surveying projects.',
+      },
+      {
+        '@type': 'Occupation',
+        name: 'Engineer',
+        description:
+          'At Chronos, since 2026: an engineering lab and startup incubator in Lebanon.',
+      },
+      {
+        '@type': 'Occupation',
         name: 'Lab assistant and teaching assistant',
         description: 'At Rafik Hariri University, 2022 – 2025.',
       },
@@ -117,7 +129,12 @@ export default function VneoAbout() {
         </h1>
         <p className="v7-more-lede">{about.lede}</p>
         <p className="v7-ch-links">
-          <a className="v7-go" href="/ramikronbi-2026.pdf" target="_blank" rel="noopener">
+          <a
+            className="v7-go"
+            href="/ramikronbi-2026.pdf"
+            target="_blank"
+            rel="noopener"
+          >
             Download my CV (PDF) ↗
           </a>
         </p>
@@ -128,7 +145,11 @@ export default function VneoAbout() {
           <figcaption>{about.emblem.caption}</figcaption>
         </figure>
         {about.sections.map((s) => (
-          <section key={s.id} className="vn-about-sec" aria-labelledby={`about-${s.id}`}>
+          <section
+            key={s.id}
+            className="vn-about-sec"
+            aria-labelledby={`about-${s.id}`}
+          >
             <h2 id={`about-${s.id}`}>{s.title}</h2>
             {s.photos?.length ? (
               <div className="vn-about-photos">
@@ -157,7 +178,9 @@ export default function VneoAbout() {
                         <Link href={e.href}>{e.what}</Link>
                       )}
                     </h3>
-                    {e.where ? <p className="vn-about-where">{e.where}</p> : null}
+                    {e.where ? (
+                      <p className="vn-about-where">{e.where}</p>
+                    ) : null}
                     {e.note ? <p>{e.note}</p> : null}
                   </div>
                 </li>
