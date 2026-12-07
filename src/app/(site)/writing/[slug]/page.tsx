@@ -11,7 +11,7 @@ import {
 import { BackButton } from '@/components/vneo/back'
 import '@/components/vneo/figures.css'
 import { Inline } from '@/components/vneo/inline'
-import { pageMeta } from '@/components/vneo/meta'
+import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
 import { TopicLinks } from '@/components/vneo/topics'
 import { getArticle, getProject, readyArticles } from '@/content/authority'
 import { mediaSize } from '@/content/v2/media-size'
@@ -41,7 +41,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const a = ready(slug)
-  if (!a) return { title: 'Not found', robots: { index: false, follow: false } }
+  if (!a) return notFoundMeta
   return pageMeta({
     path: `/writing/${slug}`,
     title: a.metaTitle,
@@ -131,12 +131,7 @@ export default async function VneoArticle({ params }: Props) {
             ) : b.kind === 'figure' ? (
               <figure key={i} className="vn-article-figure">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={b.src}
-                  alt={b.alt}
-                  {...sizeOf(b)}
-                  loading="lazy"
-                />
+                <img src={b.src} alt={b.alt} {...sizeOf(b)} loading="lazy" />
                 {b.caption ? <figcaption>{b.caption}</figcaption> : null}
               </figure>
             ) : (

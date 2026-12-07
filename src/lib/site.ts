@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Rami Kronbi',
   shortName: 'Rami Kronbi',
-  title: 'Rami Kronbi | Robotics, Vision & Embedded Systems Engineer',
+  title: 'Rami Kronbi — Robotics, vision & embedded systems engineer',
   description:
     'Rami Kronbi is a robotics, vision & embedded systems engineer in Beirut: robots, embedded control, and real-time computer vision, built for the people who use them.',
   url: 'https://ramikronbi.com',

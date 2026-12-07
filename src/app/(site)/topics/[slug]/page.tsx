@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/v2/json-ld'
 import { collectionJsonLd, liveCrumbs } from '@/components/v2/schema'
 import { BackButton } from '@/components/vneo/back'
 import { CalmShot } from '@/components/vneo/calm'
-import { pageMeta } from '@/components/vneo/meta'
+import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
 import { RobotsShot } from '@/components/vneo/robots'
 import { TopicLinks } from '@/components/vneo/topics'
 import { HOME, VN, vneo, workHref, writingHref } from '@/content/vneo/site'
@@ -29,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const t = hub(slug)
-  if (!t) return { title: 'Not found', robots: { index: false, follow: false } }
+  if (!t) return notFoundMeta
   return pageMeta({
     path: `/topics/${t.slug}`,
     title: t.metaTitle,
@@ -97,7 +97,9 @@ export default async function Topic({ params }: Props) {
             <CalmShot>
               <RobotsShot replay={vneo.pack.replay} accent={vneo.pack.accent} />
             </CalmShot>
-            <figcaption className="vn-loop-credit">{vneo.pack.credit}</figcaption>
+            <figcaption className="vn-loop-credit">
+              {vneo.pack.credit}
+            </figcaption>
           </figure>
         ) : null}
 

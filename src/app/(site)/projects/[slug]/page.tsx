@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Case } from '@/components/vneo/case'
-import { pageMeta } from '@/components/vneo/meta'
+import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
 import { projectPlate } from '@/content/v2/record'
 import { workBySlug, works } from '@/content/v3/work'
 import { RACE_PHOTO, racePhoto } from '@/content/vneo/site'
@@ -25,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const w = workBySlug(slug)
-  if (!w) return { title: 'Not found', robots: { index: false, follow: false } }
+  if (!w) return notFoundMeta
   const plate = projectPlate(w.project)
   return pageMeta({
     path: `/projects/${slug}`,

@@ -88,3 +88,9 @@ export function pageMeta({
     },
   }
 }
+
+/** Any page that doesn't exist: one title, not indexed, its links followed. */
+export const notFoundMeta: Metadata = {
+  title: { absolute: 'Page not found — Rami Kronbi' },
+  robots: { index: false, follow: true },
+}
