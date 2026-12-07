@@ -34,12 +34,20 @@ export function StructuredData() {
         '@type': 'Place',
         name: 'Beirut, Lebanon',
       },
-      worksFor: {
-        '@type': 'Organization',
-        '@id': oreyeonId,
-        name: 'Oreyeon',
-        url: siteConfig.employer.url,
-      },
+      worksFor: [
+        {
+          '@type': 'Organization',
+          '@id': oreyeonId,
+          name: 'Oreyeon',
+          url: siteConfig.employer.url,
+        },
+        {
+          '@type': 'Organization',
+          '@id': siteConfig.chronos.id,
+          name: siteConfig.chronos.name,
+          url: siteConfig.chronos.url,
+        },
+      ],
       alumniOf: {
         '@type': 'EducationalOrganization',
         name: 'Rafik Hariri University',

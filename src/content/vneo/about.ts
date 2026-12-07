@@ -71,7 +71,8 @@ export const about: {
           when: '2026 – now',
           what: 'Engineer',
           where: 'Chronos, with Al Ghad Lana',
-          note: 'An engineering space and incubator for Lebanese startups that take on the country’s real problems. We fund startups, work beside their founders as engineers, and help them grow working products out of their ideas.',
+          href: 'https://chronosleb.com/',
+          note: 'An engineering space and incubator for Lebanese startups that take on the country’s real problems. We incubate startups, work beside their founders as engineers, and help them grow working products out of their ideas.',
         },
         {
           when: '2022 – 2025',
