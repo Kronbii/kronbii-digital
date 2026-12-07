@@ -16,6 +16,7 @@
     "convert-blackhole-favicon": "node convert-blackhole-favicon.js",
     "convert-og": "node convert-og-image.js",
     "change-favicon-color": "node change-favicon-color.js",
+    "content:dates": "node scripts/content-dates.mjs",
     "postinstall": "patch-package"
   },
   "dependencies": {

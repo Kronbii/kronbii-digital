@@ -4,22 +4,22 @@ This repo (`Kronbii/kronbii-digital`) is the source of ramikronbi.com, Rami Kron
 
 ## Where things live
 
-| Path | What it holds |
-| --- | --- |
-| `src/app/(site)/` | The routes: home, `/about`, `/projects`, `/projects/[slug]`, `/writing`, `/writing/[slug]`, `/topics`, `/topics/[slug]` |
-| `src/app/feed.xml/`, `sitemap.ts`, `robots.ts` | Full-text RSS feed, sitemap, robots |
-| `src/app/api/contact/` | Contact form, sent through Resend (`RESEND_API_KEY`) |
-| `src/content/authority/` | One record per project (`projects.ts`), article (`articles.ts`) and topic (`topics.ts`); types in `types.ts` |
-| `src/content/vneo/` | Home page and About page copy |
-| `src/content/v3/work.ts` | The home page project grid: which projects appear and in what order |
-| `src/components/vneo/` | The live design (Vneo). It still imports pieces from `v2/`, `v3/`, `v6/` and `v7/`, the design iterations it grew out of; `v4/` and `v5/` are not used by any live page |
-| `src/components/authority/` | Blocks for project, article and topic pages |
-| `public/images/authority/<project>/` | Project media; list each file's public source in `docs/IMAGE_SOURCES.txt` |
-| `next.config.js` | Redirects for removed or renamed pages |
-| `docs/design-ideas/` | Reusable UI ideas and the house style: every option explored (with screenshots), how each works, and what else it suits; read it before designing anything new, here or in Rami's other projects |
-| `docs/ACTION_ITEMS.md` | Open to-dos for Rami and for Claude |
-| `docs/crosspost/` | Exports the writing and republishes it on DEV, Medium and Hashnode |
-| `videos/` | Showreel sources (HyperFrames and hand-rolled); not part of the site build |
+| Path                                           | What it holds                                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/(site)/`                              | The routes: home, `/about`, `/projects`, `/projects/[slug]`, `/writing`, `/writing/[slug]`, `/topics`, `/topics/[slug]`                                                                          |
+| `src/app/feed.xml/`, `sitemap.ts`, `robots.ts` | Full-text RSS feed, sitemap, robots                                                                                                                                                              |
+| `src/app/api/contact/`                         | Contact form, sent through Resend (`RESEND_API_KEY`)                                                                                                                                             |
+| `src/content/authority/`                       | One record per project (`projects.ts`), article (`articles.ts`) and topic (`topics.ts`); types in `types.ts`                                                                                     |
+| `src/content/vneo/`                            | Home page and About page copy                                                                                                                                                                    |
+| `src/content/v3/work.ts`                       | The home page project grid: which projects appear and in what order                                                                                                                              |
+| `src/components/vneo/`                         | The live design (Vneo). It still imports pieces from `v2/`, `v3/`, `v6/` and `v7/`, the design iterations it grew out of; `v4/` and `v5/` are not used by any live page                          |
+| `src/components/authority/`                    | Blocks for project, article and topic pages                                                                                                                                                      |
+| `public/images/authority/<project>/`           | Project media; list each file's public source in `docs/IMAGE_SOURCES.txt`                                                                                                                        |
+| `next.config.js`                               | Redirects for removed or renamed pages                                                                                                                                                           |
+| `docs/design-ideas/`                           | Reusable UI ideas and the house style: every option explored (with screenshots), how each works, and what else it suits; read it before designing anything new, here or in Rami's other projects |
+| `docs/ACTION_ITEMS.md`                         | Open to-dos for Rami and for Claude                                                                                                                                                              |
+| `docs/crosspost/`                              | Exports the writing and republishes it on DEV, Medium and Hashnode                                                                                                                               |
+| `videos/`                                      | Showreel sources (HyperFrames and hand-rolled); not part of the site build                                                                                                                       |
 
 ## Publication states
 
@@ -43,6 +43,7 @@ Every project and article record has a `state`:
 - Check a production build with `npx next build && npx next start -p 3200`. Building while the dev server runs makes it serve stale pages: afterwards run `fuser -k 3100/tcp; rm -rf .next/dev` and restart it.
 - Lint only the files you touched (`npx eslint <files>`); the vendored `public/draco/draco_decoder.js` fails a full `npm run lint`.
 - After `npx next build`, `npm run test:seo` checks the search rules on the built pages: every sitemap page exists with its own title, description and canonical URL, its structured data parses, robots.txt names the sitemap, the not-found page isn't indexed, and the feed and `llms.txt` link to real pages. No server or extra packages needed.
+- After editing a project, an article or the About page, commit it, then run `npm run content:dates` and commit `src/content/authority/dates.json`: the sitemap's `lastmod` and the pages' `dateModified` come from it (git dates, because Vercel's clone is shallow). `npm run content:dates -- --check` says whether it's current.
 - Don't install packages without asking.
 
 ## Shipping
