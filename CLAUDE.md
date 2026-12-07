@@ -42,6 +42,7 @@ Every project and article record has a `state`:
 - Dev server: `npx next dev -p 3100` (the `site` entry in `.claude/launch.json`). Rami's own dev server may be on `:3000`; leave it alone.
 - Check a production build with `npx next build && npx next start -p 3200`. Building while the dev server runs makes it serve stale pages: afterwards run `fuser -k 3100/tcp; rm -rf .next/dev` and restart it.
 - Lint only the files you touched (`npx eslint <files>`); the vendored `public/draco/draco_decoder.js` fails a full `npm run lint`.
+- After `npx next build`, `npm run test:seo` checks the search rules on the built pages: every sitemap page exists with its own title, description and canonical URL, its structured data parses, robots.txt names the sitemap, the not-found page isn't indexed, and the feed and `llms.txt` link to real pages. No server or extra packages needed.
 - Don't install packages without asking.
 
 ## Shipping
