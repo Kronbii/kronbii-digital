@@ -10,6 +10,7 @@
     "lint:strict": "eslint . --ext .js,.jsx,.ts,.tsx --max-warnings=0 --ignore-pattern .next --ignore-pattern tmp",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:seo": "node --test tests/seo.test.mjs",
     "convert-favicon": "node convert-favicon.js",
     "convert-favicons-only": "node convert-favicons-only.js",
     "convert-blackhole-favicon": "node convert-blackhole-favicon.js",
