@@ -5,6 +5,8 @@ export const siteConfig = {
   description:
     'Rami Kronbi is a robotics, vision & embedded systems engineer in Beirut: robots, embedded control, and real-time computer vision, built for the people who use them.',
   url: 'https://ramikronbi.com',
+  /** The longer, third-person bio: structured data and llms.txt. */
+  bio: 'Rami Kronbi is a robotics, vision & embedded systems engineer in Beirut, Lebanon. Since 2024 he has worked as Embedded Systems & Vision Engineer at Oreyeon, building real-time vision for airport runway safety on NVIDIA Jetson. He studied Mechatronics Engineering at Rafik Hariri University from 2021 to 2025 and graduated as class valedictorian. From 2021 to 2024 he led the technical organisation of NASA Space Apps Beirut. His work spans robotics, embedded control and computer vision, from an autonomous race car and a landmine detection and extraction robot to easyPID, an open-source PID library in the Arduino Library Manager, and OmniSign, real-time Lebanese Sign Language translation.',
   email: 'ramykronby@gmail.com',
   location: 'Beirut, Lebanon',
   availability: 'Open to research collaborations and engineering roles',
@@ -17,10 +19,17 @@ export const siteConfig = {
     substack: 'https://kronbii.substack.com',
     researchgate: 'https://www.researchgate.net/profile/Rami-Kronbi',
     arduinolibraries: 'https://www.arduinolibraries.info/authors/kronbii',
+    youtube: 'https://www.youtube.com/@RamiKronbi',
+    instagram: 'https://www.instagram.com/ramikronbi/',
   },
   employer: {
     name: 'Oreyeon',
     url: 'https://www.oreyeon.com/',
+  },
+  /** The National Council for Scientific Research, where Rami is an R&D engineer. */
+  cnrsl: {
+    name: 'CNRS-L, the National Council for Scientific Research, Lebanon',
+    url: 'https://www.cnrs.edu.lb/',
   },
   /** The engineering lab and startup incubator in Lebanon where Rami is an engineer. */
   chronos: {
