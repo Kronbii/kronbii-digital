@@ -4,18 +4,34 @@
  * markup carries over unchanged when a page is promoted.
  */
 
-import { getTopic, type ArticleRecord, type ProjectRecord, type TopicRecord } from '@/content/authority'
-import { projectImages, projectPlate, companionProject } from '@/content/v2/record'
+import {
+  getTopic,
+  type ArticleRecord,
+  type ProjectRecord,
+  type TopicRecord,
+} from '@/content/authority'
+import {
+  projectImages,
+  projectPlate,
+  companionProject,
+} from '@/content/v2/record'
 import { racePhoto } from '@/content/vneo/site'
 import { CARD } from '@/components/vneo/meta'
 import { siteConfig } from '@/lib/site'
+import { articleModified, projectModified } from '@/content/authority/dates'
 
 const url = (path: string) => `${siteConfig.url}${path}`
-const about = (slugs: string[]) => slugs.map((slug) => getTopic(slug)?.title ?? slug)
+const about = (slugs: string[]) =>
+  slugs.map((slug) => getTopic(slug)?.title ?? slug)
 const personRef = { '@id': `${siteConfig.url}/#person` }
 
 /** Sets a list field only when it has something in it. */
-function list(schema: Record<string, unknown>, key: string, items: string[], join = false) {
+function list(
+  schema: Record<string, unknown>,
+  key: string,
+  items: string[],
+  join = false
+) {
   if (items.length) schema[key] = join ? items.join(', ') : items
 }
 
@@ -30,14 +46,21 @@ const LANGUAGES: [RegExp, string][] = [
   [/\b(?:dart|flutter)\b/i, 'Dart'],
 ]
 function programmingLanguages(project: ProjectRecord): string[] {
-  const text = [project.answer.how, ...project.stages.map((s) => `${s.title} ${s.detail}`), ...project.keywords].join(' \n ')
-  const found = new Set(LANGUAGES.filter(([re]) => re.test(text)).map(([, name]) => name))
+  const text = [
+    project.answer.how,
+    ...project.stages.map((s) => `${s.title} ${s.detail}`),
+    ...project.keywords,
+  ].join(' \n ')
+  const found = new Set(
+    LANGUAGES.filter(([re]) => re.test(text)).map(([, name]) => name)
+  )
   if (project.keywords.some((k) => k.trim() === 'C')) found.add('C')
   return [...found]
 }
 
 /** Write-ups that belong to no project (essays, community notes) are blog posts; the rest are technical articles. */
-const articleType = (article: ArticleRecord) => (article.projectSlug ? 'TechArticle' : 'BlogPosting')
+const articleType = (article: ArticleRecord) =>
+  article.projectSlug ? 'TechArticle' : 'BlogPosting'
 
 /** Imagen's photographs belong to its client: none of them stand in for its write-up. */
 const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
@@ -46,15 +69,23 @@ const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
 function articleImage(article: ArticleRecord): string {
   if (article.heroMedia) return racePhoto(article.heroMedia).src
   const project = companionProject(article)
-  const first = project && !PRIVATE_MEDIA.has(project.slug) ? projectImages(project)[0] : undefined
+  const first =
+    project && !PRIVATE_MEDIA.has(project.slug)
+      ? projectImages(project)[0]
+      : undefined
   return first ? racePhoto(first).src : CARD.src
 }
 
 /** Copies of a write-up published elsewhere (Medium, DEV, Hashnode, Substack). */
-const SYNDICATION = /^https:\/\/([a-z0-9-]+\.)*(medium\.com|dev\.to|hashnode\.(dev|com)|substack\.com)\//i
+const SYNDICATION =
+  /^https:\/\/([a-z0-9-]+\.)*(medium\.com|dev\.to|hashnode\.(dev|com)|substack\.com)\//i
 const syndicated = (article: ArticleRecord) =>
   article.sources
-    .filter((s) => SYNDICATION.test(s.href) && (s.kind === 'article' || /^also on\b/i.test(s.label)))
+    .filter(
+      (s) =>
+        SYNDICATION.test(s.href) &&
+        (s.kind === 'article' || /^also on\b/i.test(s.label))
+    )
     .map((s) => s.href)
 
 export const liveCrumbs = (items: { label: string; href: string }[]) => ({
@@ -83,6 +114,8 @@ export function projectJsonLd(project: ProjectRecord) {
     author: personRef,
     creator: personRef,
   }
+  const modified = projectModified(project.slug)
+  if (modified) schema.dateModified = modified
   list(schema, 'keywords', project.keywords, true)
   list(schema, 'about', about(project.topics))
   if (project.schemaType === 'SoftwareSourceCode') {
@@ -110,6 +143,8 @@ export function articleJsonLd(article: ArticleRecord) {
     author: personRef,
     image: url(articleImage(article)),
   }
+  const modified = articleModified(article.slug)
+  if (modified) schema.dateModified = modified
   list(schema, 'keywords', article.keywords, true)
   list(schema, 'about', about(article.topics))
   list(schema, 'sameAs', syndicated(article))
@@ -127,7 +162,10 @@ export function articleJsonLd(article: ArticleRecord) {
 }
 
 /** Events a write-up records, as their own nodes: the talk I gave at DevFest. */
-const ARTICLE_EVENTS: Record<string, { '@id': string; [key: string]: unknown }[]> = {
+const ARTICLE_EVENTS: Record<
+  string,
+  { '@id': string; [key: string]: unknown }[]
+> = {
   'talks-workshops-and-teaching': [
     {
       '@context': 'https://schema.org',
@@ -143,7 +181,11 @@ const ARTICLE_EVENTS: Record<string, { '@id': string; [key: string]: unknown }[]
       location: {
         '@type': 'Place',
         name: 'Beirut Arab University, Tripoli campus',
-        address: { '@type': 'PostalAddress', addressLocality: 'Tripoli', addressCountry: 'LB' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Tripoli',
+          addressCountry: 'LB',
+        },
       },
       url: 'https://north25.gdglebanon.com/',
       organizer: { '@type': 'Organization', name: 'GDG North Lebanon' },
@@ -153,7 +195,8 @@ const ARTICLE_EVENTS: Record<string, { '@id': string; [key: string]: unknown }[]
 }
 
 /** The event nodes a write-up's page carries beside its article. */
-export const articleEventsJsonLd = (article: ArticleRecord) => ARTICLE_EVENTS[article.slug] ?? []
+export const articleEventsJsonLd = (article: ArticleRecord) =>
+  ARTICLE_EVENTS[article.slug] ?? []
 
 interface CollectionInput {
   path: string
@@ -164,7 +207,14 @@ interface CollectionInput {
   topics?: TopicRecord[]
 }
 
-export function collectionJsonLd({ path, name, description, projects = [], articles = [], topics = [] }: CollectionInput) {
+export function collectionJsonLd({
+  path,
+  name,
+  description,
+  projects = [],
+  articles = [],
+  topics = [],
+}: CollectionInput) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -203,7 +253,16 @@ export function v2Meta(livePath: string, title: string, description: string) {
     title: { absolute: title },
     description,
     alternates: { canonical: livePath },
-    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
-    openGraph: { title, description, url: url(livePath), type: 'website' as const },
+    robots: {
+      index: false,
+      follow: false,
+      googleBot: { index: false, follow: false },
+    },
+    openGraph: {
+      title,
+      description,
+      url: url(livePath),
+      type: 'website' as const,
+    },
   }
 }
