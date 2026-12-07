@@ -147,7 +147,7 @@ export const roles: Role[] = [
     when: '2026 – now',
     where: 'Lebanon',
     href: 'https://chronosleb.com/',
-    note: 'An engineering space and incubator for Lebanese startups that take on the country’s real problems.',
+    note: 'An engineering lab and incubator for Lebanese startups that take on the country’s real problems.',
     more: 'We incubate startups, work beside their founders as engineers, and help them grow working products out of their ideas: products built for Lebanon as it really is, not as we wish it were.',
     with: ['Al Ghad Lana'],
     lead: true,
