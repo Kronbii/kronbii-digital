@@ -22,6 +22,13 @@ export const siteConfig = {
     name: 'Oreyeon',
     url: 'https://www.oreyeon.com/',
   },
+  /** The engineering lab and startup incubator in Lebanon where Rami is an engineer. */
+  chronos: {
+    name: 'Chronos',
+    url: 'https://chronosleb.com/',
+    /** The organisation's ID in chronosleb.com's own structured data. */
+    id: 'https://chronosleb.com/#organization',
+  },
   education: {
     name: 'Rafik Hariri University',
     url: 'https://www.rhu.edu.lb',
