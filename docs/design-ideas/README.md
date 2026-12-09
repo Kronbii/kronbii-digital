@@ -7,6 +7,7 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 - **House style** — the rules every idea follows
 - **Experience section, five takes** (November 2026) — v1 strips, v2 radar, v3 index, v4 passes, v5 departures; v3 is the live one, the other four are kept for other sections
 - **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 is the hero
+- **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live
 - **Decluttering patterns** — quieter pages without losing anything
 - **Ways of working** — how to explore options and let Rami decide by looking
 - **Earlier ideas still in the code** — a catalogue from the site's previous versions
@@ -300,6 +301,104 @@ Rami liked v2 (cedars, his favourite) and v5 (specimen), and dropped v3 and v4 (
 **Code.** `hero-v8.tsx`, `hero-v8.css`.
 
 <img src="img/hero-v8-phone.webp" alt="v8 on a phone" width="260">
+
+---
+
+## GitHub profile header, six rounds
+
+Built 2026-12-09 for the profile README at github.com/Kronbii (repository `Kronbii/Kronbii`, cloned at `~/repos/Kronbii`). Rami wanted the README shorter and still, with no animation, and something new, elegant and less cluttered in place of the ASCII portrait card. Every option is a 985-wide SVG card in Sage light and dark, with the same words: "EMBEDDED ROBOTICS · VISION", his name in Newsreader italic, "I build for society.", and "Oreyeon · CNRS-L · Chronos". The name is set as outlines (fontTools, with the font's own kerning), so GitHub shows it exactly as drawn. Only the picture beside or around the name changes. Each image below is light on the left, dark on the right.
+
+**Live: the emblem island** (round 6, A), drawn by `island.py` in the README repo with a phone version. **Nothing else was thrown away.** The scripts that draw every option are in `tools/readme-headers/` (see *Rebuilding* below), and the old ASCII card is still generated daily by the README's workflow, so it can come back with one README block.
+
+**What Rami said, in short.** He loved the portraits at first, then asked for no more variations with his photo. Arbitrary choices get questioned: "why emphasis on K?", "why a lens? why not something more relevant?". Every motif should come from his own work. Too-literal national symbols are out: the cedar felt like "omg I'm Lebanese". The contour map he called "amazing … I might choose it even if it's not relevant", and the emblem constellation "the nicest of all". The live header combines the two.
+
+### Round 1 · First takes (rejected: "something elegant and creative and aesthetic")
+
+- **Portrait card**: the Sage portrait beside the name. ![r1-portrait-card](img/readme-header-r1-portrait-card.webp)
+- **Name plate**: the emblem and type only. ![r1-name-plate](img/readme-header-r1-name-plate.webp)
+- **Photo banner**: the 16:9 portrait as a strip, name on the green. ![r1-photo-banner](img/readme-header-r1-photo-banner.webp)
+- **Plain text**: a markdown heading and text links (no image; `v4_page.py`, `text_header`).
+
+Code: `readme_v4.py` (`header_portrait`, `header_plate`, `header_banner`). The same round settled the sections: *Where I work* as one row per place with two lines under it (live, `parts.py` `work_svg`), with the older full cards kept as `work_card_svg`; *What I build* as natural-colour photo cards (live, `cards.py`), with a Sage-duotone version (`readme_v4.py`, `build_card(…, 'duo')`) and a plain list.
+
+### Round 2 · Portraits, and the first type-only ideas
+
+His profile is cut out of `public/images/vneo/portrait-sage.webp` by saturation (the backdrop is green, he is grey) and redrawn. `headers.py`.
+
+- **Engraving**: horizontal lines that swell with the shadows, like a banknote. ![r2-engraving](img/readme-header-r2-engraving.webp)
+- **Contour portrait**: the face as a topographic map. ![r2-contour-portrait](img/readme-header-r2-contour-portrait.webp)
+- **Off-register halftone**: dots with green and magenta copies. ![r2-halftone](img/readme-header-r2-halftone.webp)
+- **Lens**: type only, a lens over the K splits it into green and magenta. ![r2-lens](img/readme-header-r2-lens.webp)
+- **Letterpress**: type only, the emblem large and faint behind. "Fine." ![r2-letterpress](img/readme-header-r2-letterpress.webp)
+
+### Round 3 · Portrait mixes (stopped halfway: "enough variations with my image in it")
+
+`headers2.py`. Some were left unfinished when he redirected: the lens over the engraving is muddy, the point cloud's rings run the wrong way, the one-line drawing reads as noise, and the detection label is clipped. To finish them, you would:
+
+- draw the magnified engraving at full ink inside the lens;
+- give the point cloud gently curved horizontal scan rows;
+- use about 4,000 points with stronger tone contrast for the one-line drawing;
+- put the detection label inside the box's top corner and drop the ear-to-chin line.
+
+- **Engraving + lens** ![r3-engraving-lens](img/readme-header-r3-engraving-lens.webp)
+- **Hairlines**: ruled lines across the card that swell into the face. ![r3-hairlines](img/readme-header-r3-hairlines.webp)
+- **Ridgelines**: rows of lines lifted by the silhouette. ![r3-ridgelines](img/readme-header-r3-ridgelines.webp)
+- **Word portrait**: the face written in tiny letters ("robotics · embedded systems · …"), the refined heir to the ASCII card. ![r3-word-portrait](img/readme-header-r3-word-portrait.webp)
+- **Circuit traces**: the silhouette routed as PCB traces with vias, a pad for the eye. ![r3-circuit](img/readme-header-r3-circuit.webp)
+- **Point cloud** (unfinished) ![r3-point-cloud](img/readme-header-r3-point-cloud.webp)
+- **Photo through a lens**: the real photo in a round lens with a fringed rim. ![r3-photo-lens](img/readme-header-r3-photo-lens.webp)
+- **Chromatic engraving**: the engraving printed out of register. ![r3-chroma-engraving](img/readme-header-r3-chroma-engraving.webp)
+- **Detected**: the engraving with a detection box and face keypoints. ![r3-detected](img/readme-header-r3-detected.webp)
+- **One line** (unfinished): a single travelling-salesman line. ![r3-one-line](img/readme-header-r3-one-line.webp)
+
+### Round 4 · No photo
+
+`headers3.py`. He liked the focus pull, the lens diagram's idea, the specimen, the contour map and the constellation.
+
+- **Focus pull on the K**: shallow depth of field, letters fringing as they leave focus. "Why emphasis on K?" ![r4-focus-on-k](img/readme-header-r4-focus-on-k.webp)
+- **Lens diagram**: chromatic aberration as an optics drawing. "Why a lens?" ![r4-lens-diagram](img/readme-header-r4-lens-diagram.webp)
+- **Type specimen**: baseline, x-height, cap height and slant ruled and dimensioned. "Very nice." ![r4-type-specimen](img/readme-header-r4-type-specimen.webp)
+- **Print proof**: fringed outlines, crop marks, registration targets, a colour bar. ![r4-print-proof](img/readme-header-r4-print-proof.webp)
+- **Lens + letterpress** ![r4-lens-letterpress](img/readme-header-r4-lens-letterpress.webp)
+- **Cedar in ruled lines**: too literal. ![r4-cedar](img/readme-header-r4-cedar.webp)
+- **Step response** ![r4-step-response](img/readme-header-r4-step-response.webp)
+- **Contour map**: "amazing". ![r4-contour-map](img/readme-header-r4-contour-map.webp)
+- **Emblem constellation**: "the nicest of all". ![r4-emblem-constellation](img/readme-header-r4-emblem-constellation.webp)
+- **Monogram** ![r4-monogram](img/readme-header-r4-monogram.webp)
+
+### Round 5 · Every motif from his own work
+
+`headers4.py`. His notes: focus B over A; of the diagrams only the arm and the scan ("too specific maybe"); the rover route over the survey.
+
+- **Focus, fields**: the name sharp; robotics, embedded systems and computer vision blurred in front and behind. ![r5-focus-fields](img/readme-header-r5-focus-fields.webp)
+- **Focus on the people**: "I build for society." sharp, the name soft. Preferred. ![r5-focus-society](img/readme-header-r5-focus-society.webp)
+- **Sensor fusion**: a green prediction and a magenta measurement fuse into one estimate (Kalman). ![r5-sensor-fusion](img/readme-header-r5-sensor-fusion.webp)
+- **Feedback loop** (easyPID) ![r5-feedback-loop](img/readme-header-r5-feedback-loop.webp)
+- **Camera model** (pinhole projection) ![r5-camera-model](img/readme-header-r5-camera-model.webp)
+- **Quadrotor**: Betaflight's motor order, green props clockwise, magenta counter-clockwise. ![r5-quadrotor](img/readme-header-r5-quadrotor.webp)
+- **Arm kinematics** (the landmine rover's arm) ![r5-arm-kinematics](img/readme-header-r5-arm-kinematics.webp)
+- **LiDAR scan** (the rover's SLAM) ![r5-lidar-scan](img/readme-header-r5-lidar-scan.webp)
+- **Survey flight** over the contours ![r5-survey-flight](img/readme-header-r5-survey-flight.webp)
+- **Rover route**: A* across the hill, around the steep ground. ![r5-rover-route](img/readme-header-r5-rover-route.webp)
+- **Project constellation**: eight public projects as stars. ![r5-project-constellation](img/readme-header-r5-project-constellation.webp)
+- **Orion**: real J2000 positions, M42 in the sword, for the star tracker. ![r5-orion](img/readme-header-r5-orion.webp)
+- **GNSS sky plot** (illustrative satellites) ![r5-gnss-skyplot](img/readme-header-r5-gnss-skyplot.webp)
+
+### Round 6 · Mixing the favourites
+
+`headers5.py`.
+
+- **Emblem island**: the contour map, with land shaped like his emblem; the summit ringed in green and magenta. **Live.** ![r6-emblem-island](img/readme-header-r6-emblem-island.webp)
+- **Name as a summit**: the name ringed by contour lines, specimen and map together. ![r6-name-summit](img/readme-header-r6-name-summit.webp)
+- **Constellation over the map** ![r6-constellation-over-map](img/readme-header-r6-constellation-over-map.webp)
+
+### Rebuilding
+
+The scripts import `card.py` and `parts.py` from `~/repos/Kronbii` and the font bundled there (`fonts/newsreader-italic.woff2`). Each writes its SVGs into the git-ignored `tmp/readme-preview/v4/`. `v4_page.py` builds the comparison page there (served by the `readme-preview` launch entry, port 3310). `backlog_images.py` remakes the screenshots above, and `shoot.py` makes contact sheets for checking (`PRE=h5 python3 shoot.py <dir> <names…>`). Needs numpy, OpenCV, Pillow, fontTools, SciPy (for the one-line drawing), `rsvg-convert` and Google Chrome.
+
+To swap the live header for one of these, port its function into `island.py` (or a sibling script) in the README repo and give it a phone version, as `island.py`'s `phone()` does: README pictures need a 320-unit twin, or the text shrinks to a third on phones.
+
+**Watch out.** Double quotes inside an SVG's `aria-label` break the whole file: `esc()` only escapes `&<>`, so use curly quotes. Light and dark need their own ink: dark-mode engravings draw the light, so dark sweaters vanish. Keep `mix-blend-mode` fringes to two pens (multiply on light, screen on dark), as the rest of the README does.
 
 ---
 
