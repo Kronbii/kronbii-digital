@@ -20,7 +20,7 @@ export const projects: ProjectRecord[] = [
         src: '/images/authority/aerial-super-resolution/real-compare.webp',
         alt: 'Two real test scenes at 20 cm, in five panels each: the 50 cm satellite input, bicubic, pretrained HAT, my model, and the aircraft photo of the same ground. Above, mobile homes and a road in North Carolina after Hurricane Helene; below, a tiled roof in Los Angeles after the January 2025 fires.',
         caption:
-          'From 50 cm to 20 cm on real satellite images the model never saw. Left to right: the satellite input, bicubic, pretrained HAT, my model, and an aircraft photo of the same ground taken days later. Imagery: Maxar Open Data Program, CC BY-NC 4.0, and NOAA (public domain); cropped and super-resolved.',
+          'From 50 cm to 20 cm on real satellite images the model never saw. Left to right: the satellite input, bicubic, pretrained HAT, my model, and an aircraft photo of the same ground taken the same day to a few weeks apart. Imagery: Maxar Open Data Program, CC BY-NC 4.0, and NOAA (public domain); cropped and super-resolved.',
         step: 'Compare',
       },
     },
@@ -36,7 +36,7 @@ export const projects: ProjectRecord[] = [
         step: '01',
         title: 'Satellite bands',
         detail:
-          'The first version, at CNRS-L, learned from the satellite’s own low-resolution colour bands. A model tuned on simulated blur had scored well on simulated inputs and below bicubic on real ones. Trained on the real bands, the small IMDN gained 0.73 dB over bicubic at ×4 (95% interval +0.56 to +0.90, counted per satellite image) on 44 tiles from the 2023 Libya floods and Morocco earthquake. Against an untuned HAT it was ahead in Morocco (+0.52 dB) and level in Libya (+0.04 dB).',
+          'The first version, at CNRS-L, learned from the satellite’s own low-resolution colour bands. A model tuned on simulated blur had scored well on simulated inputs and below bicubic on real ones. Trained on the real bands, mixed with random blur and noise, the small IMDN gained 0.73 dB over bicubic at ×4 (95% interval +0.56 to +0.90, counted per satellite image) on 44 tiles from the 2023 Libya floods and Morocco earthquake. Against an untuned HAT it was ahead in Morocco (+0.24 dB) and level in Libya (−0.03 dB).',
       },
       {
         step: '02',
@@ -95,7 +95,7 @@ export const projects: ProjectRecord[] = [
       '10 cm from a single 50 cm image isn’t faithful: at 5× every method loses most of the real detail. The 10 cm drone picture here is the best case, on simulated input, and the tool stops at 4×.',
       'The drone tests use simulated inputs: drone mosaics shrunk to 50 cm by a sensor model. The real-pair tests are satellite only. Real pairs from a drone flying low and high are the next test.',
       'It invents a little more detail than the pretrained models (2.4 per 100 detail pixels, to HAT’s 0.5), and on real pairs its PSNR is 0.50 dB below bicubic, a measure that favours blur there.',
-      'Building detection, from the first version: on 44 real ×4 tiles, two frozen building detectors found slightly fewer buildings in my output than in SwinIR’s or HAT’s (F1 0.53 to 0.58 and 0.56 on the sharp-image detector, 0.76 to the best 0.78 on the robust one). GAN-style models score higher on the sharp detector but invent five to seven times more buildings.',
+      'Building detection, from the first version: on 44 real ×4 tiles, two frozen building detectors agreed slightly less with the real image’s buildings on my output than on SwinIR’s or HAT’s (F1 0.53 to 0.58 and 0.56 on the sharp-image detector, 0.76 to the best 0.78 on the robust one). GAN-style models score higher on the sharp detector but invent five to seven times more buildings.',
       'It’s trained on straight-down orthophotos; oblique views and very different terrain are untested. The satellite pictures are Maxar Open Data under CC BY-NC 4.0, so they’re for non-commercial use.',
     ],
     media: [
