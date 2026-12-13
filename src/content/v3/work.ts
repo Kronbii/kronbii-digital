@@ -101,15 +101,15 @@ export const plain: Record<string, PlainWork> = {
       alt: 'A low-resolution thermal street scene beside the same frame upscaled three times.',
     },
   },
-  'satellite-image-super-resolution': {
-    kind: 'AI · satellite imagery',
-    line: 'Enlarges satellite images for CNRS-L’s analysts, trained on the satellite’s own low-resolution bands instead of simulated blur.',
-    proof: 'Ahead of bicubic on all 44 real test tiles, at ×4 and ×10',
-    part: 'Building it for CNRS-L',
+  'aerial-super-resolution': {
+    kind: 'AI · drone and satellite imagery',
+    line: 'Sharpens drone and satellite imagery 1.25× to 4×, live on a video feed or across a whole map, tested against real aircraft photos.',
+    proof: '47% less real detail lost than bicubic, on real satellite images',
+    part: 'Began as R&D at CNRS-L; benchmark, training and tool by me',
     field: 'vision',
     image: {
-      src: '/images/authority/satellite-super-resolution/plate.webp',
-      alt: 'One patch of buildings and sheds split down the middle: blocky on the left in the satellite’s own 2 m colour bands, enlarged four times by my network on the right.',
+      src: '/images/authority/aerial-super-resolution/plate.webp',
+      alt: 'One 60 m patch of mobile homes and a road after Hurricane Helene, split down the middle: the blocky 50 cm satellite input on the left, my model’s 20 cm output on the right.',
     },
   },
   'posture-aware-classroom-desk': {

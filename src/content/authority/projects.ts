@@ -2,6 +2,200 @@ import type { ProjectRecord } from './types'
 
 export const projects: ProjectRecord[] = [
   {
+    slug: 'aerial-super-resolution',
+    state: 'ready',
+    title: 'Aerial super-resolution',
+    metaTitle:
+      'Aerial super-resolution: sharper drone and satellite imagery, tested on real aircraft photos',
+    metaDescription:
+      'A 0.7M-parameter network that enlarges drone and satellite imagery 1.25× to 4×. On real satellite images it loses 47% less real detail than bicubic at 20 cm.',
+    summary:
+      'A small network that enlarges drone and satellite imagery by 1.25× to 4×, from 50 cm pixels to 40, 30 or 20 cm. One tool handles photos, georeferenced orthomosaics, video files and a live camera. I test it against real aircraft photos of the same ground, not only against images I blurred myself. On 65 real satellite tiles it loses 47% less real detail than bicubic at 20 cm, with 29 times fewer parameters than HAT, and it keeps up with live video at about 18 frames a second on a 640 × 360 feed on an entry-level laptop GPU.',
+    role: 'It began as an R&D project at CNRS-L, where I work, and grew into an open tool.',
+    form: 'artifact',
+    schemaType: 'SoftwareSourceCode',
+    hero: {
+      kind: 'image',
+      media: {
+        src: '/images/authority/aerial-super-resolution/real-compare.webp',
+        alt: 'Two real test scenes at 20 cm, in five panels each: the 50 cm satellite input, bicubic, pretrained HAT, my model, and the aircraft photo of the same ground. Above, mobile homes and a road in North Carolina after Hurricane Helene; below, a tiled roof in Los Angeles after the January 2025 fires.',
+        caption:
+          'From 50 cm to 20 cm on real satellite images the model never saw. Left to right: the satellite input, bicubic, pretrained HAT, my model, and an aircraft photo of the same ground taken the same day to a few weeks apart. Imagery: Maxar Open Data Program, CC BY-NC 4.0, and NOAA (public domain); cropped and super-resolved.',
+        step: 'Compare',
+      },
+    },
+    answer: {
+      what: 'A super-resolution tool for aerial imagery: it enlarges drone and satellite pictures 1.25× to 4×, live on a video feed or across a whole orthomosaic, without losing its place on the map.',
+      problem:
+        'A drone flying higher, a cheaper camera or a 50 cm satellite pass all trade ground detail for coverage. Networks that sharpen images are usually scored on pictures their authors blurred themselves, which rewards models that learned that blur. On real satellite input, the big pretrained models barely change the picture.',
+      how: 'I built the test before the model: real satellite images paired with aircraft photos of the same ground, scored on how much real detail comes back and how much is invented. Then I trained a small IMDN network on 10 cm orthophotos degraded with a blur I measured from real satellite data. One command runs it on photos, GeoTIFFs, video and cameras.',
+      role: 'It began as R&D at CNRS-L, on satellite imagery. I built the benchmark, the training and the tool.',
+    },
+    stages: [
+      {
+        step: '01',
+        title: 'Satellite bands',
+        detail:
+          'The first version, at CNRS-L, learned from the satellite’s own low-resolution colour bands. A model tuned on simulated blur had scored well on simulated inputs and below bicubic on real ones. Trained on the real bands, mixed with random blur and noise, the small IMDN gained 0.73 dB over bicubic at ×4 (95% interval +0.56 to +0.90, counted per satellite image) on 44 tiles from the 2023 Libya floods and Morocco earthquake. Against an untuned HAT it was ahead in Morocco (+0.24 dB) and level in Libya (−0.03 dB).',
+      },
+      {
+        step: '02',
+        title: 'Real pairs',
+        detail:
+          'The real exam: 65 tiles from 17 WorldView-2 and GeoEye-1 images, over North Carolina after Hurricane Helene (October 2024) and Los Angeles after the January 2025 fires. Each is paired with a NOAA aircraft photo of the same ground at 7.5 to 15 cm, taken the same day to a few weeks later. Roofs lean differently from different viewing angles, so the aircraft photo is warped onto the satellite’s geometry in 8 m patches, using the plain bicubic enlargement so no model steers it.',
+      },
+      {
+        step: '03',
+        title: 'Measures',
+        detail:
+          'Every method is scored on real detail lost, detail invented, LPIPS and whether the output still agrees with its input. PSNR barely separates methods on real pairs and even favours blur, because light and shadows differ between two photographs. Intervals resample whole satellite images, not tiles. On top of the numbers sit a blind review pack, with bicubic, a GAN and the true photo hidden among the outputs, and a light table for comparing methods side by side, with a swipe and a blink.',
+      },
+      {
+        step: '04',
+        title: 'Training',
+        detail:
+          'IMDN, 0.7M parameters, trained on 1,200 tiles of 10 cm Catalan orthophotos (ICGC, CC BY 4.0) degraded to 50 cm with noise, compression and a sensor blur I measured: a spectral fit against the aircraft photos gives 0.40 to 0.65 input pixels, not the 0.39 usually assumed. HAT, retrained with the same recipe, came out softer, so the training data mattered more than the architecture. The best checkpoint by validation PSNR was the untrained one, so the trainer ships the last checkpoint.',
+      },
+      {
+        step: '05',
+        title: 'Compare',
+        detail:
+          '16 methods on four test sets, from bicubic and Lanczos to SwinIR, HAT, HAT-L, DAT, LIIF and Real-ESRGAN. On real satellite input the big pretrained transformers land within 0.05 dB of bicubic; at 20 cm mine scores 0.474 on LPIPS, a perceptual distance where lower is closer, to bicubic’s 0.606 and pretrained HAT’s 0.581. On held-out drone mosaics, shrunk to 50 cm by a model of the satellite sensor, mine gains 2.79 dB over bicubic at 20 cm, to pretrained HAT’s 2.07 dB.',
+      },
+      {
+        step: '06',
+        title: 'Use',
+        detail:
+          'One command, python -m satsr.enhance, enlarges a photo, a video file, a live camera, or a GeoTIFF orthomosaic of any size, window by window, keeping its coordinate system. That covers both uses: live video at about 18 frames a second on a 640 × 360 feed on a laptop RTX 5050, about 150 times faster than HAT, or post-processing for larger frames and whole maps.',
+      },
+    ],
+    measurements: [
+      {
+        label: 'Real detail lost, 20 cm',
+        value: '47% less',
+        context: 'than bicubic (26.9 to 50.6 per 100 detail pixels), on 65 real satellite tiles from 17 images',
+      },
+      {
+        label: 'Live video',
+        value: '18 fps',
+        context: '640 × 360 to 1280 × 720 on a laptop RTX 5050, to HAT’s 0.12 fps; larger frames are post-processing',
+      },
+      {
+        label: 'Drone test, 20 cm',
+        value: '+2.79 dB',
+        context: 'over bicubic (95% interval +2.38 to +3.22), to HAT’s +2.07; simulated 50 cm input',
+      },
+      {
+        label: 'Parameters',
+        value: '0.7M',
+        context: '29 times fewer than HAT’s 20.8M',
+      },
+    ],
+    limits: [
+      '10 cm from a single 50 cm image isn’t faithful: at 5× every method loses most of the real detail. The 10 cm drone picture here is the best case, on simulated input, and the tool stops at 4×.',
+      'The drone tests use simulated inputs: drone mosaics shrunk to 50 cm by a sensor model. The real-pair tests are satellite only. Real pairs from a drone flying low and high are the next test.',
+      'It invents a little more detail than the pretrained models (2.4 per 100 detail pixels, to HAT’s 0.5), and on real pairs its PSNR is 0.50 dB below bicubic, a measure that favours blur there.',
+      'Building detection, from the first version: on 44 real ×4 tiles, two frozen building detectors agreed slightly less with the real image’s buildings on my output than on SwinIR’s or HAT’s (F1 0.53 to 0.58 and 0.56 on the sharp-image detector, 0.76 to the best 0.78 on the robust one). GAN-style models score higher on the sharp detector but invent five to seven times more buildings.',
+      'It’s trained on straight-down orthophotos; oblique views and very different terrain are untested. The satellite pictures are Maxar Open Data under CC BY-NC 4.0, so they’re for non-commercial use.',
+    ],
+    media: [
+      {
+        src: '/images/authority/aerial-super-resolution/swipe.mp4',
+        poster: '/images/authority/aerial-super-resolution/swipe-poster.jpg',
+        alt: 'A swipe across a real 50 cm WorldView-2 image of mobile homes and a road in North Carolina, enlarged to 20 cm: bicubic on one side, my model on the other.',
+        caption:
+          'A real satellite image after Hurricane Helene, enlarged from 50 cm to 20 cm: bicubic on one side, mine on the other. Imagery: Maxar Open Data Program, CC BY-NC 4.0.',
+        step: 'Real pairs',
+      },
+      {
+        src: '/images/authority/aerial-super-resolution/fidelity.webp',
+        alt: 'A scatter chart of detail lost against detail invented for every method on the real test set at 20 cm: the pretrained transformers sit beside bicubic, Real-ESRGAN loses the least and invents the most, and my models lose about half of what bicubic loses.',
+        caption:
+          'Detail lost against detail invented, for every method at 20 cm on the 65 real tiles. Sharper is easy; sharper and true is the job.',
+        step: 'Measures',
+      },
+      {
+        src: '/images/authority/aerial-super-resolution/light-table.webp',
+        alt: 'The light table: four methods side by side on a real test tile, with synced zoom, per-method scores and ratings.',
+        caption:
+          'The light table I built to look closely: methods side by side with synced zoom, a swipe, a blink comparator and every output size at once. Imagery: Maxar Open Data Program, CC BY-NC 4.0.',
+        step: 'Measures',
+      },
+      {
+        src: '/images/authority/aerial-super-resolution/drone-compare.webp',
+        alt: 'Trees and a sports court in Göynük, Turkey, in five panels: a simulated 50 cm input, bicubic, pretrained HAT, my model at 10 cm, and the 5 cm drone photo.',
+        caption:
+          'A held-out drone mosaic, from 50 cm to 10 cm (5×, past the tool’s 4× limit). The 50 cm input is simulated: the 5 cm drone photo shrunk by a model of the satellite sensor. Imagery: OpenAerialMap, CC BY 4.0.',
+        step: 'Compare',
+      },
+    ],
+    sources: [
+      {
+        label: 'aerial-super-resolution on GitHub',
+        href: 'https://github.com/Kronbii/aerial-super-resolution',
+        kind: 'repository',
+        note: 'The tool, the benchmark, every results table, and a list of the project’s own mistakes.',
+      },
+      {
+        label: 'CNRS-L, the National Council for Scientific Research, Lebanon',
+        href: 'https://www.cnrs.edu.lb/',
+        kind: 'institution',
+        note: 'Where the project began, as R&D on satellite imagery.',
+      },
+      {
+        label: 'Maxar Open Data Program',
+        href: 'https://registry.opendata.aws/maxar-open-data/',
+        kind: 'listing',
+        note: 'The satellite images in the tests and the pictures here, under CC BY-NC 4.0.',
+      },
+      {
+        label: 'NOAA Emergency Response Imagery',
+        href: 'https://storms.ngs.noaa.gov/',
+        kind: 'listing',
+        note: 'The aircraft photos the satellite images are scored against, in the public domain.',
+      },
+      {
+        label: 'OpenAerialMap',
+        href: 'https://openaerialmap.org/',
+        kind: 'listing',
+        note: 'The 5 cm drone mosaics behind the drone tests, under CC BY 4.0.',
+      },
+      {
+        label: 'ICGC orthophotos of Catalonia',
+        href: 'https://www.icgc.cat/en',
+        kind: 'listing',
+        note: 'The 10 cm training imagery, under CC BY 4.0.',
+      },
+      {
+        label: 'IMDN: Lightweight Image Super-Resolution with Information Multi-distillation Network',
+        href: 'https://arxiv.org/abs/1909.11856',
+        kind: 'article',
+        note: 'The network I train, the same one behind my thermal super-resolution project.',
+      },
+      {
+        label: 'HAT: Activating More Pixels in Image Super-Resolution Transformer',
+        href: 'https://arxiv.org/abs/2205.04437',
+        kind: 'article',
+        note: 'The large transformer I compare against, pretrained and retrained.',
+      },
+    ],
+    articleSlug: '',
+    topics: ['computer-vision', 'applied-ai'],
+    keywords: [
+      'aerial super-resolution',
+      'drone imagery',
+      'satellite imagery',
+      'orthomosaic',
+      'super-resolution',
+      'remote sensing',
+      'IMDN',
+      'HAT',
+      'Maxar Open Data',
+      'NOAA',
+      'CNRS-L',
+    ],
+  },
+  {
     slug: 'five-inch-carbon-fiber-fpv-drone',
     state: 'ready',
     title: '5-inch carbon-fiber FPV drone',
@@ -845,154 +1039,6 @@ export const projects: ProjectRecord[] = [
       'Jetson Orin',
       'edge inference',
       'single-channel super-resolution',
-    ],
-  },
-  {
-    slug: 'satellite-image-super-resolution',
-    state: 'ready',
-    title: 'Satellite image super-resolution',
-    metaTitle:
-      'Satellite image super-resolution for CNRS-L, trained on real sensor pairs',
-    metaDescription:
-      'A small IMDN network I trained on the satellite’s own band pairs for CNRS-L: ahead of bicubic on all 44 real test tiles at ×4 and ×10, and ahead of the HAT transformer at ×4 at about 1/130th of its runtime.',
-    summary:
-      'A super-resolution system I’m building for the satellite imagery CNRS-L works with, so its analysts can zoom in and label buildings and small objects. Trained on the satellite’s own low-resolution bands rather than on simulated blur, a small IMDN network comes out closer to the real 0.5 m image than bicubic on all 44 test tiles, at ×4 and at ×10. At ×4 it’s also ahead of HAT, a much larger transformer, and runs about 130 times faster.',
-    role: 'I’m building it for CNRS-L, where I work in research and development.',
-    form: 'artifact',
-    schemaType: 'CreativeWork',
-    hero: {
-      kind: 'image',
-      media: {
-        src: '/images/authority/satellite-super-resolution/compare-x4.webp',
-        alt: 'Five versions of two 100 m satellite crops, a storage tank with a pipeline and a group of buildings and sheds: the satellite’s own 2 m input, bicubic, HAT, my IMDN tuned on real pairs, and the 0.5 m reference.',
-        caption:
-          '×4, from 2 m to 0.5 m. Left to right: the satellite’s own input, bicubic, HAT, my IMDN tuned on real pairs, and the 0.5 m reference; a storage tank above, buildings and sheds below. Imagery: Maxar Technologies, Maxar Open Data Program, CC BY-NC 4.0; cropped, resampled and super-resolved.',
-        step: 'Compare',
-      },
-    },
-    answer: {
-      what: 'A super-resolution system for satellite imagery: it enlarges a scene so an analyst can zoom in and label what’s in it, and it tries to stay faithful to the scene rather than invent detail.',
-      problem:
-        'CNRS-L’s analysts need to zoom into satellite imagery far enough to label buildings and small objects. Plain interpolation only makes the picture blurrier. The usual fix, a network trained on images blurred by a simulated sensor, didn’t survive real satellite data: on the satellite’s own bands it did worse than bicubic.',
-      how: 'I trained on the real thing. From Maxar’s open satellite imagery I built pairs where the low-resolution input is the satellite’s own colour bands, recorded at the same moment as the 0.5 m image, not a blurred copy of it: 467 training tiles, mixed half-and-half with random blur and noise. A small IMDN network, the one from my thermal super-resolution project, learns from those pairs at ×4 and at ×10.',
-      role: 'I’m building it for CNRS-L. I started in December 2026.',
-    },
-    stages: [
-      {
-        step: '01',
-        title: 'Benchmark',
-        detail:
-          '44 test tiles, 1000 × 1000 pixels at 0.5 m, from the Maxar Open Data Program: the Libya floods and the Morocco earthquake, both in September 2023, shot by GeoEye-1, WorldView-3 and WorldView-4. Each holds at least 20 buildings, picked with Microsoft’s building footprints, and no training tile comes from these places.',
-      },
-      {
-        step: '02',
-        title: 'Input',
-        detail:
-          'The low-resolution input is the satellite’s own multispectral bands, natively 1.3–1.7 m, resampled to 2 m for ×4 and to 5 m for ×10. The reference is Maxar’s pan-sharpened 0.5 m colour image.',
-      },
-      {
-        step: '03',
-        title: 'Simulate',
-        detail:
-          'The usual approach first: IMDN fine-tuned on a simulated sensor blur. It gained 2.47 dB on simulated inputs, then scored 1.33 dB below bicubic at ×4 and 2.91 dB below at ×10 on real ones, over-sharpening into halos.',
-      },
-      {
-        step: '04',
-        title: 'Retrain',
-        detail:
-          '467 training tiles of real input and target pairs from the satellite’s own bands, mixed half-and-half with random blur and noise. The model still keeps a 2.15 dB gain at ×4 on simulated inputs.',
-      },
-      {
-        step: '05',
-        title: 'Compare',
-        detail:
-          'Against bicubic, IMDN off the shelf and HAT, a state-of-the-art transformer, on the same 44 tiles. Every gain is a per-tile difference from bicubic, averaged, with a 95% confidence interval.',
-      },
-    ],
-    measurements: [
-      {
-        label: '×4 on real input',
-        value: '+0.73 dB',
-        context: 'PSNR over bicubic (±0.12), ahead on 44 of 44 test tiles',
-      },
-      {
-        label: '×10 on real input',
-        value: '+0.56 dB',
-        context: 'PSNR over bicubic (±0.07), ahead on 44 of 44 tiles',
-      },
-      {
-        label: 'Against HAT, ×4',
-        value: '+0.37 dB',
-        context: 'ahead on 34 of 44 tiles; LPIPS 0.405 to HAT’s 0.447',
-      },
-      {
-        label: 'Speed, ×4',
-        value: '19 ms',
-        context: 'per 1000 × 1000 output, to HAT’s 2.5 s; fp16 on an RTX 5050 laptop GPU',
-      },
-      {
-        label: 'Parameters',
-        value: '0.72M',
-        context: 'at ×4 (0.86M at ×10), to HAT’s 20.8M',
-      },
-    ],
-    limits: [
-      'At ×10 the output is faithful but soft. It doesn’t bring back individual buildings, and I haven’t found open work that does at ×10 from real input.',
-      'At ×10 HAT looks sharper and scores better on LPIPS, a perceptual measure (0.558 to my 0.632), but it invents structure, like stripes on roofs that aren’t there. For labeling, faithful matters more than sharp.',
-      'Most of the blur at 5 m comes from averaging the bands over an area, so ×10 is only partly real sensor blur. At ×4 the blur is the sensor’s own.',
-      'These are image measures, PSNR and LPIPS, on one benchmark of 44 tiles from two regions. There’s no building-detection result yet, and it hasn’t been tested on CNRS-L’s own imagery; which sensor that will come from is still open.',
-    ],
-    media: [
-      {
-        src: '/images/authority/satellite-super-resolution/compare-x10.webp',
-        alt: 'The same two satellite crops at ×10: the satellite’s own 5 m input, bicubic, HAT with sharp but invented roof stripes, my IMDN soft but faithful, and the 0.5 m reference.',
-        caption:
-          '×10, from 5 m to 0.5 m, on the same ground. HAT looks sharper but invents structure, like the stripes on the roofs below; mine stays faithful to the scene but soft. Imagery: Maxar Technologies, Maxar Open Data Program, CC BY-NC 4.0; cropped, resampled and super-resolved.',
-        step: 'Compare',
-      },
-    ],
-    sources: [
-      {
-        label: 'CNRS-L, the National Council for Scientific Research, Lebanon',
-        href: 'https://www.cnrs.edu.lb/',
-        kind: 'institution',
-      },
-      {
-        label: 'Maxar Open Data Program',
-        href: 'https://registry.opendata.aws/maxar-open-data/',
-        kind: 'listing',
-        note: 'The satellite imagery the benchmark and the pictures here come from, under CC BY-NC 4.0.',
-      },
-      {
-        label: 'Microsoft Global ML Building Footprints',
-        href: 'https://github.com/microsoft/GlobalMLBuildingFootprints',
-        kind: 'listing',
-        note: 'Used to pick test tiles with at least 20 buildings; not shown in any picture.',
-      },
-      {
-        label: 'IMDN: Lightweight Image Super-Resolution with Information Multi-distillation Network',
-        href: 'https://arxiv.org/abs/1909.11856',
-        kind: 'article',
-        note: 'The network I start from, the same one behind my thermal super-resolution project.',
-      },
-      {
-        label: 'HAT: Activating More Pixels in Image Super-Resolution Transformer',
-        href: 'https://arxiv.org/abs/2205.04437',
-        kind: 'article',
-        note: 'The state-of-the-art transformer I compare against, off the shelf.',
-      },
-    ],
-    articleSlug: '',
-    topics: ['computer-vision', 'applied-ai'],
-    keywords: [
-      'satellite image super-resolution',
-      'super-resolution',
-      'satellite imagery',
-      'remote sensing',
-      'IMDN',
-      'HAT',
-      'Maxar Open Data',
-      'CNRS-L',
     ],
   },
   {

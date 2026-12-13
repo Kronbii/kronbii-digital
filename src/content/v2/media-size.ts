@@ -1,6 +1,13 @@
 /** Generated from public/ by measuring each file; regenerate when media changes. */
 
 export const mediaSize: Record<string, [number, number]> = {
+  '/images/authority/aerial-super-resolution/real-compare.webp': [1780, 806],
+  '/images/authority/aerial-super-resolution/drone-compare.webp': [1780, 402],
+  '/images/authority/aerial-super-resolution/fidelity.webp': [1230, 780],
+  '/images/authority/aerial-super-resolution/light-table.webp': [1680, 1000],
+  '/images/authority/aerial-super-resolution/swipe-poster.jpg': [480, 480],
+  '/images/authority/aerial-super-resolution/plate.webp': [800, 800],
+  '/images/authority/aerial-super-resolution/card.webp': [1600, 1000],
   '/images/authority/imu-bench/imx-live.png': [1600, 1000],
   '/images/authority/imu-bench/px4-sitl.png': [1600, 1000],
   '/images/authority/imu-bench/signals.png': [1600, 926],
@@ -39,9 +46,6 @@ export const mediaSize: Record<string, [number, number]> = {
   '/images/authority/spherical-panorama/stage2-matches.jpg': [1200, 1058],
   '/images/authority/spherical-panorama/stage3-many.jpg': [2048, 1024],
   '/images/authority/thermal-super-resolution/x2-showcase.webp': [1424, 627],
-  '/images/authority/satellite-super-resolution/compare-x4.webp': [1016, 430],
-  '/images/authority/satellite-super-resolution/compare-x10.webp': [1016, 430],
-  '/images/authority/satellite-super-resolution/plate.webp': [800, 800],
   '/images/authority/thermal-super-resolution/x3-showcase.webp': [1424, 627],
   '/images/authority/bsheel/bsheel-active-quest.jpg': [780, 1688],
   '/images/authority/bsheel/bsheel-feed.jpg': [780, 1688],

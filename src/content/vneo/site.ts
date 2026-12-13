@@ -175,9 +175,10 @@ export type ShowItem = WorkItem & {
 
 /**
  * The work, as one tight grid, from most to least important: the landmine
- * robot and the drone first, then OmniSign, the rotor-fault study, the
- * road-speed audit and the thermal model. The six after them are benched:
- * the home page shows six, and All projects shows everything.
+ * robot, aerial super-resolution and the drone first, then OmniSign, the
+ * rotor-fault study and the thermal model, then the desk, the race car and
+ * the road-speed audit. The six after them are benched: the home page shows
+ * nine (three by three), and All projects shows everything.
  */
 const shelf: ShowItem[] = [
   {
@@ -188,6 +189,15 @@ const shelf: ShowItem[] = [
     image: {
       src: '/images/authority/landmine/navigation-tile.mp4',
       poster: '/images/authority/landmine/navigation-tile-poster.jpg',
+    },
+  },
+  {
+    ...workItem('aerial-super-resolution', undefined, ''),
+    alt: 'A real satellite image after Hurricane Helene, split down the middle: the 50 cm input on the left, my model’s 20 cm output on the right.',
+    size: 'wide',
+    area: 'aer',
+    image: {
+      src: '/images/authority/aerial-super-resolution/card.webp',
     },
   },
   {
@@ -221,6 +231,34 @@ const shelf: ShowItem[] = [
     },
   },
   {
+    ...workItem(
+      'thermal-super-resolution',
+      { kind: 'shot', id: 'heat' },
+      'The low-resolution thermal input, swept by its ×3 output.'
+    ),
+    size: 'tall',
+    area: 'heat',
+  },
+  {
+    ...workItem('posture-aware-classroom-desk', undefined, ''),
+    alt: 'The desk outside RHU, rising and tilting on its own.',
+    size: 'tall',
+    area: 'desk',
+    image: {
+      src: '/images/authority/smart-desk/demo-tile.mp4',
+      poster: '/images/authority/smart-desk/demo-tile-poster.jpg',
+    },
+  },
+  {
+    ...workItem(
+      'brainiacs-autonomous-race-car',
+      { kind: 'shot', id: 'see' },
+      'The car’s camera view, its edges, its strongest corners, and the lock.'
+    ),
+    size: 'tall',
+    area: 'race',
+  },
+  {
     ...workItem('road-speed-audit', undefined, ''),
     size: 'wide',
     area: 'road',
@@ -234,31 +272,12 @@ const shelf: ShowItem[] = [
   },
   {
     ...workItem(
-      'thermal-super-resolution',
-      { kind: 'shot', id: 'heat' },
-      'The low-resolution thermal input, swept by its ×3 output.'
-    ),
-    size: 'tall',
-    area: 'heat',
-  },
-  {
-    ...workItem(
       '360-spherical-panorama-stitching',
       { kind: 'shot', id: 'map' },
       '309 frames from one phone sweep, closing into one sphere.'
     ),
     size: 'wide',
     area: 'pano',
-    home: false,
-  },
-  {
-    ...workItem(
-      'brainiacs-autonomous-race-car',
-      { kind: 'shot', id: 'see' },
-      'The car’s camera view, its edges, its strongest corners, and the lock.'
-    ),
-    size: 'wide',
-    area: 'race',
     home: false,
   },
   {
