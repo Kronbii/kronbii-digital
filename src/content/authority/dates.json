@@ -1,12 +1,12 @@
 {
   "projects": {
+    "aerial-super-resolution": "2026-12-13",
     "five-inch-carbon-fiber-fpv-drone": "2026-11-03",
     "360-spherical-panorama-stitching": "2026-11-03",
     "easypid-arduino-library": "2026-11-03",
     "imu-bench": "2026-10-27",
     "brainiacs-autonomous-race-car": "2026-11-03",
     "thermal-super-resolution": "2026-11-03",
-    "satellite-image-super-resolution": "2026-12-02",
     "pid-light-tracking-robot": "2026-11-03",
     "fine-crack-tracing-toolkit": "2026-11-07",
     "multilingual-medical-prescription-ocr": "2026-11-03",
