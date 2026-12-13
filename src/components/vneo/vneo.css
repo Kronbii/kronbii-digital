@@ -2215,7 +2215,7 @@
   min-height: 320px;
 }
 
-/* ---------- the projects grid: one card format, three by two ---------- */
+/* ---------- the projects grid: one card format, three by three ---------- */
 /* (li.vn-tile outranks the bento's own size rules, .vn-tile.is-big and the like) */
 @media (min-width: 1021px) {
   [data-vneo] .vn-showcase {

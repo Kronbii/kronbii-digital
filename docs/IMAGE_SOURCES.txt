@@ -32,12 +32,14 @@ thermal-super-resolution/x2-showcase.png
   source:   https://github.com/Kronbii/thermal-super-resolution/blob/main/results/showcase/_x2_showcase.png
 thermal-super-resolution/x3-showcase.png
   source:   https://github.com/Kronbii/thermal-super-resolution/blob/main/results/showcase/_x3_showcase.png
-satellite-super-resolution/compare-x4.webp, compare-x10.webp, plate.webp, og.jpg
-  source:   Rami's satellite super-resolution benchmark (its repository is not public yet): the
-            comparison figures and 200 x 200 panels it exports; plate.webp splits a 400 x 400 x4 pair (200 m
-            across) down the middle, input on the left, output on the right, og.jpg pads the x4 figure to 1200 x 630
-  imagery:  Maxar Technologies, Maxar Open Data Program, https://registry.opendata.aws/maxar-open-data/,
-            CC BY-NC 4.0 (Libya floods, WorldView-3; cropped, resampled and super-resolved; no metadata)
+aerial-super-resolution/real-compare.webp, drone-compare.webp, fidelity.webp, light-table.webp, swipe.mp4, swipe-poster.jpg, og.jpg, plate.webp, card.webp
+  source:   https://github.com/Kronbii/aerial-super-resolution/tree/main/results/figures/readme (Rami's own
+            figures): real-compare and drone-compare have the figure title and credit line cropped off, and
+            drone-compare keeps only its Göynük row; swipe.mp4 is swipe.gif re-encoded; og.jpg pads real-compare to 1200 x 630; plate.webp and
+            card.webp are its text-free web plates (results/figures/web), one real Helene tile split input | output
+  imagery:  real-compare, swipe, light-table, plate, card: Maxar Open Data Program, https://registry.opendata.aws/maxar-open-data/,
+            CC BY-NC 4.0, and NOAA Emergency Response Imagery, https://storms.ngs.noaa.gov/, public domain
+            (cropped and super-resolved); drone-compare: OpenAerialMap, CC BY 4.0, input simulated
 fine-crack/test-frame.png
   source:   https://github.com/Kronbii/fine-crack-detection/blob/main/test-frames/test.png
 fine-crack/hero.jpg, fine-crack/real-gallery.jpg, fine-crack/trace-run.mp4, fine-crack/trace-run-poster.jpg
@@ -76,7 +78,7 @@ RE-ENCODED FOR THE WEB (2026-10-06)
 
 To keep the pages light, some files are re-encoded copies of the sources above,
 with no other change: spherical-panorama/goat.webp (from GOAT.gif, animated
-WebP), smart-desk/demo.webp (from demo.gif, animated WebP at 640 px wide),
+WebP), smart-desk/demo.webp (from demo.gif, animated WebP at 640 px wide; demo-tile.mp4 and demo-tile-poster.jpg re-encode it for the home card),
 race-car/demo.webp, and thermal-super-resolution/x2-showcase.webp and
 x3-showcase.webp (from their PNGs).
 

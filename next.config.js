@@ -16,6 +16,12 @@ const nextConfig = {
       { source: '/vneo/:path*', destination: '/:path*', permanent: true },
       // a topic taken off the site
       { source: '/topics/local-first-software', destination: '/topics', permanent: true },
+      // the satellite project grew into aerial (drone and satellite) super-resolution
+      {
+        source: '/projects/satellite-image-super-resolution',
+        destination: '/projects/aerial-super-resolution',
+        permanent: true,
+      },
       // projects taken off the site whose write-ups stay
       ...[
         ['basira-retinal-screening', 'designing-a-council-of-models-for-retinal-screening'],
