@@ -8,9 +8,9 @@ export const projects: ProjectRecord[] = [
     metaTitle:
       'Aerial super-resolution: sharper drone and satellite imagery, tested on real aircraft photos',
     metaDescription:
-      'A 0.7M-parameter network that enlarges drone and satellite imagery 1.25× to 4×. On real satellite images it loses 47% less real detail than bicubic at 20 cm.',
+      'A 0.7M-parameter network that enlarges drone and satellite imagery 1.25× to 4×. On real satellite images it loses 43% less real detail than bicubic at 20 cm, and invents little.',
     summary:
-      'A small network that enlarges drone and satellite imagery by 1.25× to 4×, from 50 cm pixels to 40, 30 or 20 cm. One tool handles photos, georeferenced orthomosaics, video files and a live camera. I test it against real aircraft photos of the same ground, not only against images I blurred myself. On 65 real satellite tiles it loses 47% less real detail than bicubic at 20 cm, with 29 times fewer parameters than HAT, and it keeps up with live video at about 18 frames a second on a 640 × 360 feed on an entry-level laptop GPU.',
+      'A small network that enlarges drone and satellite imagery by 1.25× to 4×, from 50 cm pixels to 40, 30 or 20 cm. One tool handles photos, georeferenced orthomosaics, video files and a live camera. I test it against real aircraft photos of the same ground, not only against images I blurred myself. On 65 real satellite tiles it loses 43% less real detail than bicubic at 20 cm while inventing little, with 29 times fewer parameters than HAT, and it keeps up with live video at about 18 frames a second on a 640 × 360 feed on an entry-level laptop GPU.',
     role: 'It began as an R&D project at CNRS-L, where I work, and grew into an open tool.',
     form: 'artifact',
     schemaType: 'SoftwareSourceCode',
@@ -54,13 +54,13 @@ export const projects: ProjectRecord[] = [
         step: '04',
         title: 'Training',
         detail:
-          'IMDN, 0.7M parameters, trained on 1,200 tiles of 10 cm Catalan orthophotos (ICGC, CC BY 4.0) degraded to 50 cm with noise, compression and a sensor blur I measured: a spectral fit against the aircraft photos gives 0.40 to 0.65 input pixels, not the 0.39 usually assumed. HAT, retrained with the same recipe, came out softer, so the training data mattered more than the architecture. The best checkpoint by validation PSNR was the untrained one, so the trainer ships the last checkpoint.',
+          'IMDN, 0.7M parameters, trained on 1,200 tiles of 10 cm Catalan orthophotos (ICGC, CC BY 4.0) degraded to 50 cm with noise, compression and a sensor blur I measured: a spectral fit against the aircraft photos gives 0.40 to 0.65 input pixels, not the 0.39 usually assumed. HAT, retrained with the same recipe, came out softer, so the training data mattered more than the architecture. The best checkpoint by validation PSNR was the untrained one, so the trainer ships the last checkpoint. Then I fine-tuned it on 122 real satellite and aircraft pairs from Hurricane Melissa in Jamaica. A plain pixel loss made it blur, and a looser one taught it the aircraft photos’ lighting, lifting shadows by 20 grey levels. Teaching only fine detail from the photos, with the output’s brightness tied to the input, kept nearly all the detail and cut the invented detail to a third.',
       },
       {
         step: '05',
         title: 'Compare',
         detail:
-          '16 methods on four test sets, from bicubic and Lanczos to SwinIR, HAT, HAT-L, DAT, LIIF and Real-ESRGAN. On real satellite input the big pretrained transformers land within 0.05 dB of bicubic; at 20 cm mine scores 0.474 on LPIPS, a perceptual distance where lower is closer, to bicubic’s 0.606 and pretrained HAT’s 0.581. On held-out drone mosaics, shrunk to 50 cm by a model of the satellite sensor, mine gains 2.79 dB over bicubic at 20 cm, to pretrained HAT’s 2.07 dB.',
+          '16 methods on four test sets, from bicubic and Lanczos to SwinIR, HAT, HAT-L, DAT, LIIF and Real-ESRGAN. On real satellite input the big pretrained transformers land within 0.05 dB of bicubic; at 20 cm mine scores 0.490 on LPIPS, a perceptual distance where lower is closer, to bicubic’s 0.606 and pretrained HAT’s 0.581. On held-out drone mosaics, shrunk to 50 cm by a model of the satellite sensor, mine gains 2.81 dB over bicubic at 20 cm, to pretrained HAT’s 2.07 dB.',
       },
       {
         step: '06',
@@ -72,8 +72,8 @@ export const projects: ProjectRecord[] = [
     measurements: [
       {
         label: 'Real detail lost, 20 cm',
-        value: '47% less',
-        context: 'than bicubic (26.9 to 50.6 per 100 detail pixels), on 65 real satellite tiles from 17 images',
+        value: '43% less',
+        context: 'than bicubic (28.8 to 50.6 per 100 detail pixels), inventing a third as much as before, on 65 real satellite tiles from 17 images',
       },
       {
         label: 'Live video',
@@ -82,8 +82,8 @@ export const projects: ProjectRecord[] = [
       },
       {
         label: 'Drone test, 20 cm',
-        value: '+2.79 dB',
-        context: 'over bicubic (95% interval +2.38 to +3.22), to HAT’s +2.07; simulated 50 cm input',
+        value: '+2.81 dB',
+        context: 'over bicubic (95% interval +2.44 to +3.21), to HAT’s +2.07; simulated 50 cm input',
       },
       {
         label: 'Parameters',
@@ -94,9 +94,10 @@ export const projects: ProjectRecord[] = [
     limits: [
       '10 cm from a single 50 cm image isn’t faithful: at 5× every method loses most of the real detail. The 10 cm drone picture here is the best case, on simulated input, and the tool stops at 4×.',
       'The drone tests use simulated inputs: drone mosaics shrunk to 50 cm by a sensor model. The real-pair tests are satellite only. Real pairs from a drone flying low and high are the next test.',
-      'It invents a little more detail than the pretrained models (2.4 per 100 detail pixels, to HAT’s 0.5), and on real pairs its PSNR is 0.50 dB below bicubic, a measure that favours blur there.',
+      'It’s a little softer than the version trained without real pairs, which looked crisper but invented three times as much (2.4 per 100 detail pixels, to 0.8 now and pretrained HAT’s 0.5). On real pairs its PSNR is level with bicubic.',
+      'The real training pairs all come from one event, Hurricane Melissa in Jamaica (122 tiles). They held up on North Carolina and Los Angeles, but more events with 15 cm photos would make the fine-tune more robust.',
       'Building detection, from the first version: on 44 real ×4 tiles, two frozen building detectors agreed slightly less with the real image’s buildings on my output than on SwinIR’s or HAT’s (F1 0.53 to 0.58 and 0.56 on the sharp-image detector, 0.76 to the best 0.78 on the robust one). GAN-style models score higher on the sharp detector but invent five to seven times more buildings.',
-      'It’s trained on straight-down orthophotos; oblique views and very different terrain are untested. The satellite pictures are Maxar Open Data under CC BY-NC 4.0, so they’re for non-commercial use.',
+      'It’s trained on straight-down orthophotos; oblique views and very different terrain are untested. The satellite pictures are Maxar Open Data under CC BY-NC 4.0, so they’re for non-commercial use, and so are the default model’s weights, fine-tuned on them; the earlier model, trained only on CC BY imagery, stays available for commercial use.',
     ],
     media: [
       {
@@ -109,7 +110,7 @@ export const projects: ProjectRecord[] = [
       },
       {
         src: '/images/authority/aerial-super-resolution/fidelity.webp',
-        alt: 'A scatter chart of detail lost against detail invented for every method on the real test set at 20 cm: the pretrained transformers sit beside bicubic, Real-ESRGAN loses the least and invents the most, and my models lose about half of what bicubic loses.',
+        alt: 'A scatter chart of detail lost against detail invented for every method on the real test set at 20 cm: the pretrained transformers sit beside bicubic, Real-ESRGAN loses the least and invents the most, and my default model loses 43% less than bicubic while inventing little.',
         caption:
           'Detail lost against detail invented, for every method at 20 cm on the 65 real tiles. Sharper is easy; sharper and true is the job.',
         step: 'Measures',

@@ -104,7 +104,7 @@ export const plain: Record<string, PlainWork> = {
   'aerial-super-resolution': {
     kind: 'AI · drone and satellite imagery',
     line: 'Sharpens drone and satellite imagery 1.25× to 4×, live on a video feed or across a whole map, tested against real aircraft photos.',
-    proof: '47% less real detail lost than bicubic, on real satellite images',
+    proof: '43% less real detail lost than bicubic on real satellite images, with little invented',
     part: 'Began as R&D at CNRS-L; benchmark, training and tool by me',
     field: 'vision',
     image: {
