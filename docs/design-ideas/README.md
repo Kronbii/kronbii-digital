@@ -8,6 +8,7 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 - **Experience section, five takes** (November 2026) — v1 strips, v2 radar, v3 index, v4 passes, v5 departures; v3 is the live one, the other four are kept for other sections
 - **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 is the hero
 - **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live
+- **Controls: a project's colour and icon** (December 2026) — twelve swatches and a searchable icon grid, opened from the thing it changes
 - **Decluttering patterns** — quieter pages without losing anything
 - **Ways of working** — how to explore options and let Rami decide by looking
 - **Earlier ideas still in the code** — a catalogue from the site's previous versions
@@ -399,6 +400,34 @@ The scripts import `card.py` and `parts.py` from `~/repos/Kronbii` and the font 
 To swap the live header for one of these, port its function into `island.py` (or a sibling script) in the README repo and give it a phone version, as `island.py`'s `phone()` does: README pictures need a 320-unit twin, or the text shrinks to a third on phones.
 
 **Watch out.** Double quotes inside an SVG's `aria-label` break the whole file: `esc()` only escapes `&<>`, so use curly quotes. Light and dark need their own ink: dark-mode engravings draw the light, so dark sweaters vanish. Keep `mix-blend-mode` fringes to two pens (multiply on light, screen on dark), as the rest of the README does.
+
+---
+
+## Controls: a project's colour and icon
+
+Built 2026-12-15 for Cockpit, after Rami asked for the "ability to customize color, etc..." of the projects in the sidebar, "maybe also add an icon". He agreed it from a mock-up drawn over the real app, then picked the hand-picked icon set over searching the whole icon library. It is the way to let someone give a thing in a list its own colour and symbol: a project, a calendar, a tag, a folder.
+
+![the picker open beside a project in Cockpit's sidebar: the project's tile and name, twelve colour swatches with a tick on the chosen one, a search box, and a grid of line icons whose first square is the project's initial](img/controls-project-look.webp)
+
+**What it is.** A small panel with three parts under the project's own tile and name: twelve round colour swatches in two rows of six (the chosen one ringed and ticked), a pill search box, and a grid of line icons eight across, six rows tall, scrolling for the rest. The first square of the grid is the project's initial, which means "no icon". A quiet foot says "Saved as you pick" beside a Reset pill. It opens from the thing it changes: a right-click on the project's row (beside the row, past the sidebar's edge), the project page's ··· menu, or the project's tile next to its title (under the tile).
+
+**Why it works.** Nothing to confirm: every click is the answer, and the tile in the panel's head, the sidebar row and the page title all change at once, so the result is judged where it will be seen. The colours are the app's own categorical palette (Juno's eight plus teal, magenta, brown and grey, each with a light and a dark value), so any pick sits with the rest of the system. The initial stays the default, so a list where nobody has picked anything looks exactly as it did; the colour by order (by when each project was made, so reordering never repaints) only gives way to a colour someone chose. Search takes everyday words as well as icon names: "uni" finds the graduation cap, "cedar" the pine tree.
+
+**How it is built.** `components/project-look.tsx`, `lib/project-look.ts` and `app/styles/look.css` in `~/repos/cockpit`. The choice is saved as two names (`teal`, `satellite`) in nullable columns; the list of names, with each icon's search words, lives in one file that both the server (which refuses anything else) and the picker read. One picker serves the whole app from a provider at the frame (`LookProvider`), so any tile can open it and every tile reads the same pending picks: React's `useOptimistic` shows a pick everywhere at once while it saves, and the saved page replaces it. The panel is a `popover="auto"` (light dismiss and Escape for free) placed with `position: fixed` from the element it came from, and kept on screen on scroll and resize. Icons are lucide's, imported by name, so only the offered ones are in the bundle.
+
+**Motion.** The panel rises 4 px into place over 180 ms on the house ease; a swatch grows slightly under the pointer; the tile in the panel's head fades to a new colour. Under reduced motion the panel simply appears.
+
+**Keyboard and screen readers.** The panel is a labelled dialog ("Colour and icon of Research"). Focus lands on the chosen swatch; arrow keys move through the swatches and through the icon grid (up and down by a row), Enter or Space picks, Escape closes and gives focus back to what opened it. Swatches and icons are buttons with `aria-pressed` and their names ("Teal", "Graduation cap"); each group is one tab stop.
+
+**On a phone.** The same panel, never wider than the screen, opened from the page's ··· menu or its title tile (a long press on a sidebar row already drags it, and a right-click doesn't exist).
+
+**Also good for.** A calendar's or a label's colour, a folder or a notebook, a saved search, a person's avatar colour, a dashboard's widgets.
+
+**Watch out for.**
+- Keep the palette small and the system's own: free colour pickers give clashing tiles that ignore light and dark.
+- A sidebar row that can be dragged and right-clicked: let the drag sensor take the left button only, and leave touch long-presses to the drag.
+- Opened from inside a modal dialog (the phone's sidebar drawer), a popover rendered outside it is inert: open it from the page instead, or render it inside the dialog.
+- On touch screens a hover-only control is always shown, so anything that steps aside on hover (an open count next to an unfold arrow) needs its own place there.
 
 ---
 
