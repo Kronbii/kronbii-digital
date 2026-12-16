@@ -9,6 +9,7 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 - **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 is the hero
 - **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live
 - **Controls: a project's colour and icon** (December 2026) — twelve swatches and a searchable icon grid, opened from the thing it changes
+- **A quieter tasks page** (December 2026) — Cockpit's tick, view tabs, cursor and motion: a soft-square tick that carries status and priority, plain-word tabs with a sliding underline, a quieter lock-on, and motion that moves only transform and opacity
 - **Decluttering patterns** — quieter pages without losing anything
 - **Ways of working** — how to explore options and let Rami decide by looking
 - **Earlier ideas still in the code** — a catalogue from the site's previous versions
@@ -48,7 +49,7 @@ Light theme (apps): brand `#4d6b40` on `#f4f4ef`. Tokens live in `src/components
 - `src/components/v7/tempo.ts` — `B` (one beat), `focusIn`, `focusOut`, and the `fx` class that fringes text through `--ca`.
 - `src/components/v7/optic.tsx` — real chromatic aberration for photographs, without SVG filters.
 
-**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`.
+**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`. The tick, view tabs, cursor and motion rules for an app are under *A quieter tasks page*.
 
 ---
 
@@ -428,6 +429,161 @@ Built 2026-12-15 for Cockpit, after Rami asked for the "ability to customize col
 - A sidebar row that can be dragged and right-clicked: let the drag sensor take the left button only, and leave touch long-presses to the drag.
 - Opened from inside a modal dialog (the phone's sidebar drawer), a popover rendered outside it is inert: open it from the page instead, or render it inside the dialog.
 - On touch screens a hover-only control is always shown, so anything that steps aside on hover (an open count next to an unfold arrow) needs its own place there.
+
+---
+
+## A quieter tasks page: tick, tabs, cursor, motion
+
+Built 2026-12-16 for Cockpit, after Rami asked for smoother motion and more polish without making the app slow, a nicer tick than the circle, a better cursor, and a tasks header with less clutter. Each option was drawn as a mock-up over his own tasks page, in light and dark, to choose from. Four ideas came out of it, each reusable on its own: the tick, the view tabs, the cursor and the motion rules. Code in `~/repos/cockpit`; it shipped as Cockpit PR #29.
+
+![Cockpit's tasks page after the pass: a project title in the serif, a calm add field, the words List, Board, Table and Calendar on one hairline with List underlined, and a category of tasks whose soft-square ticks show in progress as a filled inner square and high priority as a red edge](img/quiet-tasks-page.webp)
+
+<img src="img/quiet-tasks-phones.webp" alt="the same page on a phone, with the view words turned into icons over the underline, beside the Ideas page with All, Ideas and Projects as plain words" width="520">
+
+### The tick: a soft square that says the status
+
+![four takes on the tick, one over the other on the same five tasks: Now (circles, in-progress pills, red flags), A (soft squares, pills and flags kept), B (soft squares, a red edge for high priority, no flag), C (lighter circles with a faint tick)](img/status-tick-options.webp)
+
+**What was explored.**
+- *Now*: a circle, half filled for in progress, beside an IN PROGRESS pill, a red flag for high priority, and a red stripe on board cards.
+- *A · Soft square*: a square with soft corners. In progress is a smaller filled square inside it; under the pointer a faint tick shows what a click will do. The pills and the flag stay.
+- *B · Soft square with a red edge*: A, plus a red edge for high priority, so the flag goes. **Chosen.**
+- *C · Lighter circle with a faint tick*: the circle kept, thinner, with a faint tick always showing.
+
+![A and B in the dark theme](img/status-tick-options-dark.webp)
+
+**What it is.** One small square per task. Empty: not started. A filled square inside: in progress (teal when it is in QA). A red edge: high priority, on top of any of those. Filled with a tick: done. Since the tick now says the status and the priority, rows and board cards drop the status pills, the flag and the card's red stripe.
+
+**Why it works.** A list is scanned for two things, what is moving and what matters, and one shape at the start of the row answers both, so each row loses two or three badges. The square reads as a box to tick at a glance; the inner square is the same shape smaller, so in progress reads as "started" rather than as another icon.
+
+**How it is built.** CSS on a plain button (`.check` in `app/styles/motion.css`; the `Check` component in `components/tasks/bits.tsx`), with its state in data attributes: `data-doing`, `data-qa`, `data-high`, `data-done`. The box is 19 px with a 1.5 px border at 26 % ink and 6 px corners. The inner square is the button's own content box painted (`padding: 3px; background: var(--brand) content-box`), so there is no extra element. The tick mark is an SVG used as a CSS mask on `::after` and coloured with `background-color`: the project's colour on hover, the button-text colour (`--brand-ink`) when done, so it reads on every project colour.
+
+**Motion.** Ticked here (not when a done task merely loads), the box pops (scale 0.86 → 1.06 → 1 over 320 ms), the mark draws in from left to right (`clip-path`, 260 ms) and a line sweeps through the title, line by line when it wraps (a `linear-gradient` background on the inline title growing from 0 to 100 %, 300 ms). Reopening draws the line back. Under reduced motion the pop goes; the mark and the line still draw in.
+
+**Keyboard and screen readers.** The tick is a button named "Mark “…” done" or "Reopen “…”". Its tooltip says the status and priority in words ("In progress. High priority. Click when done"), and screen readers read that as its description.
+
+**On a phone.** The same tick; the row's date moves under the title.
+
+**Also good for.** Any checklist where a status pill sits next to a checkbox: a reading list (to read, reading, read), a packing list, a test plan, a recipe's steps, a job-application tracker.
+
+**Watch out for.**
+- Colour alone can't carry priority: keep it in words too, in the tooltip and in the task's panel.
+- Paint the mark in the accent's text colour, not a fixed dark tick, or it disappears on dark project colours.
+- A real checkbox that borrows the class name ("Also put it on my calendar") must stay the platform's own: `appearance: auto` and `accent-color`.
+
+### View tabs: words and an underline
+
+![three takes on the tasks header: Now (uppercase LIST, BOARD, TABLE, CALENDAR in an outlined pill track, Display and Category pills), 1 (plain words on a hairline, the chosen one underlined, Display as an icon), 2 (a grey track with the chosen view as a white tab)](img/view-tabs-options.webp)
+
+**What was explored.**
+- *Now*: LIST, BOARD, TABLE, CALENDAR in uppercase mono with icons, inside an outlined pill track, the chosen one in a tinted pill; then Display and + Category as outlined pills, and an add bar always showing its category, Due and Add.
+- *1 · Quiet*: plain words, the chosen one in ink with an underline, all standing on one hairline. Display becomes an icon, New category moves into the ⋯ menu, and the add bar is a calm filled field whose category, date and Add appear once you start typing. **Chosen.**
+- *2 · Soft switch*: a grey track with the chosen view as a white tab, icons kept, Display in words.
+
+Rami couldn't choose between 1 and 2 ("idk which looks nicer"), so the quiet tabs went in.
+
+![1 and 2 in the dark theme](img/view-tabs-options-dark.webp)
+
+**Why it works.** Switching views is moving around, not doing something, so it reads best as tabs rather than as buttons. Words on a hairline add no box to a page already made of cards, and the header goes from four outlined groups to one line.
+
+**How it is built.** The `.tabs` rules in `app/styles/motion.css`: 14 px sans at weight 600 in `--ink-3`, the chosen one in `--ink`. The bar's bottom border is the hairline, and the tabs sit 1 px into it so the underline lies on the line. The underline is `<TabGlide />` (`components/motion.tsx`), a span placed last inside `.tabs`. It finds the chosen sibling by its aria state (`aria-current`, `aria-pressed`, `aria-checked` or `aria-selected`), moves with `translate3d` and takes its width (an absolutely placed span, so nothing else lays out again), and measures only when that state or the bar's size changes (a `MutationObserver` and a `ResizeObserver`). Its first placing jumps; later ones glide. Until it is placed, the chosen tab draws its own underline (`box-shadow: inset 0 -2px 0`), so there is never a moment without one. The same component inside a `.seg` pill switch is the sliding pill, keeping a status's own colour (Waiting and High).
+
+**Motion.** The underline glides in 280 ms on the strong ease-out; the new view fades in over 200 ms. Under reduced motion the underline jumps and the view still fades.
+
+**On a phone.** Under 560 px the view words become icons over the same underline. The Ideas page keeps its words (All, Ideas, Projects).
+
+**Also good for.** Any view switcher (list, board, calendar), a profile's sections, a settings page, a dashboard's time range. The soft switch (2) suits a compact choice of two or three inside a toolbar or a form (light or dark, monthly or yearly), and lives on as the `.seg` pill with the same glide.
+
+**Watch out for.**
+- Never leave a transform on a view's container: it becomes the frame for any `position: fixed` element inside it. Cockpit draws a dragged task fixed, so the view fades in with opacity only.
+- Keep the choice in one place, the aria state: the glide reads it, so the underline, the keyboard and screen readers always agree.
+- `.tabs` needs `position: relative` and `isolation: isolate`, so the glide (z-index −1) sits under the words but not under the page.
+
+### The cursor: a quieter lock-on
+
+**What was explored.**
+- *A quieter lock-on*: the site's lock-on cursor without its noise. **Chosen.**
+- *A soft dot that grows*, as on an iPad: a round highlight that swells to cover the button under it and shrinks back to a dot.
+- *The system cursor by default*, with the lock-on as a setting.
+
+**What changed from the site's cursor.**
+- No generic tags. The site's cursor names every action (Open, Press, Toggle, Show); here a tag appears only when it says something a hover can't: External, Download, Email, or a name set with `data-lock`.
+- Only compact things are framed: buttons, pills, links. Anything wider than 360 px or taller than 96 px (a task row, a card) has its own hover and is left alone. This is decided once per target, not on every move.
+- The brackets take the colour of what they point at, read from the target's `--brand`, so inside a project they are the project's colour.
+- A critically damped spring (ω 20 when locked on, 30 when free): it eases out of its start and into its goal and never overshoots. It is stepped in 1/120 s slices, so a late frame doesn't make it jump.
+- Idle when still: it stops asking for frames the moment it settles, within about half a second of the pointer stopping, and measures its target in the pointer, scroll and resize handlers, never in the animation loop. The old one ran every frame for as long as anything was hovered, measuring the target each time.
+
+As before: the dot sits exactly on the pointer and disperses into green and magenta when moved fast, a press tightens the brackets, it lives in the top layer (a manual popover, raised again whenever a dialog or popover opens), it is for fine pointers only (touch keeps the platform's behaviour), reduced motion snaps, and with the lock-on turned off (`html[data-cursor-pref="off"]`) the dot alone stays.
+
+**Why it works.** In a tool used all day, a word on every button is read once and then becomes noise, and a frame around a full-width row is a box around a box. The matching colour ties the cursor to where you are.
+
+**Code.** `components/cursor.tsx` in Cockpit; the site's version is `src/components/vneo/cursor.tsx`.
+
+**Also good for.** Any desktop app in the house identity. The two alternatives have their own places: the growing dot suits a playful or touch-first interface, and the system cursor suits apps that other people use for long stretches, where a custom cursor would be a surprise.
+
+**Watch out for.**
+- `getBoundingClientRect()` inside the animation loop can force a layout every frame: measure in the event handlers instead.
+- A cursor loop that runs while anything is hovered runs most of the day. Stop asking for frames once it settles.
+
+### Motion rules for an app
+
+**The rules.**
+- Only transform and opacity move. The one exception is a category folding, which moves one card's height for a fifth of a second.
+- Nothing loops, nothing waits on a timer, and nothing animates on scroll.
+- Things arrive in 0.2–0.3 s on a strong ease-out, and leave faster (0.16 s).
+- A press dips the thing pressed to 96 % with the `scale` property, not `transform`, so it never fights a position a component sets with `transform`. Wide things like a task row don't dip.
+- Cards lift under a mouse only (`(hover: hover) and (pointer: fine)`), so a tap never leaves one stuck in its hover.
+- Every dialog, drawer and menu closes the way it opened.
+- Reduced motion keeps the fades and drops the travel.
+
+**Tokens** (`app/styles/tokens.css`):
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | things arriving, answers to a press |
+| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | things moving across the screen |
+| `--ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | panels that slide in |
+| `--press` | `120ms` | the press dip |
+| `--leave` | `160ms` | anything leaving |
+| `--motion` | `1`, or `0` with reduced motion | every distance is multiplied by it |
+
+The older `--ease` (`cubic-bezier(0.2, 0.8, 0.2, 1)`), `--fast` (180 ms) and `--med` (260 ms) stay for colour and border changes.
+
+**Durations.**
+
+| What | In | Out | How |
+| --- | --- | --- | --- |
+| A page | 240 ms (was 520) | — | fades in, rising 4 px |
+| A view (List, Board, …) | 200 ms | — | fades in, opacity only |
+| The task drawer, wide screens | 320 ms, drawer curve | 160 ms | slides 32 px from the right |
+| A sheet (phones, dialogs) | 300 ms, drawer curve | 160 ms | rises 24 px, sinks 20 px |
+| The phone menu | 300 ms, drawer curve | 160 ms | slides 32 px from the left |
+| Search | 120 ms | 120 ms | fade only: it opens many times a day |
+| Menus, selects, the date picker | 180 ms | 120 ms | grow from their button: scale 0.96 and 4 px |
+| The chosen tab | 280 ms | — | the underline or pill glides |
+| A category folding | 240 ms | 180 ms | its height (grid rows 0fr ↔ 1fr) and a fade |
+| The toast | 260 ms | 160 ms | rises 16 px, sinks 12 px |
+| A calendar month | 260 ms | — | slides 24 px from the side you're going |
+| The tick | 320 ms pop, 260 ms mark, 300 ms line | — | see the tick |
+| The sidebar's words, opening | 200 ms after 60 ms | at once | fade |
+| A press | 120 ms | — | scale 0.96 (home tiles 0.985) |
+| A card under a mouse | 180 ms | — | lifts 2 px |
+
+**Reduced motion.** The old blanket rule (every animation and transition cut to 1 ms) is gone. Every distance is written as `calc(var(--motion) * 8px)`, and `--motion` is 0 under `prefers-reduced-motion`, so things still fade in and out but don't travel. The fold becomes a fade, the tab underline and the sidebar jump, the press dip is off, and spinners turn slowly (2.4 s a turn) instead of stopping.
+
+**Closing softly.** `softClose(dialog)` in `components/motion.tsx` marks the dialog `data-closing`, lets its leaving animation play, then calls the real `close()`, so `onClose` and the dialog's return value work as before. A timer (200 + 80 ms) closes it anyway if no animation ends. One capture listener for `cancel` at the root makes Escape close softly too; clicks on the dim background and Close buttons call `softClose` themselves.
+
+**Menus that grow from their button.** `@starting-style` gives a popover its opening state, and `transition-behavior: allow-discrete` on `overlay` and `display` lets it fade out before it leaves the top layer. Each component sets `transform-origin` where it places its menu, so the menu grows out of its button, from above or below.
+
+**Light on the machine.** Measured in headless Chrome on the development build: once things settle, no animations are running and no frames are requested at all; a view switch takes 90–160 ms from click to highlight; the cursor stops asking for frames within about half a second of the pointer stopping.
+
+**Also good for.** Any app used every day: Rami's other tools, admin pages, a web app on a phone. The site keeps its own tempo (the 96 BPM focus pulls under *House style*); these rules are for tools.
+
+**Watch out for.**
+- A transform left on a container becomes the frame for its `position: fixed` children (see the view tabs).
+- Keyframes from older files are redrawn in `motion.css`, which loads last, so reduced motion keeps their fade and drops their travel.
+- A dialog's own `close` event can arrive after the page has moved on: archiving a task from its drawer has to clear the open task straight away, or Undo reopens the drawer.
+- `scale` and `transform` combine, so a press dip never undoes a component's own transform; `transform: scale()` would replace it.
 
 ---
 
