@@ -10,6 +10,7 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 - **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live
 - **Controls: a project's colour and icon** (December 2026) — twelve swatches and a searchable icon grid, opened from the thing it changes
 - **A quieter tasks page** (December 2026) — Cockpit's tick, view tabs, cursor and motion: a soft-square tick that carries status and priority, plain-word tabs with a sliding underline, a quieter lock-on, and motion that moves only transform and opacity
+- **Colours for an app** (December 2026) — Cockpit's colour pass: a charcoal dark and a grey-canvas light whose surfaces separate at a glance, twelve project colours at one lightness per theme, and every text colour measured on every ground
 - **Decluttering patterns** — quieter pages without losing anything
 - **Ways of working** — how to explore options and let Rami decide by looking
 - **Earlier ideas still in the code** — a catalogue from the site's previous versions
@@ -49,7 +50,7 @@ Light theme (apps): brand `#4d6b40` on `#f4f4ef`. Tokens live in `src/components
 - `src/components/v7/tempo.ts` — `B` (one beat), `focusIn`, `focusOut`, and the `fx` class that fringes text through `--ca`.
 - `src/components/v7/optic.tsx` — real chromatic aberration for photographs, without SVG filters.
 
-**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`. The tick, view tabs, cursor and motion rules for an app are under *A quieter tasks page*.
+**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`. The tick, view tabs, cursor and motion rules for an app are under *A quieter tasks page*. Grounds, project colours and contrast for an app are under *Colours for an app*: no near-black, cards lighter than the page in both themes.
 
 ---
 
@@ -456,7 +457,7 @@ Built 2026-12-16 for Cockpit, after Rami asked for smoother motion and more poli
 
 **Why it works.** A list is scanned for two things, what is moving and what matters, and one shape at the start of the row answers both, so each row loses two or three badges. The square reads as a box to tick at a glance; the inner square is the same shape smaller, so in progress reads as "started" rather than as another icon.
 
-**How it is built.** CSS on a plain button (`.check` in `app/styles/motion.css`; the `Check` component in `components/tasks/bits.tsx`), with its state in data attributes: `data-doing`, `data-qa`, `data-high`, `data-done`. The box is 19 px with a 1.5 px border at 26 % ink and 6 px corners. The inner square is the button's own content box painted (`padding: 3px; background: var(--brand) content-box`), so there is no extra element. The tick mark is an SVG used as a CSS mask on `::after` and coloured with `background-color`: the project's colour on hover, the button-text colour (`--brand-ink`) when done, so it reads on every project colour.
+**How it is built.** CSS on a plain button (`.check` in `app/styles/motion.css`; the `Check` component in `components/tasks/bits.tsx`), with its state in data attributes: `data-doing`, `data-qa`, `data-high`, `data-done`. The box is 19 px with a 1.5 px border at 40 % ink (26 % until the colour pass raised it to 3 : 1 against its card) and 6 px corners. The inner square is the button's own content box painted (`padding: 3px; background: var(--brand) content-box`), so there is no extra element. The tick mark is an SVG used as a CSS mask on `::after` and coloured with `background-color`: the project's colour on hover, the button-text colour (`--brand-ink`) when done, so it reads on every project colour.
 
 **Motion.** Ticked here (not when a done task merely loads), the box pops (scale 0.86 → 1.06 → 1 over 320 ms), the mark draws in from left to right (`clip-path`, 260 ms) and a line sweeps through the title, line by line when it wraps (a `linear-gradient` background on the inline title growing from 0 to 100 %, 300 ms). Reopening draws the line back. Under reduced motion the pop goes; the mark and the line still draw in.
 
@@ -584,6 +585,76 @@ The older `--ease` (`cubic-bezier(0.2, 0.8, 0.2, 1)`), `--fast` (180 ms) and `--
 - Keyframes from older files are redrawn in `motion.css`, which loads last, so reduced motion keeps their fade and drops their travel.
 - A dialog's own `close` event can arrive after the page has moved on: archiving a task from its drawer has to clear the open task straight away, or Undo reopens the drawer.
 - `scale` and `transform` combine, so a press dip never undoes a component's own transform; `transform: scale()` would replace it.
+
+---
+
+## Colours for an app: grounds that separate, colours that read
+
+Built 2026-12-16 for Cockpit, after Rami found its dark mode "literally unusable, too dark, colors dont go along with dark mode" and its light mode nice but able to be "much nicer by using maybe other shades of white". Layout and elements stayed exactly as they were; only colours changed. The pages were measured first (WCAG contrast for every text colour and project colour on every ground), then three dark and three light directions were mocked over his own pages to choose from. Code in `~/repos/cockpit`; it shipped as Cockpit PR #30.
+
+![Cockpit after the pass: in light, Home and a task's date menu on a soft grey canvas with white cards and a white menu; in dark, a project's board and the same date menu on charcoal, with cards and menus clearly lighter than the page](img/colour-pass-built.webp)
+
+<img src="img/colour-pass-phones.webp" alt="the same on a phone: Home and a project's list in light, then in dark" width="620">
+
+### What was wrong
+
+- **Dark was too dark to tell apart.** Page #0c0c0c, cards #151515, menus #1d1d1d: each step 1.07–1.08 : 1, the sidebar 1.03 : 1 from the page, hairlines 1.3 : 1. On a laptop screen they were one black, so cards, the drawer and dropdowns had no edges, and shadows can't show on near-black.
+- **Dark's colours didn't go together.** Sage is a pale pastel (OKLCH lightness 0.84, chroma 0.07); the eleven project colours were light mode's (lightness 0.62–0.69, chroma 0.11–0.18), so they glowed on black beside it. White text at 16.7 : 1 glared, and red, green and amber were neon.
+- **Light used pale colours as text.** Tile letters in a project's raw colour: amber 1.8 : 1, pink 2.1, green 2.2. The deep text shades passed on white but not on the grey cards where most text sits, and lightness ran from 0.43 (violet, almost navy) to 0.76 (amber), so some projects shouted and others faded.
+- **Light's menus were darker than the cards** they open over, so they looked sunken, and the whites were one flat cold grey.
+
+### Dark: three grounds
+
+![four takes on the same board in dark: Now (near-black), A Charcoal with the clear colours (chosen), B Slate, a faint blue-grey, C Layered, a deeper page with clearly lighter cards](img/colour-pass-dark-options.webp)
+
+- *A · Charcoal*: true neutral greys lifted off black: page #1b1b1b, cards #232323, menus #2e2e2e, sidebar #171717. **Chosen**, with the clear project colours.
+- *B · Slate*: the same lift with a faint cool blue-grey (#1a1d22, #22262c, #2c3138). Calm, but no longer neutral.
+- *C · Layered*: a deeper page (#131313) with clearly lighter cards (#1f1f1f) and menus (#2b2b2b); closest to the old darkness.
+
+### Light: three shades of white
+
+![four takes on the same board in light: Now (white page, grey cards), A Warm paper, B Cool white, C Grey canvas with white cards (chosen)](img/colour-pass-light-options.webp)
+
+- *A · Warm paper*: off-white page #fbfaf8, warm grey cards #f4f2ee, white menus.
+- *B · Cool white*: white page, cool-grey cards #f4f6f9, white menus.
+- *C · Grey canvas*: a neutral grey page #f1f1f1 and sidebar #ebebeb, white cards with a faint shadow, white menus; board columns are grey wells holding white cards. **Chosen.**
+
+He picked the neutral option in both themes over the tinted ones, keeping the earlier rule that an app's greys are true neutrals (the site's are tinted green, which made other colours hard to place).
+
+### Project colours: one lightness per theme
+
+![the twelve project colours before and after, as a tile, a filled tile, a dot and a name, in light and dark](img/colour-pass-palettes.webp)
+
+**What it is.** Twelve hues (sage, blue, orange, green, amber, pink, violet, red, teal, magenta, brown, grey), each with two shades per theme: the colour itself for dots, tints and edges, and a `-deep` shade for text and for a filled tile with white or dark text on it. In dark both are the same: OKLCH lightness 0.74, chroma 0.135, the "clear" set (a softer, paler set at 0.78 / 0.105 was shown too; it was calmer, but pink and magenta, orange and red came too close). In light the colour sits at lightness 0.64 and its text shade at 0.50. Brown sits darker and greyer in dark so it stays apart from orange and amber; sage's text shade stays the identity's (#b7d3a8 in dark, #4e6f42 in light).
+
+**Why it works.** At one lightness, no colour shouts or fades, so a sidebar of twelve projects reads as one set, and the colours stay about as easy to tell apart as before (the closest pair is 6.1 ΔE in dark, against 6.6 for the old set). The same hues in both themes mean a project is the same colour in light and dark (teal used to shift).
+
+### How it is built
+
+`app/styles/tokens.css` holds both themes, plus a copy of light under `prefers-color-scheme` for "match the system" (checked to be identical). Besides page, surface, raised and sunk, five role tokens let one rule serve both themes:
+
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--side` | #171717 | #ebebeb | the sidebar's ground |
+| `--well` / `--well-card` | #232323 / #1b1b1b | #e8e8e8 / #ffffff | a board column and the cards in it |
+| `--card-shadow` | none | a 1–2 px shadow at 5 % | cards resting on the canvas |
+| `--pop-ring` | white at 17 % | the hairline | the ring around menus and lifted things |
+
+A project's colour is set on an element with `accentVars(n)` (`lib/project-look.ts`), which gives `--accent`, `--accent-deep` and its rgb. Text in a project's colour always uses `--accent-deep`: tiles, search icons, idea labels, calendar arrows, meeting labels; a filled tile is `--accent-deep` with `--on-accent` text. Inside a project its colour replaces sage as the accent (Cockpit PR #28). The month and week grids are cards too, with their event tints mixed against the card.
+
+**Contrast, measured.** Every text colour (ink, its two lighter steps, sage, ok, danger, warn, teal, violet) is 4.5 : 1 or better on every ground in both themes; project text shades 5 : 1 or better; the tick's outline 3 : 1 (it went from 26 % to 40 % ink). A button that can't be pressed yet is a plain sunk grey, not a faded accent, which read as broken.
+
+**Motion.** Unchanged, except that the send button now eases between grey and its colour, as it used to fade.
+
+**On a phone.** The same tokens; the browser's bar takes the page's ground (`themeColor`).
+
+**Also good for.** Any app with user-chosen colours on light and dark grounds: calendars, labels, folders, charts with categories. The checks carry over as they are: measure grounds against each other, not only text against grounds.
+
+**Watch out for.**
+- Near-black grounds can't show shadows or small steps between surfaces; lift the page off black and let cards and menus be lighter than it.
+- A colour tuned on white often fails on the grey card it actually sits on: measure text on every ground it appears on.
+- Don't reuse light mode's saturated mid-tones in dark; raise their lightness and lower their saturation, and check that neighbours stay apart.
+- When the page becomes darker than its cards, anything that used the page colour *inside* a card (chips, a board's cards, a calendar grid, an event's ring) needs a second look.
 
 ---
 
