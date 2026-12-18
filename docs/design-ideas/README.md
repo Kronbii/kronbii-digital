@@ -11,6 +11,7 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 - **Controls: a project's colour and icon** (December 2026) — twelve swatches and a searchable icon grid, opened from the thing it changes
 - **A quieter tasks page** (December 2026) — Cockpit's tick, view tabs, cursor and motion: a soft-square tick that carries status and priority, plain-word tabs with a sliding underline, a quieter lock-on, and motion that moves only transform and opacity
 - **Colours for an app** (December 2026) — Cockpit's colour pass: a charcoal dark and a grey-canvas light whose surfaces separate at a glance, twelve project colours at one lightness per theme, and every text colour measured on every ground
+- **Cursor looks for an app** (December 2026) — Cockpit's Halo, Glide, Lock-on and the system cursor on one engine, chosen in Settings; Halo, a ring that takes the shape of what it points at, is the default
 - **Decluttering patterns** — quieter pages without losing anything
 - **Ways of working** — how to explore options and let Rami decide by looking
 - **Earlier ideas still in the code** — a catalogue from the site's previous versions
@@ -658,6 +659,46 @@ A project's colour is set on an element with `accentVars(n)` (`lib/project-look.
 
 ---
 
+## Cursor looks for an app: Halo, Glide, Lock-on
+
+Built 2026-12-18 for Cockpit, after Rami asked for "a better and nicer cursor" than the quieter lock-on. Instead of replacing one cursor with another, the cursor became a choice in Settings → Cursor, with four looks on one engine, so none of them is thrown away. Halo is the default. Code in `~/repos/cockpit` (`components/cursor.tsx`, `lib/cursor-look.ts`, the cursor rules in `app/styles/motion.css`); it shipped as Cockpit PR #40.
+
+![The three drawn looks in light and dark, inside a red project. Halo: a dark point in a thin grey ring at rest; over the Board tab the ring becomes a red rounded rectangle hugging the tab with a faint red tint, deeper while pressed; over a task's tick it hugs the tick. Glide: a grey disc at rest that becomes a soft red highlight in the tab's shape. Lock-on: four corner brackets that frame the tab, with a dot](img/cockpit-cursor-looks.webp)
+
+### Halo (the default)
+
+**Idea.** A small neutral point exactly on the pointer, inside a thin ring that moves with it, not behind it. Over a button, a tab, a pill or a tick, the ring takes that thing's shape, its corners included, and tints it in the colour of where it is: the project's own colour inside a project.
+
+**Why it works.** It feels exact because at rest nothing trails the pointer, and alive because the ring flows into each target. Taking the button's own corners makes it look like part of the interface rather than an overlay. A neutral ring at rest never clashes with a project's colour.
+
+**Anatomy.** A 26 px ring, 1.5 px at 34% ink, around a 6 px ink point with a rim of the page's ground. Over a target the ring pads it by 4 px, takes the target's `border-radius` plus the padding (capped at a pill), turns to the target's colour and fills at 10%. A press tightens it by 2 px and fills at 20%.
+
+**Motion.** It animates centre, width, height and radius together on a critically damped spring (ω 24 onto a target, 38 back to the pointer). Once it has caught up with the pointer, it rides it exactly. Over a target it leans toward the pointer by 7% of the distance, at most 3 px, so it is plainly following the hand.
+
+### Glide
+
+As on an iPad: a soft 20 px disc at 30% ink is the pointer, with no point inside. Over a button it becomes that button's highlight, a 16% fill in the project's colour, 26% while pressed, with the same lean. It suits touch-first or playful interfaces, and anyone who likes the pointer to disappear into the thing it points at.
+
+### Lock-on and the system cursor
+
+The lock-on is the quieter lock-on above, unchanged apart from its dot: neutral at rest and in the target's colour over one, never sage inside a coloured project. The system cursor draws nothing, for long sessions or anyone who prefers their computer's own.
+
+### What every look shares
+
+- Over a text field only the system's text cursor shows. Before, the dot sat on top of it.
+- Wide or tall things (rows, cards, a subtask's line) are never framed; they have their own hover. `data-lock="none"` opts anything out.
+- A tag only for what a hover can't say: External, Download, Email, or a name set with `data-lock`.
+- Idle when still: measured headless, zero animation frames once the pointer stops.
+- In the top layer, raised whenever a dialog or popover opens. Fine pointers only; reduced motion snaps.
+- The old on/off cookie still reads: on is Halo, off is the system cursor.
+
+**Also good for.** Halo works in any desktop app in the house identity where buttons have varied shapes: it flatters pills and rounded squares alike. Lock-on suits a site's spectacle better than a daily tool.
+
+**Watch out for.**
+- Take the radius from the target, not a constant, or the ring cuts across a pill's ends. Cap it at half the height.
+- A cursor that trails at rest feels laggy in a tool. Ease only between the pointer and a target, then ride the pointer exactly.
+- A cursor layer can't draw under the page, so its fill tints the button's text. Keep the fill faint, around 10–16%.
+
 ## Decluttering patterns
 
 From the same day's pass over the projects section, which felt overwhelming.
@@ -745,3 +786,4 @@ The site went through several complete versions (October 2026) before settling o
 - **`:is()` cannot hold relative selectors.** `:is(> img)` is invalid and drops the whole rule; write `> :is(img, video)`.
 - **Long WebGL work belongs off the main thread.** The intro rendered in a Web Worker on an OffscreenCanvas (Safari falls back to the page; GLTFLoader there needs a `new Image()` shim); the hero waited for it before building its own WebGL.
 - **A drag is not a click.** Use a movement threshold before letting a pointer-up open or flip anything.
+- **A hover on a container lights it for every child.** Cockpit's `.tk-item:hover > .tk-row` lit a task whenever the pointer was on one of its subtasks. Put the hover on the row itself, and give nested rows their own.
