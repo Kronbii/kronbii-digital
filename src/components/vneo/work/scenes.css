@@ -1,0 +1,595 @@
+/*
+ * The pictures in each experience chapter: the gallery (gallery.tsx), a
+ * large screen of real photographs and footage with a caption and a
+ * filmstrip, and the CNRS-L lens (lens.tsx), which fills one of its frames.
+ */
+
+/* ---------- the gallery ---------- */
+[data-vneo] .vn-gal {
+  position: relative;
+  min-width: 0;
+}
+[data-vneo] .vn-gal-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--sunk, #070908);
+  box-shadow: 0 0 0 1px var(--hair);
+  isolation: isolate;
+  touch-action: pan-y;
+}
+[data-vneo] .vn-gal-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+[data-vneo] .vn-gal-slide:not([data-on]) {
+  pointer-events: none;
+}
+[data-vneo] .vn-gal-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] video.vn-gal-media {
+  display: block;
+  object-fit: cover;
+}
+/* a frame shown drifts slowly closer, for as long as it is shown and on screen */
+[data-vneo] .vn-gal-slide > :is(.v7-optic, video) {
+  transform-origin: 50% 45%;
+  animation: vn-gal-drift 9s linear forwards paused;
+}
+[data-vneo] .vn-gal[data-run] .vn-gal-slide[data-on] > :is(.v7-optic, video) {
+  animation-play-state: running;
+}
+@keyframes vn-gal-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+/* development only: a frame still waiting to be confirmed */
+[data-vneo] .vn-gal-slide.is-pending::after {
+  content: 'review';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(var(--fr-m));
+  color: #1a0d17;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+}
+
+/* the arrows: on a mouse they show on hover; on a finger they are always there, small */
+[data-vneo] .vn-gal-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(7, 9, 8, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px var(--hair2);
+  color: var(--ink);
+  cursor: pointer;
+  translate: 0 -50%;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+[data-vneo] .vn-gal-arrow.is-prev {
+  left: 14px;
+}
+[data-vneo] .vn-gal-arrow.is-next {
+  right: 14px;
+}
+[data-vneo] .vn-gal-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-vneo] .vn-gal-stage:hover .vn-gal-arrow,
+[data-vneo] .vn-gal-arrow:focus-visible {
+  opacity: 1;
+}
+[data-vneo] .vn-gal-arrow:hover {
+  background: var(--sage);
+  box-shadow: none;
+  color: var(--sage-ink);
+}
+/* the lens takes the pointer itself: its arrows wait at the edges */
+[data-vneo] .vn-gal-stage[data-custom] .vn-gal-arrow {
+  top: auto;
+  bottom: 14px;
+  translate: none;
+}
+[data-vneo] .vn-gal-stage[data-custom] .vn-gal-arrow.is-prev {
+  left: auto;
+  right: 66px;
+}
+@media (hover: none) {
+  [data-vneo] .vn-gal-arrow {
+    width: 36px;
+    height: 36px;
+    opacity: 0.9;
+  }
+}
+
+/* the caption: which frame, what it shows, whose picture */
+[data-vneo] .vn-gal-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 3em;
+  margin-top: 12px;
+  color: var(--ink2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+[data-vneo] .vn-gal-count {
+  flex: none;
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+}
+[data-vneo] .vn-gal-says em {
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+/* the filmstrip */
+[data-vneo] .vn-gal-thumbs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .vn-gal-thumbs button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  cursor: pointer;
+  isolation: isolate;
+}
+[data-vneo] .vn-gal-thumbs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1) brightness(0.72);
+  transition: filter 0.5s var(--ease);
+}
+/* resting frames wear the site's Sage duotone; the one shown, or pointed at, is in colour */
+[data-vneo] .vn-gal-thumbs button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sage);
+  mix-blend-mode: multiply;
+  transition: opacity 0.5s var(--ease);
+}
+[data-vneo]
+  .vn-gal-thumbs
+  button:is(:hover, :focus-visible, [aria-current])
+  img {
+  filter: none;
+}
+[data-vneo]
+  .vn-gal-thumbs
+  button:is(:hover, :focus-visible, [aria-current])::after {
+  opacity: 0;
+}
+[data-vneo] .vn-gal-thumbs button[aria-current] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--sage),
+    -2px 0 0 rgba(var(--fr-m), 0.45),
+    2px 0 0 rgba(var(--fr-g), 0.45);
+}
+[data-vneo] .vn-gal-thumbs i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 2px;
+  background: var(--sage);
+  opacity: 0;
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+[data-vneo] .vn-gal-thumbs button[aria-current] i {
+  opacity: 1;
+}
+[data-vneo] .vn-gal[data-manual] .vn-gal-thumbs i {
+  opacity: 0;
+}
+
+/* a small label over a picture */
+[data-vneo] .vn-scene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 9, 8, 0.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px var(--hair2);
+  color: var(--ink2);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ---------- CNRS-L: the lens, filling its frame ---------- */
+[data-vneo] .vn-lens-wrap,
+[data-vneo] .vn-lens {
+  position: absolute;
+  inset: 0;
+}
+[data-vneo] .vn-lens {
+  --lx: 400;
+  --ly: 250;
+  --lv: 0;
+  --r: clamp(62px, 19cqw, 150px);
+  overflow: hidden;
+  container-type: inline-size;
+  touch-action: pan-y;
+}
+[data-vneo] .vn-lens-pair {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    opacity 0.8s var(--ease),
+    filter 0.9s var(--ease);
+}
+[data-vneo] .vn-lens-pair[data-on] {
+  opacity: 1;
+  filter: none;
+}
+[data-vneo] .vn-lens-pair img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the satellite picture rests in the site's duotone; the lens shows it true */
+[data-vneo] .vn-lens-in {
+  filter: grayscale(1) contrast(1.12) brightness(0.74);
+}
+[data-vneo] .vn-lens-pair::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--sage);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+[data-vneo] .vn-lens-out {
+  z-index: 2;
+  clip-path: circle(var(--r) at calc(var(--lx) * 1px) calc(var(--ly) * 1px));
+}
+[data-vneo] .vn-lens-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-vneo] .vn-lens-grid line {
+  stroke: rgba(238, 241, 236, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+}
+[data-vneo] .vn-lens-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  transform: translate(
+    calc(var(--lx) * 1px - var(--r)),
+    calc(var(--ly) * 1px - var(--r))
+  );
+  box-shadow:
+    0 0 0 1.5px var(--sage),
+    calc(-2.5px - var(--lv) * 1px) 0 0 1.5px rgba(var(--fr-m), 0.75),
+    calc(2.5px + var(--lv) * 1px) 0 0 1.5px rgba(var(--fr-g), 0.75),
+    0 20px 50px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  will-change: transform;
+}
+[data-vneo] .vn-lens-ring i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--sage), var(--sage)) center / 1px 100% no-repeat,
+    linear-gradient(var(--sage), var(--sage)) center / 100% 1px no-repeat;
+  opacity: 0.65;
+}
+[data-vneo] .vn-lens-ring b {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(7, 9, 8, 0.74);
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+[data-vneo] .vn-lens-tag {
+  position: absolute;
+  top: clamp(10px, 1.4vw, 16px);
+  left: clamp(10px, 1.4vw, 16px);
+  z-index: 4;
+}
+[data-vneo] .vn-lens-scale {
+  position: absolute;
+  bottom: clamp(12px, 1.6vw, 18px);
+  left: clamp(12px, 1.6vw, 18px);
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  height: 22px;
+  padding-top: 1px;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+}
+/* the hint and the two pictures, over the top right */
+[data-vneo] .vn-lens-bar {
+  position: absolute;
+  top: clamp(10px, 1.4vw, 16px);
+  right: clamp(10px, 1.4vw, 16px);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+[data-vneo] .vn-lens-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+[data-vneo] .vn-lens-pick button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(7, 9, 8, 0.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px var(--hair2);
+  color: var(--ink2);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+[data-vneo] .vn-lens-pick button:hover {
+  box-shadow: inset 0 0 0 1px rgba(var(--sage-rgb), 0.6);
+  color: var(--ink);
+}
+[data-vneo] .vn-lens-pick button[aria-pressed='true'] {
+  background: var(--sage);
+  box-shadow: none;
+  color: var(--sage-ink);
+}
+
+@media (max-width: 640px) {
+  [data-vneo] .vn-gal-stage {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+  [data-vneo] .vn-gal-thumbs {
+    gap: 6px;
+  }
+  [data-vneo] .vn-gal-thumbs button {
+    border-radius: 7px;
+  }
+  /* on a phone the lens drops its hint and stacks the two pictures' names at the top right */
+  [data-vneo] .vn-lens-hint {
+    display: none;
+  }
+  [data-vneo] .vn-lens-pick {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  [data-vneo] .vn-lens-pick button {
+    max-width: 46vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .vn-gal-slide > :is(.v7-optic, video) {
+    animation: none;
+  }
+  [data-vneo] .vn-lens-pair {
+    filter: none;
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* ---------- a turntable, filling its frame (turntable.tsx) ---------- */
+[data-vneo] .vn-turn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(70% 70% at 50% 55%, #141a16, #050605 75%);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-vneo] .vn-turn img,
+[data-vneo] .vn-turn canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+/* the canvas takes over from the still once every angle is decoded */
+[data-vneo] .vn-turn canvas {
+  opacity: 0;
+}
+[data-vneo] .vn-turn[data-ready] canvas {
+  opacity: 1;
+}
+[data-vneo] .vn-turn[data-ready] img {
+  opacity: 0;
+}
+[data-vneo] .vn-turn-hint {
+  position: absolute;
+  top: clamp(10px, 1.4vw, 16px);
+  left: clamp(10px, 1.4vw, 16px);
+}
+[data-vneo] .vn-turn-hint svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- a bare gallery: frames, a label and thin segments ---------- */
+[data-vneo] .vn-gal.is-bare,
+[data-vneo] .vn-gal.is-bare .vn-gal-stage {
+  height: 100%;
+}
+[data-vneo] .vn-gal.is-bare .vn-gal-stage {
+  aspect-ratio: auto;
+  border-radius: inherit;
+  box-shadow: none;
+}
+[data-vneo] .vn-gal-bare {
+  position: absolute;
+  right: clamp(12px, 1.6vw, 20px);
+  bottom: clamp(12px, 1.6vw, 20px);
+  left: clamp(12px, 1.6vw, 20px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+[data-vneo] .vn-gal-segs {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+[data-vneo] .vn-gal-segs button {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+[data-vneo] .vn-gal-segs button::before,
+[data-vneo] .vn-gal-segs i {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(238, 241, 236, 0.3);
+}
+[data-vneo] .vn-gal-segs i {
+  background: var(--sage);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+[data-vneo] .vn-gal-segs button[aria-current] i {
+  transform: scaleX(var(--p, 1));
+}
+[data-vneo] .vn-gal.is-bare[data-manual] .vn-gal-segs button[aria-current] i {
+  transform: none;
+}
+[data-vneo] .vn-gal-credit {
+  margin-top: 10px;
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+}
+[data-vneo] .vn-gal-label {
+  flex-wrap: wrap;
+  max-width: 100%;
+  white-space: normal;
+}
+[data-vneo] .vn-gal-label small {
+  color: var(--ink3);
+  font-size: 0.6rem;
+}

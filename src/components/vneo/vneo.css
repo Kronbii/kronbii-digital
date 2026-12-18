@@ -3079,3 +3079,16 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   font-weight: 500;
   color: var(--ink2);
 }
+
+/* ---------- the projects, smaller (2026-12-19): after where I work and the community ---------- */
+@media (min-width: 1021px) {
+  [data-vneo] .vn-work .vn-showcase > li.vn-tile .vn-tile-media {
+    aspect-ratio: 2 / 1;
+  }
+}
+[data-vneo] .vn-work .vn-showcase .vn-tile-cap p {
+  -webkit-line-clamp: 2;
+}
+[data-vneo] .vn-work .vn-showcase {
+  margin-top: clamp(36px, calc(6 * var(--vh, 1vh)), 64px);
+}

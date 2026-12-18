@@ -1,0 +1,213 @@
+/*
+ * Where I work, read in turn (experience-statements.tsx). Each job: a thin
+ * top line with its number and logo, the name huge across the width, the job
+ * title large, then the statement beside one picture, the picture changing
+ * sides each time. On a phone it all stacks.
+ */
+
+[data-vneo] .vn-xs {
+  position: relative;
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0 0;
+}
+[data-vneo] .vn-xs-jobs {
+  display: grid;
+  gap: clamp(64px, 7vw, 112px);
+  margin: clamp(48px, 6vw, 96px) var(--gutter) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- a job ---------- */
+[data-vneo] .vn-xs-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'text' 'visual';
+  column-gap: clamp(48px, 6vw, 112px);
+  row-gap: clamp(24px, 3vw, 40px);
+}
+/* the head: number, then the name with the logo beside it (in the room the name leaves), the title under the name */
+[data-vneo] .vn-xs-head {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  grid-template-areas:
+    'no no'
+    'name logo'
+    'role logo';
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 64px);
+  min-width: 0;
+}
+[data-vneo] .vn-xs-no {
+  grid-area: no;
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+}
+/* the logo: large and clearly its job's, a way to the organization's site */
+[data-vneo] .vn-xs-logo {
+  --mark: clamp(30px, 3.8vw, 64px);
+  display: block;
+  grid-area: logo;
+  justify-self: end;
+  color: var(--ink);
+  opacity: 0.9;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+[data-vneo] .vn-xs-logo span {
+  display: block;
+  height: calc(var(--mark) * var(--size, 1));
+  aspect-ratio: var(--ratio, 4);
+  max-width: 100%;
+  background: currentColor;
+  -webkit-mask: var(--logo) no-repeat right center / contain;
+  mask: var(--logo) no-repeat right center / contain;
+}
+[data-vneo] .vn-xs-logo:is(:hover, :focus-visible) {
+  color: var(--sage);
+  opacity: 1;
+}
+/* the name, huge, as v3 set the places I work */
+[data-vneo] .vn-xs-org {
+  grid-area: name;
+  margin: clamp(10px, 1.4vw, 18px) 0 0 -0.05em;
+  font-size: clamp(2.6rem, 11vw, 12rem);
+  font-weight: 650;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+/* the job title, large under it, the year beside it in mono */
+[data-vneo] .vn-xs-role {
+  grid-area: role;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-top: clamp(14px, 1.8vw, 24px);
+  color: var(--ink2);
+  font-size: clamp(1.35rem, 2.6vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+[data-vneo] .vn-xs-role span {
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: clamp(0.72rem, 0.8vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---------- the statement ---------- */
+[data-vneo] .vn-xs-text {
+  display: flex;
+  grid-area: text;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+[data-vneo] .vn-xs-statement {
+  max-width: 14ch;
+  font-size: clamp(2rem, 3.6vw, 3.7rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+[data-vneo] .vn-xs-statement em {
+  color: var(--sage);
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+[data-vneo] .vn-xs-keep {
+  white-space: nowrap;
+}
+[data-vneo] .vn-xs-support {
+  max-width: 36ch;
+  margin-top: clamp(16px, 1.8vw, 24px);
+  color: var(--ink2);
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+}
+
+/* ---------- the picture ---------- */
+[data-vneo] .vn-xs-visual {
+  grid-area: visual;
+  min-width: 0;
+  margin: 0;
+}
+[data-vneo] .vn-xs-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--sunk, #070908);
+  box-shadow: 0 0 0 1px var(--hair);
+  isolation: isolate;
+}
+[data-vneo] .vn-xs-fill,
+[data-vneo] .vn-xs-fill video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .vn-xs-fill video {
+  display: block;
+  object-fit: cover;
+}
+[data-vneo] .vn-xs-visual figcaption {
+  margin-top: 10px;
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+}
+[data-vneo] .vn-xs-visual.is-pending .vn-xs-frame {
+  outline: 1px dashed rgba(var(--fr-m), 0.7);
+  outline-offset: 4px;
+}
+[data-vneo] .vn-xs-frame .vn-lens {
+  --r: clamp(70px, 21cqw, 170px);
+}
+
+/* ---------- side by side, the picture changing sides ---------- */
+@media (min-width: 1021px) {
+  [data-vneo] .vn-xs-job {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'head head'
+      'text visual';
+    align-items: center;
+  }
+  [data-vneo] .vn-xs-job[data-flip] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'head head'
+      'visual text';
+  }
+}
+/* on a tablet and a phone the logo moves up beside the number */
+@media (max-width: 820px) {
+  [data-vneo] .vn-xs-head {
+    grid-template-areas:
+      'no logo'
+      'name name'
+      'role role';
+  }
+  [data-vneo] .vn-xs-logo {
+    --mark: 26px;
+  }
+}
+@media (max-width: 640px) {
+  [data-vneo] .vn-xs-frame {
+    border-radius: 20px;
+  }
+  [data-vneo] .vn-xs-logo {
+    --mark: 22px;
+  }
+}

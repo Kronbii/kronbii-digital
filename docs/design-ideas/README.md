@@ -204,6 +204,55 @@ All five share three rules worth keeping for any "experience" or "timeline" sect
 
 ---
 
+## Experience first: chapters with real pictures (2026-12-19)
+
+Rami's experience had outgrown a junior's layout (a short list of employers, then a big grid of projects). The home page now runs **Where I work → In the community → Things I build**, with the space moved from the projects to the other two. Code: `src/components/vneo/experience-work.tsx` (+ `.css`), `work/gallery.tsx`, `work/lens.tsx`, `work/scenes.css`, `community.tsx` (+ `community.css`).
+
+**A chapter per current job.** A strip at the top names all three at a glance and jumps to each (house rule 1 still holds: readable without interaction). Each chapter: the name large, coming into focus letter by letter once; dates, role, a serif lede in his words, short mono tags for what the work is, *Work from here* cards (a project page or just a line), and a gallery beside it, alternating sides down the page. The older roles stay v3's index, split into *Co-founded* and *Before*.
+
+**The gallery.** One large frame at a time (16:10, 4:3 on a phone) with a caption and credit, and a filmstrip in the Sage duotone, the shown frame in colour. Each picture comes into focus through v7's Optic (a real green/magenta split of its channels), then drifts slowly closer while shown. It steps on by itself every three bars while on screen, the active thumb's bar filling; hovering or focusing holds it, and picking a frame, an arrow, a key or a swipe hands it to the visitor for good. A frame can be custom: CNRS-L's first frame is the **lens**, a real 50 cm satellite picture in duotone with a fringed lens that shows the same ground through his model, sharp and in colour, over a survey grid and a true 10 m scale bar. Pictures go in as `review` until confirmed (dev only, tagged "review").
+
+**Rejected: drawn scenes.** The first take gave each job an animated illustration (a runway under a scanning camera for Oreyeon, a napkin sketch growing into a product with founder and engineer cursors for Chronos). Rami: real photographs reflect his work; no drawn or generated imagery in this section. The drawings were deleted, not benched.
+
+**Rules from this round.** Never say what tools or hardware Oreyeon uses (no Jetson, YOLO, model or sensor names) anywhere on the site; Oreyeon appears only at the level it publishes. Community figures only repeat facts the entries already state, and never pair facts the sources don't pair (which INJAZ team won which award is not stated, so it isn't said).
+
+### Round two: one job at a time (2026-12-19, same day)
+
+Rami on the chapters: "too cluttered… too much text… it needs to be flowy, the person going through it needs to feel like he's navigating", and not with big animations. The chapters were 4 screens of words beside pictures. Two takes replace them, each about 2 screens on a laptop and a phone, compared in place in development (`?xp=tabs|reel|chapters`, corner switch in `experience-variants.tsx`; production imports only the switcher):
+
+- **Switcher** (`experience-tabs.tsx`): the three jobs as large tabs over one stage, a sage underline that slides to the open one, the job's gallery on two thirds and one serif line, three tags and its work as small links on the narrow third, "Next: CNRS-L →" to walk on. The longer story waits behind "More about my work here". Arrow keys, Home and End move between tabs.
+- **Reel** (`experience-reel.tsx`): each job a large picture card with its name over the picture, the open one in the middle and in colour, the others waiting at the sides in duotone; arrows, numbered pills, keys or a swipe move along; one line and tags under it; "See the work" opens every picture in a theater.
+
+**Logos as names.** Each organization's own wordmark replaces its typed name (`OrgMark` in `experience-shared.tsx`): the file is a CSS mask over the text colour, so the three brands take the page's palette (grey at rest, white when open, white over a picture) instead of three brand colours fighting. A size factor per logo balances them optically (CNRS-L's emblem carries small text, so it runs larger). Good for any "worked with" row.
+
+**Turntables.** A 32-angle render becomes a frame you turn (`work/turntable.tsx`): a mouse turns it by moving across, a finger drags, and left alone it turns slowly while shown. Frames load the first time it is shown and swap on one `<img>`.
+
+**Content rules from this round.** Chronos pictures are the renders from chronosleb.com, always the newest (its `development` branch held the new chassis rover before `main` did; the Ishara glove replaced the old glove). The school programme (Pre-University) is community work: it sits in Community, not in the Chronos job, which keeps what builds his name.
+
+### Round three: three statements (2026-12-19, live default)
+
+Rami on round two: liked the decluttering, wanted more of it; disliked switching by hand (the chapters were better because they walk you through all of them) and the reel; wanted "a bold statement in each that shows what I do… without a lot of words", the company name kept as text with the logo elsewhere, and "the more that can speak louder, the better".
+
+**Statements** (`experience-statements.tsx`, the default; Switcher, Reel and Chapters stay dev-only in the corner switch): the three jobs read in turn by scrolling, about 2.7 screens. Each is the number and name small, the role and year in grey, one large statement of the impact with its human word in the sage serif ("Safer *runways*, in real time." / "Building for the Lebanese *government*." / "Ideas into *products*, made in Lebanon."), one short line, the logo apart as a quiet mark that opens the organization's site, and one large picture beside it, changing sides each time. No tags, captions, filmstrips or links lists. Each statement rises out of a mask once as it comes into view and its picture comes into focus. The roles before are one line. About 25 words a job.
+
+Pictures: Oreyeon's patrol truck under a taking-off airliner; CNRS-L's lens over Beirut (a quiet lens: no grid, scale bar or picker); Chronos's Ishara glove turning. Content rule from this round: CNRS-L is described by its impact (projects for the Lebanese government, its infrastructure, used across the Arab region), not by a named project.
+
+### Round four: big names, four jobs (2026-12-19)
+
+Rami kept the statements and asked for the names big again ("how big they were before"), his job title big too, logos more visible and apart from the name, something more impressive for CNRS-L, INJAZ as a main job, and the other takes gone. The Switcher, Reel and Chapters were deleted (not benched); the older-roles line went too.
+
+Each job now: a thin top line with "01 / 04" left and the logo right (a mask in ink at 88%, sage on hover, linking to the site); the name huge across the width (`clamp(2.6rem, 12vw, 13rem)`, letter-by-letter focus pull); the job title large (`clamp(1.35rem, 2.6vw, 2.6rem)`) with the year in mono sage; then the statement and its line beside a 3:2 picture, alternating sides. Four jobs, about 4.5 screens on a laptop and 3.6 on a phone.
+
+CNRS-L's picture takes turns between three heroes in a bare gallery (a small label on the picture and thin segments): a national forecast draped on Lebanon's terrain that tilts with the pointer (`work/tilt.tsx`), the lens over Beirut, and the daily dashboard. Its statement stays about the government; the forecast is one of the things shown, not the brand. The Chronos turntable now draws decoded frames on a canvas: swapping an `<img>` source flashed blank whenever a frame wasn't decoded yet, which made the rover glitch now and then.
+
+### Round five: logos beside the names, Lebanon in 3D (2026-12-19)
+
+Rami: right direction; too much free space once the names grew, logos looked like they belonged to the block above, the CNRS-L forecast render "looks a bit cheap" (a flat screenshot tilting), and a better title for his Chronos role.
+
+- **Logo beside the name.** The thin top line went. The head is a grid: the number on top, then the name with the logo in the room the name leaves (right-aligned, spanning the name and title rows), the title under the name. On a tablet or phone the logo moves up beside the number. Logos sized by a factor each so they sit level (CNRS-L's emblem carries text, so it runs larger; INJAZ's long name leaves less room).
+- **Lebanon in 3D, turned by the visitor.** His fire-forecast dashboard has a real WebGL relief view; it was captured headless from 32 angles (32.7 px of drag each at 0.006 rad/px is one full turn), its flat background keyed out to transparency, cropped to the turn, and played as a turntable (`work/turntable.tsx`, canvas). It replaced the tilted screenshot (`tilt.tsx` deleted). CNRS-L's cycle is now just two frames: the 3D forecast and the lens over Beirut.
+- **Chronos title:** "Founding Engineer, Programs & Incubation" (he runs the programmes, incubates projects, coordinates, and leads the technical work; Chronos lists him in its founding team).
+
 ## The first screen, eight takes
 
 Built 2026-11-27. Rami felt the hero (his name beside a 3D drone) made him look like one niche: "I'm more than a niche, I am Rami". All of them keep his name as the headline, in the same type, with the title, the valedictorian line, the three buttons and "Beirut · Lebanon". They differ in what stands beside the name. Rami compared them in place with a development-only switch (`?hero=…` and a corner toolbar, deleted once he picked). **v6, "Cedars, open", is the hero** (`src/components/vneo/hero.tsx`). The others stay in the code, unused: `hero-v2.tsx` … `hero-v8.tsx`, and the drone as `hero-drone.tsx`.

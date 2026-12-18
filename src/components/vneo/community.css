@@ -1,0 +1,240 @@
+/*
+ * In the community (community.tsx): a row of figures, then the work in three
+ * groups. Organizing takes the full width, Space Apps large beside the two
+ * figure tiles; mentoring and speaking share the row under it. The tiles
+ * themselves are vneo.css's community tiles.
+ */
+
+/* ---------- the figures ---------- */
+[data-vneo] .vn-cfigs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: clamp(36px, 5vw, 64px) var(--gutter) 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .vn-cfigs::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--hair2);
+  transform: scaleX(var(--draw, 1));
+  transform-origin: 0 50%;
+}
+[data-vneo] .vn-cfigs li {
+  padding: 22px 20px 4px 0;
+}
+[data-vneo] .vn-cfigs li + li {
+  padding-left: 20px;
+  box-shadow: inset 1px 0 0 var(--hair);
+}
+[data-vneo] .vn-cfigs b {
+  display: block;
+  font-size: clamp(2rem, 3.3vw, 3.2rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+[data-vneo] .vn-cfigs b small {
+  color: var(--ink3);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+[data-vneo] .vn-cfigs span {
+  display: block;
+  max-width: 24ch;
+  margin-top: 10px;
+  color: var(--ink3);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* ---------- the groups ---------- */
+[data-vneo] .vn-cgroups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 4.5vw, 64px) 14px;
+  margin-top: clamp(48px, 6vw, 88px);
+  padding: 0 var(--gutter);
+}
+[data-vneo] .vn-cgroup.is-organizing {
+  grid-column: 1 / -1;
+}
+[data-vneo] .vn-cgroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-vneo] .vn-cgroup-h {
+  position: relative;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  color: var(--ink2);
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+[data-vneo] .vn-cgroup-h::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--hair2);
+}
+[data-vneo] .vn-cgrid {
+  display: grid;
+  flex: 1;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .is-organizing > .vn-cgrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+[data-vneo] .is-speaking > .vn-cgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* the tiles' own spans were for the old bento: here the groups set them */
+[data-vneo] .vn-cgrid > .vn-ctile {
+  grid-column: auto;
+  grid-row: auto;
+}
+[data-vneo] .vn-cgrid > .vn-ctile.is-organizing {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+[data-vneo] .vn-cgrid > .vn-cfig {
+  grid-column: span 2;
+}
+/* the talk beside the workshops: its slide a little tighter */
+[data-vneo] .is-speaking .vn-talk-slide {
+  min-height: 0;
+  padding: 20px 20px 18px;
+}
+[data-vneo] .is-speaking .vn-talk-title {
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+}
+[data-vneo] .is-mentoring .vn-ctile-photo {
+  aspect-ratio: 16 / 10;
+}
+[data-vneo] .vn-cgrid .vn-tile-cap p,
+[data-vneo] .vn-cgrid .vn-ctile.is-organizing .vn-tile-cap p {
+  -webkit-line-clamp: 3;
+}
+[data-vneo] .is-mentoring > .vn-cgrid:has(> :nth-child(2)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* a tile whose picture is an object to turn (the Chronos rover) */
+[data-vneo] .vn-cturn-stage {
+  position: relative;
+  margin: 14px 14px 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+[data-vneo] .vn-cturn .vn-tile-cap a {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--sage-rgb), 0.4);
+  text-underline-offset: 3px;
+}
+[data-vneo] .vn-ctile.is-pending {
+  outline: 1px dashed rgba(var(--fr-m), 0.7);
+  outline-offset: 3px;
+}
+
+/* ---------- a tile led by one figure ---------- */
+[data-vneo] .vn-cfig {
+  justify-content: space-between;
+}
+[data-vneo] .vn-cfig-big {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 14px 0;
+  padding: 22px 22px 20px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--raised), var(--ground));
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--sage);
+  font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+[data-vneo] .vn-cfig-big small {
+  color: var(--ink2);
+  font-family: var(--f-serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1020px) {
+  [data-vneo] .vn-cfigs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+  [data-vneo] .vn-cfigs li:nth-child(3n + 1) {
+    padding-left: 0;
+    box-shadow: none;
+  }
+  [data-vneo] .vn-cgroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-vneo] .is-organizing > .vn-cgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-vneo] .vn-cgrid > .vn-ctile.is-organizing {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  [data-vneo] .vn-cgrid > .vn-cfig {
+    grid-column: auto;
+  }
+}
+@media (max-width: 560px) {
+  [data-vneo] .vn-cfigs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-vneo] .vn-cfigs li,
+  [data-vneo] .vn-cfigs li + li {
+    padding: 18px 12px 4px 0;
+    box-shadow: none;
+  }
+  [data-vneo] .vn-cfigs li:nth-child(even) {
+    padding-left: 14px;
+    box-shadow: inset 1px 0 0 var(--hair);
+  }
+  [data-vneo] :is(.is-organizing, .is-speaking) > .vn-cgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* on a phone a tile says two lines; its page says the rest */
+@media (max-width: 560px) {
+  [data-vneo] .vn-cgrid .vn-tile-cap p,
+  [data-vneo] .vn-cgrid .vn-ctile.is-organizing .vn-tile-cap p {
+    -webkit-line-clamp: 2;
+  }
+  [data-vneo] .is-mentoring > .vn-cgrid:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* with no mentoring group, speaking and teaching takes the whole row */
+[data-vneo] .vn-cgroups:not(:has(.is-mentoring)) .vn-cgroup.is-speaking {
+  grid-column: 1 / -1;
+}

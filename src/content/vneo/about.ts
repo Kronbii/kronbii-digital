@@ -58,18 +58,19 @@ export const about: {
           what: 'Embedded Systems & Vision Engineer',
           where: 'Oreyeon, Coimbra, Portugal (hybrid)',
           href: 'https://www.oreyeon.com/',
-          note: 'Real-time vision for airport runway safety, on NVIDIA Jetson.',
+          note: 'Real-time vision for airport runway safety.',
         },
         {
           when: 'Now',
           what: 'Research and development engineer',
-          where: 'CNRS-L, the National Council for Scientific Research, Lebanon',
+          where:
+            'CNRS-L, the National Council for Scientific Research, Lebanon',
           href: 'https://www.cnrs.edu.lb/',
-          note: 'I work on the council’s data analysis, embedded, vision and surveying projects.',
+          note: 'I build projects for the Lebanese government: solutions for the country’s infrastructure, used by the government and across the Arab region.',
         },
         {
           when: '2026 – now',
-          what: 'Engineer',
+          what: 'Founding Engineer, Programs & Incubation',
           where: 'Chronos, with Al Ghad Lana',
           href: 'https://chronosleb.com/',
           note: 'An engineering lab and incubator for Lebanese startups that take on the country’s real problems. We incubate startups, work beside their founders as engineers, and help them grow working products out of their ideas.',
@@ -156,7 +157,8 @@ export const about: {
         {
           src: '/images/authority/space-apps/volunteering-certificate-2024.jpg',
           alt: 'NASA Space Apps Beirut Exceptional Volunteering Certification awarded to Rami Kronbi for the 2024 edition.',
-          caption: 'Space Apps Beirut’s Exceptional Volunteering Certification, 2024.',
+          caption:
+            'Space Apps Beirut’s Exceptional Volunteering Certification, 2024.',
         },
       ],
       entries: [
@@ -170,7 +172,9 @@ export const about: {
           when: '2024 – 2026',
           what: 'Co-founder and operations lead, NASNA',
           note: 'A crisis-support platform connecting displaced and war-affected people with donors, NGOs, sponsors, and volunteers; I led its crisis-response operations and volunteer matching.',
-          href: writingHref('building-technology-around-crisis-response-operations'),
+          href: writingHref(
+            'building-technology-around-crisis-response-operations'
+          ),
         },
         {
           when: '2025 – 2026',
@@ -188,13 +192,17 @@ export const about: {
           when: '2023 – 2025',
           what: 'Co-founder, Evoid',
           note: 'A small applied computer-vision venture that built apps for clients.',
-          href: writingHref('what-a-small-vision-venture-taught-me-about-scope'),
+          href: writingHref(
+            'what-a-small-vision-venture-taught-me-about-scope'
+          ),
         },
         {
           when: '2021 – 2024',
           what: 'Society lead, RHU Physics & Astronomy Club',
           note: 'I founded and led National Physics Day across four universities: UOB, LAU, AUB, and LU.',
-          href: writingHref('turning-physics-outreach-into-a-multi-university-program'),
+          href: writingHref(
+            'turning-physics-outreach-into-a-multi-university-program'
+          ),
         },
       ],
     },
@@ -205,7 +213,8 @@ export const about: {
         {
           src: '/images/authority/awards/with-trophy.jpg',
           alt: 'Rami Kronbi holding a large trophy in the RHU mechanical engineering lab, in front of a table of competition robots.',
-          caption: 'With one of our competition trophies, in front of the robots that won them.',
+          caption:
+            'With one of our competition trophies, in front of the robots that won them.',
         },
         {
           src: '/images/authority/awards/trophies-shelf.jpg',
@@ -264,9 +273,21 @@ export const about: {
       id: 'certificates',
       title: 'Certificates',
       entries: [
-        { when: '2026', what: 'Google Project Management Certificate', where: 'Google' },
-        { when: '2026', what: 'AI Full Stack Development Expert', where: 'Forward MENA & OnRamp' },
-        { when: '2026', what: 'AI-Powered Full-Stack Development', where: 'Forward MENA' },
+        {
+          when: '2026',
+          what: 'Google Project Management Certificate',
+          where: 'Google',
+        },
+        {
+          when: '2026',
+          what: 'AI Full Stack Development Expert',
+          where: 'Forward MENA & OnRamp',
+        },
+        {
+          when: '2026',
+          what: 'AI-Powered Full-Stack Development',
+          where: 'Forward MENA',
+        },
         { when: '2023', what: 'Python for Everybody', where: 'Coursera' },
         {
           when: '2025 – 2026',
