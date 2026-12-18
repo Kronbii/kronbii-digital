@@ -40,6 +40,33 @@ aerial-super-resolution/real-compare.webp, drone-compare.webp, fidelity.webp, li
   imagery:  real-compare, swipe, light-table, plate, card: Maxar Open Data Program, https://registry.opendata.aws/maxar-open-data/,
             CC BY-NC 4.0, and NOAA Emergency Response Imagery, https://storms.ngs.noaa.gov/, public domain
             (cropped and super-resolved); drone-compare: OpenAerialMap, CC BY 4.0, input simulated
+aerial-super-resolution/lens-helene-in.webp, lens-helene-out.webp, lens-fires-in.webp, lens-fires-out.webp
+  source:   cut from real-compare.webp above: each row's satellite input and model output panels, 336 px inside
+            their frames, doubled to 672 px (input nearest-neighbour, output Lanczos); same imagery and licence
+chronos/glove/000-031.avif, chronos/rover/000-031.avif
+  source:   the Chronos website's turntable exhibits (chronosleb/chronos-website, development branch as of 18 Dec 2026,
+            src/assets/exhibits/glove and rover: the Ishara glove model and the new chassis rover), copied unmodified
+chronos/lab-printer.mp4, chronos/lab-printer-poster.webp
+  source:   Chronos's public launch video on LinkedIn (https://www.linkedin.com/company/chronosleb/), 119.25-124.05 s,
+            cropped to 1080 x 676 below the watermark, no audio; the poster is its frame at 3.35 s
+oreyeon/patrol-takeoff.webp, debris-pickup.webp, unit-runway-view.webp, debris-closeup.webp, unit-centreline.webp
+  source:   Oreyeon's public website (https://oreyeon.com/, its home, About, Mobile Detection Unit and Operational
+            Results pages), re-encoded to WebP (at most 1920 px wide) with metadata dropped and neutral file names;
+            in review until Rami confirms Oreyeon is happy for them to appear here
+cnrs-l/relief/000-031.webp
+  source:   Rami's Lebanese forecast dashboard (CNRS-L work), its experimental 3D relief view, captured headless from his
+            development build from 32 angles (ML past product, 11 Aug 2026, day average, spread rate), the background
+            keyed out to transparency and cropped to the turn
+cnrs-l/fire-forecast.webp
+  source:   screenshot of the public dashboard at https://fire.ramikronbi.com on its dark satellite view (map imagery
+            Esri, Maxar, Earthstar Geographics; borders CNRS-L)
+cnrs-l/beirut-lens-in.webp, cnrs-l/beirut-lens-out.webp
+  source:   Rami's aerial super-resolution before/after pair made for CNRS-L (Beirut, dense city blocks): the 240 px
+            50 cm input doubled five times with nearest-neighbour, and the model's 1200 px output; imagery Maxar
+            WorldView-2 via OpenAerialMap, CC BY-NC 4.0; in review until Rami approves it
+cnrs-l/beirut-sr.webp
+  source:   Rami's aerial super-resolution comparison sheet made for CNRS-L (Beirut, dense city blocks); imagery Maxar
+            WorldView-2 via OpenAerialMap, CC BY-NC 4.0; in review until Rami approves it
 fine-crack/test-frame.png
   source:   https://github.com/Kronbii/fine-crack-detection/blob/main/test-frames/test.png
 fine-crack/hero.jpg, fine-crack/real-gallery.jpg, fine-crack/trace-run.mp4, fine-crack/trace-run-poster.jpg
@@ -175,3 +202,13 @@ of the file it replaces, with no change to what it shows:
 - spherical-panorama/panorama.jpg: 2048 x 1024 (was 4096 x 2048).
 - Photographs and posters recompressed (mozjpeg) at the same size, or a smaller
   one where the original was far larger than any place it is shown.
+
+Logos (public/images/vneo/logos/, drawn in one colour as masks on the experience section; each organization's own mark)
+oreyeon-eye.svg
+  source:   Oreyeon's eye mark, inline in https://oreyeon.com/ (fill currentColor), saved as a standalone SVG
+cnrs-l.svg
+  source:   https://cnrs.edu.lb/wp-content/uploads/2025/09/cnrs_03.svg (the CNRS-L site header logo), unmodified
+chronos.png
+  source:   the Chronos brand kit (chronos/brand/logo/png/chronos-wordmark-white-1200w.png), trimmed to its edges
+injaz.png
+  source:   https://injaz-lebanon.org/images/injaz-lebanon-logo.png (the INJAZ Lebanon site header logo), trimmed to its edges

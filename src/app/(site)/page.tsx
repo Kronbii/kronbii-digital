@@ -5,7 +5,7 @@ import { SignOff } from '@/components/v2/home/sign-off'
 import { JsonLd } from '@/components/v2/json-ld'
 import { Build } from '@/components/vneo/build'
 import { Community } from '@/components/vneo/community'
-import { ExperienceV3 } from '@/components/vneo/experience-v3'
+import { ExperienceStatements } from '@/components/vneo/experience-statements'
 import { Hero } from '@/components/vneo/hero'
 import { Laps } from '@/components/vneo/machines'
 import { Near } from '@/components/vneo/near'
@@ -60,16 +60,16 @@ export default function Vneo() {
         <Build />
       </Suspense>
       <Suspense>
-        <ExperienceV3 roles={experienceBoard()} now={nowYear()} />
+        <ExperienceStatements roles={experienceBoard()} now={nowYear()} />
+      </Suspense>
+      <Suspense>
+        <Community />
       </Suspense>
       <Suspense>
         <Work />
       </Suspense>
       <Suspense>
         <Laps />
-      </Suspense>
-      <Suspense>
-        <Community />
       </Suspense>
 
       <Near className="vn-signoff">

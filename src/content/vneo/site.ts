@@ -51,7 +51,9 @@ export const chapters: Chapter[] = buildChapters(VN).map((c) => ({
     c.id === 'clinics'
       ? {
           label: 'How Basira works',
-          href: writingHref('designing-a-council-of-models-for-retinal-screening'),
+          href: writingHref(
+            'designing-a-council-of-models-for-retinal-screening'
+          ),
         }
       : { ...c.link, href: intoVneo(c.link.href) },
   more: c.more ? { ...c.more, href: intoVneo(c.more.href) } : undefined,
@@ -193,6 +195,8 @@ const shelf: ShowItem[] = [
   },
   {
     ...workItem('aerial-super-resolution', undefined, ''),
+    // CNRS-L work: it lives in the CNRS-L chapter of Where I work now (2026-12-19)
+    home: false,
     alt: 'A real satellite image after Hurricane Helene, split down the middle: the 50 cm input on the left, my model’s 20 cm output on the right.',
     size: 'wide',
     area: 'aer',
@@ -215,6 +219,8 @@ const shelf: ShowItem[] = [
       { kind: 'scene', id: 'signers' },
       'A hand read as tracked points, then turned into text on a phone, the web, or an offline device.'
     ),
+    // also a Co-founded line in the experience section
+    home: false,
     size: 'tall',
     area: 'omni',
   },
@@ -224,7 +230,8 @@ const shelf: ShowItem[] = [
     area: 'rot',
     image: {
       src: '/images/authority/quadrotor-rotor-fault-recovery/rotor-loss-sim.mp4',
-      poster: '/images/authority/quadrotor-rotor-fault-recovery/rotor-loss-sim-poster.jpg',
+      poster:
+        '/images/authority/quadrotor-rotor-fault-recovery/rotor-loss-sim-poster.jpg',
       // four plots, labelled edge to edge: shown whole
       size: [1280, 720],
       focus: [0, 0, 1280, 720],
@@ -260,6 +267,7 @@ const shelf: ShowItem[] = [
   },
   {
     ...workItem('road-speed-audit', undefined, ''),
+    home: false,
     size: 'wide',
     area: 'road',
     image: {
@@ -329,9 +337,62 @@ export const showcase = shelf.filter((t) => t.home !== false)
 /** In the community: the work built for people, and the rooms where it is shared. */
 const scene = (id: Chapter['id']) => chapters.find((c) => c.id === id)!
 export const community = {
-  label: 'In the community',
-  title: 'Shared in person.',
-  hot: 'person',
+  label: 'Community',
+  title: 'In the community.',
+  hot: 'community',
+  lede: 'The rooms I organize, the teams I mentor, and the talks I give.',
+  /** the scale of it, in figures the entries below already say */
+  figures: [
+    {
+      value: '4',
+      unit: 'years',
+      label: 'as lead technical organizer of NASA Space Apps Beirut',
+    },
+    { value: '250–400', label: 'participants a year' },
+    { value: '6×', label: 'teams I mentored in the global top 10' },
+    { value: '2 of 2', label: 'INJAZ teams I mentored won awards' },
+    { value: '1st', label: 'IEEE Micromouse in Lebanon, May 2024' },
+  ],
+  groups: {
+    organizing: 'Organizing',
+    mentoring: 'Mentoring and teaching',
+    speaking: 'Speaking and teaching',
+  },
+  /** development only until Rami confirms his part (chronosleb.com/programs lists the programme) */
+  preUni: {
+    label: 'Teaching · Chronos',
+    title: 'Pre-University Program',
+    when: 'From December 2026',
+    note: 'Eight weeks of rover building for grades 11 and 12 at Chronos, ending in a competition between the teams.',
+    href: 'https://chronosleb.com/programs/',
+    frames: {
+      base: '/images/authority/chronos/rover/',
+      count: 32,
+      ext: '.avif',
+    },
+    alt: 'A render of the rover the students build, turning: a black Chronos chassis on four red wheels, its boards wired on top and a distance sensor at the front.',
+    turn: 'Point or drag to turn it',
+  },
+  micromouse: {
+    label: 'Organizing',
+    big: '1st',
+    bigNote: 'in Lebanon',
+    title: 'IEEE Micromouse at RHU',
+    when: 'May 2024',
+    note: 'I organized the university’s robotics competitions, including Lebanon’s first IEEE Micromouse, and mentored a number of its teams, and teams for the World Robot Olympiad.',
+    href: 'https://www.rhu.edu.lb/media-room/news/rafik-hariri-university-is-set-to-make-history-by-hosting-lebanons-first-ever-micromouse-competition',
+  },
+  physics: {
+    label: 'Founded',
+    big: '4',
+    bigNote: 'universities',
+    title: 'National Physics Day',
+    when: '2021 – 2024',
+    note: 'As lead of the RHU Physics & Astronomy Club, I founded National Physics Day and ran it across UOB, LAU, AUB and LU.',
+    href: writingHref(
+      'turning-physics-outreach-into-a-multi-university-program'
+    ),
+  },
   /** the work built for people, benched from this section on 2026-11-27 (kept for reuse) */
   built: [
     { ...scene('families'), size: 'big' as const },
@@ -364,7 +425,7 @@ export const community = {
   mentoring: {
     label: 'Mentoring',
     title: 'INJAZ Al-Arab',
-    note: 'Technical mentor to two school healthcare teams, LumiScan and Dosely, from first idea to prototype; both were awarded in 2026.',
+    note: 'Two school healthcare teams, LumiScan and Dosely, from first idea to working prototype in 2026. Both won awards.',
     image: {
       src: '/images/authority/injaz/dosely-booth.jpg',
       alt: 'Rami Kronbi with the Dosely team at their INJAZ Lebanon booth.',
@@ -380,7 +441,7 @@ export const community = {
       { value: '250–400', label: 'participants a year' },
       { value: '6×', label: 'teams I mentored in the global top 10' },
     ],
-    note: 'Lead technical organizer for four years, running technical bootcamps on NASA data and mentoring the teams.',
+    note: 'Lead technical organizer for four years: technical bootcamps on NASA data, and mentoring the teams. Space Apps Beirut gave me its Exceptional Volunteering Certification in 2024.',
     /** the other rooms I organized, one line each */
     also: {
       label: 'Also organized',
@@ -393,7 +454,9 @@ export const community = {
         {
           title: 'National Physics Day',
           note: 'across four universities',
-          href: writingHref('turning-physics-outreach-into-a-multi-university-program'),
+          href: writingHref(
+            'turning-physics-outreach-into-a-multi-university-program'
+          ),
         },
       ],
     },
@@ -453,7 +516,7 @@ export const vneo = {
   meta: {
     title: 'Rami Kronbi — Robotics, vision & embedded systems engineer',
     description:
-      'Rami Kronbi, robotics, vision & embedded systems engineer in Beirut: a mine-detection rover with 3D LiDAR SLAM, sign-language recognition, drones, and more.',
+      'Rami Kronbi, robotics, vision & embedded systems engineer in Beirut: vision at Oreyeon, R&D at CNRS-L, engineering at Chronos, and community work.',
   },
   hero: {
     id: 'ID lock · engineer',
@@ -467,7 +530,7 @@ export const vneo = {
     },
     where: siteConfig.location.replace(', ', ' · '),
     chips: [
-      { label: 'Work', href: '#work' },
+      { label: 'Experience', href: '#experience' },
       { label: 'Community', href: '#community' },
       { label: 'Contact', href: '#sign-off' },
     ],
@@ -499,15 +562,17 @@ export const vneo = {
     },
   ],
   work: {
-    no: 4,
+    no: 5,
     /** every project on the site, for the button under the grid */
     total: works.length,
     viewAll: 'View all projects',
-    label: 'Work',
-    title: 'Selected projects.',
-    hot: 'projects',
+    label: 'Projects',
+    title: 'Things I build.',
+    hot: 'build',
+    lede: 'Robots, drones and vision tools, built at university and on my own time.',
     all: 'All projects',
     open: 'Open the project',
+    result: 'Result',
     watch: 'Watch',
     prev: 'Previous piece',
     next: 'Next piece',
@@ -530,7 +595,7 @@ export const vneo = {
   build,
   /** After the selected projects: sense, decide, act, once around each of three machines, in its own footage. */
   laps: {
-    no: 5,
+    no: 6,
     label: 'The loop',
     title: 'Three machines, one loop.',
     hot: 'loop',
@@ -571,7 +636,7 @@ export const vneoChrome = {
   brand: 'Rami Kronbi',
   skip: 'Skip to content',
   nav: [
-    { label: 'Work', href: `${HOME}#work` },
+    { label: 'Experience', href: `${HOME}#experience` },
     { label: 'Community', href: `${HOME}#community` },
     { label: 'Projects', href: `${VN}/projects` },
     { label: 'Writing', href: `${VN}/writing` },
@@ -585,7 +650,10 @@ export const vneoChrome = {
     on: 'Play the music',
     off: 'Stop the music',
     /** The caption that slides out beside the bars: once when the music starts, and on hover or focus. */
-    started: { touch: 'Sound on · tap to mute', mouse: 'Sound on · click to mute' },
+    started: {
+      touch: 'Sound on · tap to mute',
+      mouse: 'Sound on · click to mute',
+    },
     stopped: 'Sound off',
     mute: 'Mute',
     play: 'Play music',

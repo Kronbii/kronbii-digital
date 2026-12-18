@@ -10,8 +10,8 @@ import { Motion, fitStyle, fitVars, playIn, restIn } from './motion'
 import { Slate } from './slate'
 
 /*
- * Selected work, with no scroll to sit through: v4's slate, then one tight
- * v3 bento. Every card rests on a still, so the grid reads calmly: a card
+ * The projects, after where I work and the community: six of them, on
+ * smaller cards than before, in one tight grid. Every card rests on a still, so the grid reads calmly: a card
  * plays while it is pointed at or focused, and on a touch screen while it
  * crosses the middle of the screen. "Watch" opens a theater: the piece at full
  * size with what it shows, what it is, my part, and the fact to check,
@@ -69,13 +69,9 @@ export function Work() {
 
   return (
     <section id="work" className="vn-work" aria-labelledby="work-h">
-      <Slate
-        no={c.no}
-        label={c.label}
-        title={c.title}
-        hot={c.hot}
-        id="work-h"
-      />
+      <Slate no={c.no} label={c.label} title={c.title} hot={c.hot} id="work-h">
+        <p className="vn-xv3-lede">{c.lede}</p>
+      </Slate>
 
       <ul
         ref={grid}
@@ -112,7 +108,9 @@ export function Work() {
               data-fit={
                 // a piece fills its tile as far as its focus allows (fitStyle), except the upstream
                 // graph, which is shown whole; a scene always keeps its drawing whole
-                item.motion?.kind === 'shot' && item.motion.id === 'ship' ? 'full' : 'crop'
+                item.motion?.kind === 'shot' && item.motion.id === 'ship'
+                  ? 'full'
+                  : 'crop'
               }
               data-media={item.image?.size ? 'fit' : undefined}
               style={
@@ -206,7 +204,7 @@ export function Work() {
               <p>{t.line}</p>
               <dl className="vn-entry-facts">
                 <div>
-                  <dt>Proof</dt>
+                  <dt>{c.result}</dt>
                   <dd>{t.proof}</dd>
                 </div>
                 <div>

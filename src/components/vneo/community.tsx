@@ -9,13 +9,17 @@ import { B, drawIn, focusIn } from '@/components/v7/tempo'
 import { community } from '@/content/vneo/site'
 
 import { Slate } from './slate'
+import { Turntable } from './work/turntable'
+import './work/scenes.css'
+import './community.css'
 
 /*
- * In the community, shared in person: a talk and mentoring at INJAZ side by
- * side, then the workshops beside four years of NASA Space Apps, each a
- * compact tile with one small piece of motion of its own. The work built for
- * people is in the projects and the experience section; the writing is in the
- * menu.
+ * In the community: the scale of it first, one row of figures the entries
+ * already say, then the work grouped by what I do there. Organizing leads,
+ * with four years of NASA Space Apps Beirut beside Lebanon's first IEEE
+ * Micromouse and National Physics Day; then mentoring at INJAZ, and the talk
+ * and workshops. Each tile has one small piece of motion of its own, played
+ * once when it comes into view.
  */
 
 function useOnSight(build: (el: HTMLElement, tl: gsap.core.Timeline) => void) {
@@ -203,7 +207,6 @@ function Organizing() {
       },
       0
     )
-    focusIn(tl, '.vn-ctile-stats b', 2 * B, { stagger: 0.4 * B, ca: 10, y: 8 })
   })
   return (
     <li ref={ref} className="vn-ctile is-organizing">
@@ -228,42 +231,135 @@ function Organizing() {
             </span>
           ))}
         </div>
-        <ul className="vn-ctile-stats">
-          {m.stats.map((s) => (
-            <li key={s.label}>
-              <b className="fx">{s.value}</b>
-              <span>{s.label}</span>
-            </li>
-          ))}
-        </ul>
         <div className="vn-tile-cap">
           <span className="vn-tile-kind">{m.label}</span>
           <h3>{m.title}</h3>
           <p>{m.note}</p>
-          {/* above the tile's own link, so each opens its own page */}
-          <div className="vn-org-also">
-            <span>{m.also.label}</span>
-            <ul>
-              {m.also.items.map((i) =>
-                i.href.startsWith('http') ? (
-                  <li key={i.title}>
-                    <a href={i.href} target="_blank" rel="noopener">
-                      {i.title}
-                    </a>
-                    <small>{i.note}</small>
-                  </li>
-                ) : (
-                  <li key={i.title}>
-                    <Link href={i.href}>{i.title}</Link>
-                    <small>{i.note}</small>
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
         </div>
       </div>
     </li>
+  )
+}
+
+/** The Chronos school programme: its rover turning, then the words. Development only for now. */
+function PreUni() {
+  const t = community.preUni
+  return (
+    <li className="vn-ctile vn-cturn is-pending">
+      <div className="vn-cturn-stage">
+        <Turntable {...t.frames} alt={t.alt} hint={t.turn} />
+      </div>
+      <div className="vn-tile-cap">
+        <span className="vn-tile-kind">
+          {t.label} · {t.when}
+        </span>
+        <h3>
+          <a href={t.href} target="_blank" rel="noopener">
+            {t.title}
+          </a>
+        </h3>
+        <p>{t.note}</p>
+      </div>
+    </li>
+  )
+}
+
+/** A tile led by one big figure: Micromouse and Physics Day. */
+function Figure({ t, kind }: { t: typeof community.micromouse; kind: string }) {
+  const ref = useOnSight((_, tl) => {
+    focusIn(tl, '.vn-cfig-big', 0, {
+      ca: 14,
+      blur: 14,
+      scale: 1.08,
+      dur: 1.6 * B,
+    })
+    focusIn(tl, '.vn-cfig-big small', 0.7 * B, { ca: 6, y: 8, blur: 6 })
+  })
+  const ext = t.href.startsWith('http')
+  return (
+    <li ref={ref} className={`vn-ctile vn-cfig is-${kind}`}>
+      {ext ? (
+        <a
+          href={t.href}
+          className="vn-tile-link"
+          target="_blank"
+          rel="noopener"
+          aria-label={`${t.title}: ${t.note}`}
+        />
+      ) : (
+        <Link
+          href={t.href}
+          className="vn-tile-link"
+          aria-label={`${t.title}: ${t.note}`}
+        />
+      )}
+      <p className="vn-cfig-big fx" aria-hidden="true">
+        {t.big}
+        <small>{t.bigNote}</small>
+      </p>
+      <div className="vn-tile-cap">
+        <span className="vn-tile-kind">
+          {t.label} · {t.when}
+        </span>
+        <h3>{t.title}</h3>
+        <p>{t.note}</p>
+      </div>
+    </li>
+  )
+}
+
+function Figures() {
+  const ref = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true })
+      focusIn(tl, '.vn-cfigs b', 0, {
+        stagger: 0.3 * B,
+        ca: 12,
+        blur: 12,
+        y: 10,
+      })
+      focusIn(tl, '.vn-cfigs span', 0.5 * B, {
+        stagger: 0.3 * B,
+        blur: 6,
+        ca: 0,
+        y: 6,
+      })
+      tl.fromTo(
+        el,
+        { '--draw': 0 },
+        { '--draw': 1, duration: 2.4 * B, ease: 'power3.out' },
+        0
+      )
+      tl.progress(0)
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            io.disconnect()
+            tl.play(0)
+          }
+        },
+        { rootMargin: '0px 0px -15% 0px' }
+      )
+      io.observe(el)
+      return () => io.disconnect()
+    }, el)
+    return () => ctx.revert()
+  }, [])
+  return (
+    <ul ref={ref} className="vn-cfigs">
+      {community.figures.map((f) => (
+        <li key={f.label}>
+          <b className="fx">
+            {f.value}
+            {'unit' in f && f.unit ? <small> {f.unit}</small> : null}
+          </b>
+          <span>{f.label}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -276,18 +372,47 @@ export function Community() {
       aria-labelledby="community-h"
     >
       <Slate
-        no={6}
+        no={4}
         label={c.label}
         title={c.title}
         hot={c.hot}
         id="community-h"
-      />
-      <ul className="vn-cbento">
-        <Talk />
-        <Mentoring />
-        <Workshops />
-        <Organizing />
-      </ul>
+      >
+        <p className="vn-xv3-lede">{c.lede}</p>
+      </Slate>
+      <Figures />
+      <div className="vn-cgroups">
+        <section className="vn-cgroup is-organizing" aria-labelledby="cg-org">
+          <h3 id="cg-org" className="vn-cgroup-h">
+            {c.groups.organizing}
+          </h3>
+          <ul className="vn-cgrid">
+            <Organizing />
+            <Figure t={c.micromouse} kind="micromouse" />
+            <Figure t={c.physics} kind="physics" />
+          </ul>
+        </section>
+        {/* INJAZ is a main job in the experience section now; the Chronos school programme waits for Rami's word */}
+        {process.env.NODE_ENV !== 'production' ? (
+          <section className="vn-cgroup is-mentoring" aria-labelledby="cg-men">
+            <h3 id="cg-men" className="vn-cgroup-h">
+              {c.groups.mentoring}
+            </h3>
+            <ul className="vn-cgrid">
+              <PreUni />
+            </ul>
+          </section>
+        ) : null}
+        <section className="vn-cgroup is-speaking" aria-labelledby="cg-spk">
+          <h3 id="cg-spk" className="vn-cgroup-h">
+            {c.groups.speaking}
+          </h3>
+          <ul className="vn-cgrid">
+            <Talk />
+            <Workshops />
+          </ul>
+        </section>
+      </div>
     </section>
   )
 }

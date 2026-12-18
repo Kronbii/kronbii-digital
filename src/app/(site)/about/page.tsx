@@ -48,7 +48,7 @@ const profileJsonLd = {
         '@type': 'Occupation',
         name: 'Embedded Systems & Vision Engineer',
         description:
-          'At Oreyeon, since 2024: real-time vision for airport runway safety, on NVIDIA Jetson.',
+          'At Oreyeon, since 2024: real-time vision for airport runway safety.',
       },
       {
         '@type': 'Occupation',
