@@ -591,6 +591,12 @@ export const projects: ProjectRecord[] = [
     ],
     sources: [
       {
+        label: 'PID tuning simulator',
+        href: 'https://pid.ramikronbi.com/',
+        kind: 'demo',
+        note: 'Tune a loop in your browser, then copy an Arduino sketch with the same values.',
+      },
+      {
         label: 'easyPID tuning guide',
         href: 'https://github.com/Kronbii/easyPID/blob/main/docs/tuning_guide.md',
         kind: 'documentation',
