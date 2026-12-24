@@ -1,5 +1,10 @@
 import { inlineParts } from '@/components/vneo/inline-text'
-import { getProject, readyArticles, type ArticleBlock } from '@/content/authority'
+import {
+  getProject,
+  readyArticles,
+  type ArticleBlock,
+} from '@/content/authority'
+import { articlePublished } from '@/content/authority/dates'
 import { racePhoto } from '@/content/vneo/site'
 import { siteConfig } from '@/lib/site'
 
@@ -68,10 +73,11 @@ export function GET() {
   const items = readyArticles
     .map((a) => {
       const url = abs(`/writing/${a.slug}`)
+      const day = articlePublished(a.slug)
       return `    <item>
       <title>${esc(a.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${url}</guid>${day ? `\n      <pubDate>${new Date(day).toUTCString()}</pubDate>` : ''}
       <description>${esc(a.dek)}</description>
       <dc:creator>${esc(siteConfig.name)}</dc:creator>
 ${a.keywords.map((k) => `      <category>${esc(k)}</category>`).join('\n')}

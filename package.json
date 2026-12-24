@@ -17,6 +17,7 @@
     "convert-og": "node convert-og-image.js",
     "change-favicon-color": "node change-favicon-color.js",
     "content:dates": "node scripts/content-dates.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "postinstall": "patch-package"
   },
   "dependencies": {

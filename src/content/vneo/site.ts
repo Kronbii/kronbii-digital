@@ -514,9 +514,10 @@ const note = (slug: string) => {
 
 export const vneo = {
   meta: {
-    title: 'Rami Kronbi — Robotics, vision & embedded systems engineer',
+    title:
+      'Rami Kronbi — Robotics, computer vision & embedded systems engineer in Lebanon',
     description:
-      'Rami Kronbi, robotics, vision & embedded systems engineer in Beirut: vision at Oreyeon, R&D at CNRS-L, engineering at Chronos, and community work.',
+      'Rami Kronbi is a robotics, computer vision and embedded systems engineer in Beirut, Lebanon. Robots, drones and real-time vision: projects, write-ups and contact.',
   },
   hero: {
     id: 'ID lock · engineer',

@@ -9,7 +9,19 @@ import {
   projectModified,
 } from '@/content/authority/dates'
 import { topics } from '@/content/authority/topics'
+import { projectPlate } from '@/content/v2/record'
+import { racePhoto } from '@/content/vneo/site'
 import { siteConfig } from '@/lib/site'
+
+/** His portrait, in the three shapes search asks for: the picture to show for his name. */
+const PORTRAIT = ['1x1', '4x3', '16x9'].map(
+  (shape) => `${siteConfig.url}/images/vneo/rami-kronbi-${shape}.jpg`
+)
+/** A page's own picture, as the page shows it. */
+const picture = (media?: Parameters<typeof racePhoto>[0]) =>
+  media
+    ? { images: [`${siteConfig.url}${encodeURI(racePhoto(media).src)}`] }
+    : {}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
@@ -41,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: newest([...projectDates, ...articleDates, aboutModified]),
       changeFrequency: 'weekly',
       priority: 1,
+      images: PORTRAIT,
     },
     {
       url: `${base}/projects`,
@@ -65,18 +78,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: aboutModified,
       changeFrequency: 'monthly',
       priority: 0.7,
+      images: PORTRAIT,
     },
     ...readyProjects.map((project) => ({
       url: `${base}/projects/${project.slug}`,
       lastModified: projectModified(project.slug),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+      ...picture(projectPlate(project)),
     })),
     ...readyArticles.map((article) => ({
       url: `${base}/writing/${article.slug}`,
       lastModified: articleModified(article.slug),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+      ...picture(article.heroMedia),
     })),
     ...eligibleTopics.map((topic) => ({
       url: `${base}/topics/${topic.slug}`,
