@@ -196,5 +196,8 @@ test('llms-full.txt carries every project and write-up', () => {
     /\/(projects|writing|topics)\/./.test(u)
   ))
     assert.ok(text.includes(`Page: ${url}\n`), `${url} is missing`)
-  assert.doesNotMatch(text, /undefined|\[object Object\]|\]\(mailto:/)
+  assert.doesNotMatch(
+    text,
+    /\bundefined\b(?!-behaviour)|\[object Object\]|\]\(mailto:/
+  )
 })

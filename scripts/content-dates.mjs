@@ -66,17 +66,23 @@ function published(file) {
 const filesDate = (...files) => git('log', '-1', '--format=%cs', '--', ...files)
 
 export function dates() {
-  const records = (file) =>
+  const PROJECTS = 'src/content/authority/projects.ts'
+  const ARTICLES = 'src/content/authority/articles.ts'
+  const first = { projects: published(PROJECTS), articles: published(ARTICLES) }
+  // A record's last edit can be older than the day it went public (it waited
+  // on a branch): then the day it went public is when the page last changed.
+  const records = (file, out) =>
     Object.fromEntries(
-      slugs(file).map((slug) => [slug, recordDate(file, slug)])
+      slugs(file).map((slug) => {
+        const edited = recordDate(file, slug)
+        const day = out[slug]
+        return [slug, day && day > edited ? day : edited]
+      })
     )
   return {
-    projects: records('src/content/authority/projects.ts'),
-    articles: records('src/content/authority/articles.ts'),
-    published: {
-      projects: published('src/content/authority/projects.ts'),
-      articles: published('src/content/authority/articles.ts'),
-    },
+    projects: records(PROJECTS, first.projects),
+    articles: records(ARTICLES, first.articles),
+    published: first,
     about: filesDate(
       'src/content/vneo/about.ts',
       'src/app/(site)/about/page.tsx'
