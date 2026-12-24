@@ -32,7 +32,7 @@ export const articles: ArticleRecord[] = [
       { kind: 'h2', text: 'Doing it' },
       {
         kind: 'p',
-        text: 'I wrote [a tool that does this](/projects/aerial-super-resolution). It began as an R&D project at CNRS-L, where I work, and the code is open:',
+        text: 'I wrote [a tool that does this](/projects/aerial-super-resolution). It began as an R&D project at CNRS-L, where I work, and the code is open. Give it an ordinary red, green and blue file:',
       },
       {
         kind: 'code',
@@ -48,7 +48,7 @@ python -m satsr.enhance orthomosaic.tif --scale 2`,
       },
       {
         kind: 'p',
-        text: 'Check the licence before you use it for a client. The code is MIT, but the default model’s weights are for non-commercial use. The repository has a second model, imdn_p2, that you can use commercially. It gives crisper edges and invents a little more.',
+        text: 'Check the licence before you use it for a client. The code is MIT, but the default model’s weights are for non-commercial use. The repository has a second model, imdn_p2, that you can use commercially. It gives crisper edges, and invents about three times as much detail that isn’t there.',
       },
       { kind: 'h2', text: 'How much can you trust it?' },
       {
@@ -57,14 +57,18 @@ python -m satsr.enhance orthomosaic.tif --scale 2`,
       },
       {
         kind: 'figure',
-        src: '/images/authority/aerial-super-resolution/fidelity.webp',
-        alt: 'A scatter chart of detail lost against detail invented for every method on the real test set at 20 cm: the pretrained transformers sit beside bicubic, Real-ESRGAN loses the least and invents the most, and my default model loses 43% less than bicubic while inventing little.',
+        src: '/images/authority/aerial-super-resolution/real-compare.webp',
+        alt: 'Two real test scenes at 20 cm, in five panels each: the 50 cm satellite input, bicubic, pretrained HAT, my model, and the aircraft photo of the same ground. Above, mobile homes and a road in North Carolina; below, a tiled roof in Los Angeles.',
         caption:
-          'Detail lost against detail invented, for every method at 20 cm on the 65 real tiles. Bottom left is best.',
+          'Real satellite images, from 50 cm to 20 cm, with an aircraft photo of the same ground on the right. Imagery: Maxar Open Data Program, CC BY-NC 4.0, and NOAA (public domain); cropped and super-resolved.',
       },
       {
         kind: 'p',
-        text: 'At 20 cm, it lost 43% less real detail than ordinary bicubic enlargement. The large pretrained models I tried barely changed a real image at all. A GAN looked sharpest of all, and invented the most.',
+        text: 'The large pretrained models barely changed a real image at all. A GAN looked sharpest, and invented the most. Mine brings back some real detail and invents little, but most of what looks crisper in it is contrast, not new information.',
+      },
+      {
+        kind: 'p',
+        text: 'So a crisp result proves nothing on its own. Sharpen a plain enlargement and it looks better too, with no detail added.',
       },
       { kind: 'h2', text: 'The rules I’d give anyone' },
       { kind: 'h3', text: 'Use it to see, not to measure' },
@@ -75,12 +79,17 @@ python -m satsr.enhance orthomosaic.tif --scale 2`,
       { kind: 'h3', text: 'Stop at about 2.5×' },
       {
         kind: 'p',
-        text: 'Going from 50 cm to 10 cm, every method I tested loses most of the real detail.',
+        text: 'Going from 50 cm to 10 cm, nothing I tested gave a faithful result.',
       },
       { kind: 'h3', text: 'Keep the original beside it' },
       {
         kind: 'p',
         text: 'If something appears in the enlarged map and you can’t find any trace of it in the source, don’t believe it.',
+      },
+      { kind: 'h3', text: 'Look at the joins' },
+      {
+        kind: 'p',
+        text: 'A tool that works in windows can leave a faint step in brightness where two of them meet. Zoom in on a plain surface, a road or a field, before you hand the map to anyone.',
       },
       { kind: 'h2', text: 'If you can fly again, fly again' },
       {
