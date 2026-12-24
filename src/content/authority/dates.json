@@ -36,6 +36,8 @@
     "ice-engine-simulator": "2026-11-03"
   },
   "articles": {
+    "upscale-a-drone-orthomosaic-geotiff": "2026-12-24",
+    "read-an-allan-deviation-plot": "2026-12-24",
     "engineering-a-five-inch-fpv-drone-from-first-principles": "2026-12-24",
     "building-a-360-panorama-stitcher-from-a-phone-sweep": "2026-10-25",
     "designing-a-pid-library-for-real-embedded-control": "2026-10-23",
@@ -110,6 +112,8 @@
       "ice-engine-simulator": "2026-10-25"
     },
     "articles": {
+      "upscale-a-drone-orthomosaic-geotiff": "2026-12-24",
+      "read-an-allan-deviation-plot": "2026-12-24",
       "engineering-a-five-inch-fpv-drone-from-first-principles": "2026-10-07",
       "building-a-360-panorama-stitcher-from-a-phone-sweep": "2026-09-19",
       "designing-a-pid-library-for-real-embedded-control": "2026-09-19",
