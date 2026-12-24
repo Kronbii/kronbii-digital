@@ -129,10 +129,10 @@ python -m satsr.enhance orthomosaic.tif --scale 2`,
       'How to read white noise, bias instability and random walk off an Allan deviation plot, how long to record, and how to get the IMU noise values Kalibr asks for.',
     dek: 'Leave the sensor still, record it, and plot how much its average wanders as you average for longer. The left slope gives the white noise, the flat bottom the bias instability, and the rise on the right the random walk.',
     heroMedia: {
-      src: '/images/authority/imu-bench/noise.webp',
-      alt: 'Two Allan deviation plots, for a gyro and an accelerometer. Each curve falls from the left, flattens, then rises, with markers for N at 1 second, the minimum at 0.664 B, and K at 3 seconds.',
+      src: '/images/authority/imu-bench/noise-gyro.webp',
+      alt: 'An Allan deviation plot of a gyro. The curve falls from the left, flattens, then rises, with markers for N at 1 second, the minimum at 0.664 B, and K at 3 seconds.',
       caption:
-        'A gyro and an accelerometer in my IMU dashboard, from its built-in simulator. The white dots are the three values worth reading.',
+        'A gyro in my IMU dashboard, from its built-in simulator. The white dots are the three values worth reading.',
     },
     body: [
       {
