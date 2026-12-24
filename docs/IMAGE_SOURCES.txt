@@ -151,6 +151,10 @@ imu-bench/imx-live.png, plate.webp
             a square crop of the 3D plate. The 3D enclosure is the dashboard's
             procedural model of the unit, drawn from its datasheet drawing.
 
+imu-bench/noise.webp
+  source:   https://github.com/Kronbii/universal-imu-control-dashboard/blob/main/docs/media/noise.webp, the
+            Noise Lab on the dashboard's built-in simulator. Simulated noise, not a real sensor.
+
 imu-bench/px4-sitl.png
   source:   screenshot of the same dashboard connected over MAVLink to PX4 1.18
             running in software-in-the-loop (SIH quadrotor), also still named

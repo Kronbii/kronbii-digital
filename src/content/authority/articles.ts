@@ -2,6 +2,223 @@ import type { ArticleRecord } from './types'
 
 export const articles: ArticleRecord[] = [
   {
+    slug: 'upscale-a-drone-orthomosaic-geotiff',
+    state: 'ready',
+    title: 'How to upscale a drone orthomosaic and keep it on the map',
+    metaTitle: 'Upscale a drone orthomosaic GeoTIFF, georeferencing kept',
+    metaDescription:
+      'How to enlarge a drone orthomosaic or satellite GeoTIFF with super-resolution and keep its coordinates, which models you can use, and how far to trust the result.',
+    dek: 'Enlarge it window by window, write a new GeoTIFF with the same coordinate system and footprint, and shrink the pixel size by the same factor. Then check the result against something real, because a sharper map isn’t automatically a truer one.',
+    heroMedia: {
+      src: '/images/authority/aerial-super-resolution/drone-compare.webp',
+      alt: 'Trees and a sports court in Göynük, Turkey, in five panels: a simulated 50 cm input, bicubic, pretrained HAT, my model at 10 cm, and the 5 cm drone photo.',
+      caption:
+        'A drone mosaic taken from 50 cm to 10 cm, further than I’d go on a real job. The 50 cm input is simulated: the 5 cm drone photo shrunk by a model of the satellite sensor. Imagery: OpenAerialMap, CC BY 4.0.',
+    },
+    body: [
+      {
+        kind: 'p',
+        text: 'An orthomosaic is a picture that knows where it is. Most image upscalers only see the picture. Open a GeoTIFF in one, save it, and you usually get a sharper image that has forgotten its place on Earth.',
+      },
+      { kind: 'h2', text: 'What has to survive' },
+      {
+        kind: 'p',
+        text: 'Three things make a GeoTIFF a map: its coordinate system, the position of its corner, and the size of one pixel on the ground. When you enlarge by two, the first two stay exactly as they were and the pixel size halves. If a 50 cm map comes back as a 25 cm map with the same corners, it still lines up with every other layer you have.',
+      },
+      {
+        kind: 'p',
+        text: 'The other problem is size. A mosaic can be far larger than a graphics card’s memory, so it has to be processed in windows and put back together.',
+      },
+      { kind: 'h2', text: 'Doing it' },
+      {
+        kind: 'p',
+        text: 'I wrote [a tool that does this](/projects/aerial-super-resolution). It began as an R&D project at CNRS-L, where I work, and the code is open:',
+      },
+      {
+        kind: 'code',
+        lang: 'bash',
+        text: `git clone https://github.com/Kronbii/aerial-super-resolution.git
+cd aerial-super-resolution
+pip install -e .
+python -m satsr.enhance orthomosaic.tif --scale 2`,
+      },
+      {
+        kind: 'p',
+        text: 'A GeoTIFF goes in and a GeoTIFF comes out, still on the map, at any scale from 1.25 to 4. If your file is 16-bit, the tool stretches it to 8 bits first and records the stretch in the file, so don’t use the output to measure reflectance or vegetation indices.',
+      },
+      {
+        kind: 'p',
+        text: 'Check the licence before you use it for a client. The code is MIT, but the default model’s weights are for non-commercial use. The repository has a second model, imdn_p2, that you can use commercially. It gives crisper edges and invents a little more.',
+      },
+      { kind: 'h2', text: 'How much can you trust it?' },
+      {
+        kind: 'p',
+        text: 'I built the test for this before I built the model. Most super-resolution models are scored on images their authors blurred themselves, which rewards a model for learning that blur. I tested mine on 65 tiles of real 50 cm satellite imagery, each paired with an aircraft photo of the same ground.',
+      },
+      {
+        kind: 'figure',
+        src: '/images/authority/aerial-super-resolution/fidelity.webp',
+        alt: 'A scatter chart of detail lost against detail invented for every method on the real test set at 20 cm: the pretrained transformers sit beside bicubic, Real-ESRGAN loses the least and invents the most, and my default model loses 43% less than bicubic while inventing little.',
+        caption:
+          'Detail lost against detail invented, for every method at 20 cm on the 65 real tiles. Bottom left is best.',
+      },
+      {
+        kind: 'p',
+        text: 'At 20 cm, it lost 43% less real detail than ordinary bicubic enlargement. The large pretrained models I tried barely changed a real image at all. A GAN looked sharpest of all, and invented the most.',
+      },
+      { kind: 'h2', text: 'The rules I’d give anyone' },
+      { kind: 'h3', text: 'Use it to see, not to measure' },
+      {
+        kind: 'p',
+        text: 'Reading a roof, a kerb or a parked car is fair. Counting centimetres on an edge the model drew is not.',
+      },
+      { kind: 'h3', text: 'Stop at about 2.5×' },
+      {
+        kind: 'p',
+        text: 'Going from 50 cm to 10 cm, every method I tested loses most of the real detail.',
+      },
+      { kind: 'h3', text: 'Keep the original beside it' },
+      {
+        kind: 'p',
+        text: 'If something appears in the enlarged map and you can’t find any trace of it in the source, don’t believe it.',
+      },
+      { kind: 'h2', text: 'If you can fly again, fly again' },
+      {
+        kind: 'p',
+        text: 'Super-resolution is for the map you already have: an old survey, a flight that had to stay high, a satellite pass you can’t repeat. If the site is still there and the drone is charged, a lower flight will always tell you more than a model will.',
+      },
+      {
+        kind: 'p',
+        text: 'If you have a map that needs to show more, send me a small piece of it at [ramykronby@gmail.com](mailto:ramykronby@gmail.com).',
+      },
+    ],
+    sources: [
+      {
+        label: 'GitHub — aerial-super-resolution',
+        href: 'https://github.com/Kronbii/aerial-super-resolution',
+        kind: 'repository',
+        note: 'The tool, both models and the full comparison.',
+      },
+    ],
+    projectSlug: 'aerial-super-resolution',
+    topics: ['drones', 'computer-vision', 'open-source-engineering'],
+    keywords: [
+      'upscale orthomosaic',
+      'GeoTIFF super-resolution',
+      'drone mapping',
+      'georeferencing',
+      'orthophoto',
+      'satellite imagery',
+    ],
+  },
+  {
+    slug: 'read-an-allan-deviation-plot',
+    state: 'ready',
+    title: 'What an Allan deviation plot tells you about your IMU',
+    metaTitle: 'How to read an Allan deviation plot for an IMU',
+    metaDescription:
+      'How to read white noise, bias instability and random walk off an Allan deviation plot, how long to record, and how to get the IMU noise values Kalibr asks for.',
+    dek: 'Leave the sensor still, record it, and plot how much its average wanders as you average for longer. The left slope gives the white noise, the flat bottom the bias instability, and the rise on the right the random walk.',
+    heroMedia: {
+      src: '/images/authority/imu-bench/noise.webp',
+      alt: 'Two Allan deviation plots, for a gyro and an accelerometer. Each curve falls from the left, flattens, then rises, with markers for N at 1 second, the minimum at 0.664 B, and K at 3 seconds.',
+      caption:
+        'A gyro and an accelerometer in my IMU dashboard, from its built-in simulator. The white dots are the three values worth reading.',
+    },
+    body: [
+      {
+        kind: 'p',
+        text: 'An IMU sitting still on a table should read zero rotation. It never does. The Allan deviation is a way of asking how it’s wrong, because a sensor can be wrong in several ways at once and each one needs a different answer.',
+      },
+      { kind: 'h2', text: 'The idea' },
+      {
+        kind: 'p',
+        text: 'Take a long recording of the sensor doing nothing. Average it over a hundredth of a second, and neighbouring averages differ a lot, because noise dominates. Average over a second, and they agree better. Average over several minutes, and they start to disagree again, because the sensor’s bias has drifted in the meantime.',
+      },
+      {
+        kind: 'p',
+        text: 'Plot that disagreement against the averaging time, both on logarithmic axes, and you get a valley.',
+      },
+      { kind: 'h2', text: 'Reading the valley' },
+      { kind: 'h3', text: 'The falling line on the left: white noise' },
+      {
+        kind: 'p',
+        text: 'It has a slope of −½. Its value at 1 second is the noise density, marked N in the plot above.',
+      },
+      { kind: 'h3', text: 'The flat bottom: bias instability' },
+      {
+        kind: 'p',
+        text: 'Take the lowest point and divide it by 0.664. That is B. The bottom is worth knowing even if you never use the other two, because it says how long averaging helps. Past that point, holding still for longer makes your bias estimate worse.',
+      },
+      { kind: 'h3', text: 'The rising line on the right: bias random walk' },
+      {
+        kind: 'p',
+        text: 'It has a slope of +½. Extend that line back to 3 seconds and read its value there: that is K.',
+      },
+      { kind: 'h2', text: 'Getting it right' },
+      { kind: 'h3', text: 'Mount it on something quiet' },
+      {
+        kind: 'p',
+        text: 'A desk with a fan on it will show up in the plot. Before measuring noise, look at the vibration spectrum and see whether there’s a motor in it.',
+      },
+      { kind: 'h3', text: 'Let it warm up' },
+      {
+        kind: 'p',
+        text: 'Bias moves with temperature, and a warming sensor looks like a drifting one.',
+      },
+      { kind: 'h3', text: 'Record for long enough' },
+      {
+        kind: 'p',
+        text: 'Fifteen minutes is enough for the white noise. The right-hand slope needs hours, and if your recording never reaches it, the plot can’t tell you the random walk.',
+      },
+      { kind: 'h3', text: 'Measure your own unit' },
+      {
+        kind: 'p',
+        text: 'A datasheet describes a typical sensor. Yours is one particular sensor, on your board, with your power supply.',
+      },
+      { kind: 'h2', text: 'From the plot to a config file' },
+      {
+        kind: 'p',
+        text: 'Kalibr, OpenVINS, VINS-Fusion and ORB-SLAM3 all want the same four numbers: a noise density and a random walk, for the gyroscope and for the accelerometer. It’s common to make them somewhat larger than what you measured, since a robot in motion is noisier than a sensor on a table.',
+      },
+      {
+        kind: 'p',
+        text: 'I built this into [an open-source dashboard](/projects/imu-bench), so the way from a still sensor to a config file is in one place. Connect an Inertial Sense unit, a PX4 or ArduPilot flight controller, a microcontroller that prints its readings, or a ROS 2 topic, and leave it still. Its Noise Lab draws the curve for every axis and writes the imu.yaml. [The demo](https://kronbii.github.io/universal-imu-control-dashboard/) runs in the browser with no hardware.',
+      },
+      {
+        kind: 'p',
+        text: 'If you have a plot you can’t make sense of, send it to me at [ramykronby@gmail.com](mailto:ramykronby@gmail.com).',
+      },
+    ],
+    sources: [
+      {
+        label: 'Live demo',
+        href: 'https://kronbii.github.io/universal-imu-control-dashboard/',
+        kind: 'demo',
+        note: 'The Noise Lab and the rest of the dashboard, on simulated motion.',
+      },
+      {
+        label: 'GitHub — universal-imu-control-dashboard',
+        href: 'https://github.com/Kronbii/universal-imu-control-dashboard',
+        kind: 'repository',
+      },
+    ],
+    projectSlug: 'imu-bench',
+    topics: [
+      'robotics-perception',
+      'embedded-systems',
+      'open-source-engineering',
+    ],
+    keywords: [
+      'Allan deviation',
+      'Allan variance',
+      'IMU noise density',
+      'bias instability',
+      'random walk',
+      'Kalibr imu.yaml',
+    ],
+  },
+  {
     slug: 'engineering-a-five-inch-fpv-drone-from-first-principles',
     state: 'ready',
     title: 'Engineering a five-inch FPV drone from first principles',

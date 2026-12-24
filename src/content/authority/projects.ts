@@ -179,7 +179,7 @@ export const projects: ProjectRecord[] = [
         note: 'The large transformer I compare against, pretrained and retrained.',
       },
     ],
-    articleSlug: '',
+    articleSlug: 'upscale-a-drone-orthomosaic-geotiff',
     topics: ['drones', 'computer-vision', 'applied-ai'],
     keywords: [
       'aerial super-resolution',
@@ -775,7 +775,7 @@ export const projects: ProjectRecord[] = [
         note: 'The full dashboard in your browser, no hardware needed, driven by its built-in simulator.',
       },
     ],
-    articleSlug: '',
+    articleSlug: 'read-an-allan-deviation-plot',
     topics: ['robotics-perception', 'embedded-systems', 'open-source-engineering'],
     keywords: [
       'IMU',
