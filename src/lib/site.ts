@@ -1,15 +1,21 @@
 export const siteConfig = {
   name: 'Rami Kronbi',
   shortName: 'Rami Kronbi',
-  title: 'Rami Kronbi — Robotics, vision & embedded systems engineer',
+  /** Other spellings in print: Rafik Hariri University's news writes "Ramy". Structured data only. */
+  alternateNames: ['Ramy Kronbi', 'Kronbii'],
+  title:
+    'Rami Kronbi — Robotics, computer vision & embedded systems engineer in Lebanon',
   description:
-    'Rami Kronbi is a robotics, vision & embedded systems engineer in Beirut: robots, embedded control, and real-time computer vision, built for the people who use them.',
+    'Rami Kronbi is a robotics, computer vision and embedded systems engineer in Beirut, Lebanon: robots, drones, embedded control and real-time vision, built for the people who use them.',
   url: 'https://ramikronbi.com',
   /** The longer, third-person bio: structured data and llms.txt. */
-  bio: 'Rami Kronbi is a robotics, vision & embedded systems engineer in Beirut, Lebanon. Since 2024 he has worked as Embedded Systems & Vision Engineer at Oreyeon, building real-time vision for airport runway safety. He studied Mechatronics Engineering at Rafik Hariri University from 2021 to 2025 and graduated as class valedictorian. From 2021 to 2024 he led the technical organisation of NASA Space Apps Beirut. His work spans robotics, embedded control and computer vision, from an autonomous race car and a landmine detection and extraction robot to easyPID, an open-source PID library in the Arduino Library Manager, and OmniSign, real-time Lebanese Sign Language translation.',
+  bio: 'Rami Kronbi is a robotics, computer vision and embedded systems engineer in Beirut, Lebanon. Since 2024 he has worked as Embedded Systems & Vision Engineer at Oreyeon, building real-time vision for airport runway safety. He studied Mechatronics Engineering at Rafik Hariri University from 2021 to 2025 and graduated as class valedictorian. From 2021 to 2024 he led the technical organisation of NASA Space Apps Beirut. His work spans robotics, embedded control and computer vision, from an autonomous race car and a landmine detection and extraction robot to easyPID, an open-source PID library in the Arduino Library Manager, and OmniSign, real-time Lebanese Sign Language translation.',
   email: 'ramykronby@gmail.com',
   location: 'Beirut, Lebanon',
   availability: 'Open to research collaborations and engineering roles',
+  /** What the About page says he does for clients: structured data and llms.txt. */
+  freelance:
+    'Freelance computer-vision and machine-learning development: vision and machine-learning pipelines for clients, since 2025.',
   socials: {
     github: 'https://github.com/Kronbii',
     linkedin: 'https://www.linkedin.com/in/rami-kronbi/',

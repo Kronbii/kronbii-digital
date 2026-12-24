@@ -69,7 +69,7 @@ export const articles: ArticleRecord[] = [
       },
     ],
     projectSlug: 'five-inch-carbon-fiber-fpv-drone',
-    topics: ['control-systems', 'embedded-systems', 'robotics-perception'],
+    topics: ['drones', 'control-systems', 'embedded-systems', 'robotics-perception'],
     keywords: ['FPV drone', 'quadcopter', 'Betaflight', 'PID tuning', 'GPS rescue', 'GNSS jamming'],
   },
   {
@@ -434,7 +434,7 @@ void loop() {
       },
     ],
     projectSlug: 'thermal-super-resolution',
-    topics: ['computer-vision', 'edge-ai', 'robotics-perception'],
+    topics: ['drones', 'computer-vision', 'edge-ai', 'robotics-perception'],
     keywords: ['thermal super-resolution', 'IMDN', 'Jetson Orin', 'edge deployment'],
   },
   {
@@ -1291,7 +1291,7 @@ void loop() {
       { label: 'OpenFront PR #4985', href: 'https://github.com/openfrontio/OpenFrontIO/pull/4985', kind: 'repository' },
     ],
     projectSlug: 'upstream-open-source-contributions',
-    topics: ['open-source-engineering', 'embedded-systems', 'robotics-perception'],
+    topics: ['drones', 'open-source-engineering', 'embedded-systems', 'robotics-perception'],
     keywords: ['Betaflight', 'PX4', 'EKF2', 'open source', 'firmware'],
   },
   {
@@ -1710,7 +1710,7 @@ void loop() {
       },
     ],
     projectSlug: 'quadrotor-rotor-fault-recovery',
-    topics: ['control-systems', 'robotics-perception'],
+    topics: ['drones', 'control-systems', 'robotics-perception'],
     heroMedia: {
       src: '/images/authority/quadrotor-rotor-fault-recovery/complete-loss.png',
       alt: 'Plot of position error after one rotor stops in simulated hover: the nominal controller flips, while the estimating pipeline and a controller told the true fault both recover.',
@@ -1863,7 +1863,7 @@ void loop() {
       },
     ],
     projectSlug: 'drone-control-bootcamp',
-    topics: ['control-systems', 'embedded-systems', 'teaching-and-community'],
+    topics: ['drones', 'control-systems', 'embedded-systems', 'teaching-and-community'],
     heroMedia: {
       src: '/images/authority/drone-control-bootcamp/pid-rc.png',
       alt: 'Plot of capacitor voltage under P and PI control on an RC circuit, with the 2.5 V setpoint.',

@@ -17,7 +17,7 @@ const copy = {
 
 export const metadata: Metadata = pageMeta({
   path: '/writing',
-  title: 'Writing — Rami Kronbi',
+  title: 'Writing on robotics, vision & embedded control — Rami Kronbi',
   description: copy.description,
 })
 

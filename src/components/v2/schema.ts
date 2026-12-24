@@ -18,7 +18,12 @@ import {
 import { racePhoto } from '@/content/vneo/site'
 import { CARD } from '@/components/vneo/meta'
 import { siteConfig } from '@/lib/site'
-import { articleModified, projectModified } from '@/content/authority/dates'
+import {
+  articleModified,
+  articlePublished,
+  projectModified,
+  projectPublished,
+} from '@/content/authority/dates'
 
 const url = (path: string) => `${siteConfig.url}${path}`
 const about = (slugs: string[]) =>
@@ -114,6 +119,8 @@ export function projectJsonLd(project: ProjectRecord) {
     author: personRef,
     creator: personRef,
   }
+  const published = projectPublished(project.slug)
+  if (published) schema.datePublished = published
   const modified = projectModified(project.slug)
   if (modified) schema.dateModified = modified
   list(schema, 'keywords', project.keywords, true)
@@ -143,6 +150,8 @@ export function articleJsonLd(article: ArticleRecord) {
     author: personRef,
     image: url(articleImage(article)),
   }
+  const published = articlePublished(article.slug)
+  if (published) schema.datePublished = published
   const modified = articleModified(article.slug)
   if (modified) schema.dateModified = modified
   list(schema, 'keywords', article.keywords, true)
