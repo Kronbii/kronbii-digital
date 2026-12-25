@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { Eye } from './go'
 
 /*
  * A proper back button. If you got here by moving around the site, it takes
@@ -38,7 +39,8 @@ export function BackButton({
   return (
     <a
       href={fallback}
-      className={`vn-back ${className ?? ''}`}
+      className={`vn-go vn-back ${className ?? ''}`}
+      data-kind="text"
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
         e.preventDefault()
@@ -46,10 +48,8 @@ export function BackButton({
         else router.push(fallback)
       }}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M10 3.5 5.5 8l4.5 4.5" />
-      </svg>
-      {label}
+      <Eye way="left" />
+      <span className="vn-go-t">{label}</span>
     </a>
   )
 }

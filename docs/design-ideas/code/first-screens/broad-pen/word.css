@@ -1,0 +1,31 @@
+/* رامي, written by a pen (word.tsx) */
+[data-vneo] .hr-word {
+  position: relative;
+}
+[data-vneo] .hr-word svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+[data-vneo] .hr-word-dots {
+  fill: var(--dots, var(--sage));
+}
+[data-vneo] .hr-word canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* out of sight until it has been written; without the script it is simply there after a moment */
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .hr-word:not([data-done]) svg {
+    animation: hr-word-in 0.4s 5s both;
+  }
+}
+@keyframes hr-word-in {
+  from {
+    opacity: 0;
+  }
+}

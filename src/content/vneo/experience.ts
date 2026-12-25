@@ -55,8 +55,8 @@ export interface Media {
   tilt?: boolean
   /** a lens frame's picture pair and labels (the default is the Hurricane Helene pair) */
   lens?: { input: string; output: string; inLabel: string; outLabel: string }
-  /** a turntable's frames: `${base}${000…count-1}${ext}` */
-  frames?: { base: string; count: number; ext: string }
+  /** a turntable's frames: `${base}${000…count-1}${ext}`, and where the same ones are kept small for a phone */
+  frames?: { base: string; small?: string; count: number; ext: string }
   state: PublicationState
 }
 
@@ -106,6 +106,10 @@ export interface Role {
   href?: string
   /** where I work now: a chapter of its own */
   lead?: boolean
+  /** how its scene is set (places.tsx): a photograph fading into the page, an object standing on it, or three pictures side by side */
+  look?: 'photo' | 'object' | 'trio'
+  /** the side the picture takes on a wide screen (right unless set) */
+  pictureSide?: 'left'
   /** the organization's wordmark, drawn in one colour (a mask): its file, width over height, and a size factor to balance it beside the others */
   logo?: { src: string; ratio: number; size: number }
   /** the impact, as one bold statement (its human word in the serif): the statements take */
@@ -177,7 +181,7 @@ export const experience = {
   },
   /** what each chapter's scene shows, for screen readers and under it */
   scenes: {
-    turn: 'Point or drag to turn it',
+    turn: 'Turn it',
     lens: {
       in: 'Satellite · 50 cm',
       out: 'My model · 20 cm',
@@ -204,6 +208,8 @@ export const experience = {
     with: 'With',
     projects: 'From this role',
     writing: 'Written about it',
+    /** the link under a job that has an article */
+    how: 'How I ran it',
     site: 'Visit',
     since: 'Since',
   },
@@ -228,6 +234,7 @@ export const roles: Role[] = [
       size: 1.3,
     },
     lead: true,
+    look: 'photo',
     // only what Oreyeon itself publishes, and never the tools or hardware it uses (Rami, 2026-12-19)
     statement: { text: 'Keeping airport runways safe.', hot: 'runways' },
     support:
@@ -305,6 +312,7 @@ export const roles: Role[] = [
     href: 'https://www.cnrs.edu.lb/',
     logo: { src: '/images/vneo/logos/cnrs-l.svg', ratio: 1.916, size: 1.55 },
     lead: true,
+    look: 'object',
     statement: {
       text: 'Building for the Lebanese government.',
       hot: 'government',
@@ -323,6 +331,7 @@ export const roles: Role[] = [
         hero: true,
         frames: {
           base: '/images/authority/cnrs-l/relief/',
+          small: '/images/authority/cnrs-l/relief/sm/',
           count: 32,
           ext: '.webp',
         },
@@ -425,6 +434,8 @@ export const roles: Role[] = [
     with: ['Al Ghad Lana'],
     logo: { src: '/images/vneo/logos/chronos.png', ratio: 3.75, size: 1.05 },
     lead: true,
+    look: 'object',
+    pictureSide: 'left',
     statement: {
       text: 'Engineering Lebanon’s next products.',
       hot: 'products',
@@ -467,6 +478,7 @@ export const roles: Role[] = [
         kind: 'turntable',
         frames: {
           base: '/images/authority/chronos/glove/',
+          small: '/images/authority/chronos/glove/sm/',
           count: 32,
           ext: '.avif',
         },
@@ -531,6 +543,7 @@ export const roles: Role[] = [
     writing: ['mentoring-two-healthcare-teams-at-injaz'],
     // a main job since 2026-12-19 (Rami): mentoring that won awards
     lead: true,
+    look: 'trio',
     logo: { src: '/images/vneo/logos/injaz.png', ratio: 3.71, size: 1.1 },
     statement: { text: 'Two school teams, two awards.', hot: 'awards' },
     support:
@@ -542,6 +555,24 @@ export const roles: Role[] = [
         alt: 'Rami Kronbi on stage at the INJAZ Lebanon final with two others, each holding an award plaque.',
         caption: 'At the INJAZ Lebanon final',
         position: '50% 30%',
+        hero: true,
+        state: 'ready',
+      },
+      // the two teams, as the article and the About page already show them
+      {
+        kind: 'photo',
+        src: '/images/authority/injaz/lumiscan-team.jpg',
+        alt: 'The LumiScan team from Ahliah School on stage with their medals.',
+        caption: 'LumiScan, Ahliah School',
+        position: '60% 50%',
+        state: 'ready',
+      },
+      {
+        kind: 'photo',
+        src: '/images/authority/injaz/dosely-booth.jpg',
+        alt: 'Rami Kronbi with the Dosely team from Saint Joseph School at their booth, their prototypes on the table.',
+        caption: 'Dosely, Saint Joseph School',
+        position: '40% 40%',
         state: 'ready',
       },
     ],

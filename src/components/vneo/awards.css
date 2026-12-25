@@ -1,0 +1,138 @@
+/*
+ * The awards (awards.tsx): the list on the left, the photograph running off
+ * the right edge and fading out under it. Stacked, the photograph comes first.
+ */
+[data-vneo] .vn-aw {
+  position: relative;
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0 0;
+  overflow-x: clip;
+}
+[data-vneo] .vn-aw-body {
+  position: relative;
+  margin-top: clamp(20px, 2.4vw, 36px);
+  padding: 0 var(--gutter);
+}
+[data-vneo] .vn-aw-fig {
+  margin: 0;
+}
+[data-vneo] .vn-aw-pic {
+  position: relative;
+  height: clamp(260px, 72vw, 560px);
+  margin: 0 calc(-1 * var(--gutter));
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+[data-vneo] .vn-aw-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .vn-aw-fig figcaption {
+  color: var(--ink2);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+[data-vneo] .vn-aw-list {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .vn-aw-list li {
+  border-top: 1px solid var(--hair);
+}
+[data-vneo] .vn-aw-list li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+[data-vneo] .vn-aw-line {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+  padding: 15px 0;
+}
+[data-vneo] .vn-aw-place {
+  color: var(--sage);
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+[data-vneo] .vn-aw-what {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+[data-vneo] .vn-aw-what strong {
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  transition: color 0.2s;
+}
+[data-vneo] .vn-aw-what > span {
+  color: var(--ink2);
+  font-size: 0.95rem;
+}
+[data-vneo] .vn-aw-what i {
+  color: var(--ink3);
+  font-style: normal;
+}
+[data-vneo] a.vn-aw-line:hover strong {
+  color: var(--sage);
+}
+
+@media (min-width: 1021px) {
+  [data-vneo] .vn-aw-body {
+    display: flex;
+    align-items: center;
+    min-height: clamp(460px, 44vw, 700px);
+  }
+  [data-vneo] .vn-aw-pic {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 68%;
+    height: auto;
+    margin: 0;
+    --fade-x: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.06) 8%,
+      rgba(0, 0, 0, 0.3) 17%,
+      rgba(0, 0, 0, 0.72) 26%,
+      #000 36%
+    );
+    --fade-y: linear-gradient(transparent, #000 16%, #000 82%, transparent);
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+  [data-vneo] .vn-aw-fig figcaption {
+    position: absolute;
+    right: var(--gutter);
+    bottom: -6px;
+  }
+  [data-vneo] .vn-aw-list {
+    width: min(43%, 600px);
+    margin: 0;
+  }
+  [data-vneo] .vn-aw-line {
+    grid-template-columns: clamp(4.8rem, 7vw, 7rem) minmax(0, 1fr) auto;
+    padding: clamp(12px, 1.25vw, 19px) 0;
+  }
+}
+
+/* a phone: the same six, closer together */
+@media (max-width: 640px) {
+  [data-vneo] .vn-aw-pic {
+    height: 62vw;
+  }
+  [data-vneo] .vn-aw-line {
+    padding: 12px 0;
+  }
+}

@@ -75,7 +75,7 @@
   width: 540px;
   height: 720px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: #0e110f;
   box-shadow:
     0 0 0 1px var(--hair),

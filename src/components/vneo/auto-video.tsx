@@ -54,12 +54,15 @@ export function AutoVideo({
   alt,
   eager = false,
   held = false,
+  card = held,
 }: {
   src: string
   poster: string
   alt: string
   eager?: boolean
   held?: boolean
+  /** In a card that is itself a link. */
+  card?: boolean
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
@@ -70,7 +73,8 @@ export function AutoVideo({
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       show()
-      v.controls = true
+      // a card's footage lies under the card's own link: it stays a still, with no player to reach for
+      v.controls = !card
       return
     }
     // the poster comes with its row, so a tile further along a swipe row is ready when it is swiped to
@@ -112,7 +116,7 @@ export function AutoVideo({
       io.disconnect()
       refused.delete(v)
     }
-  }, [poster, held])
+  }, [poster, held, card])
   return (
     <video
       ref={ref}

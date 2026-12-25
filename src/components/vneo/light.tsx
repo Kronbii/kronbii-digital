@@ -17,7 +17,7 @@ import './light.css'
 /*
  * Through the lens, on the light tracker's page: light, the way the machines meet it, carried by
  * chromatic aberration. Bar one (sense): a lamp's light crosses a lens and
- * splits green and magenta, landing soft on the sensor, which reads the raw,
+ * splits green and amber, landing soft on the sensor, which reads the raw,
  * low-resolution thermal frame. Bar two (decide): a second element closes the
  * lens into an achromat, both colours meet in one point, and the frame
  * resolves three times over, as the thermal super-resolution model does. Bars
@@ -38,7 +38,7 @@ const SH = 104
 const SRC_X = 300
 /** The rays leave the lamp for these heights on the lens. */
 const RAYS = [-1, -0.66, -0.33, 0, 0.33, 0.66, 1].map((k) => k * (LH - 12))
-/** Where each colour comes to focus before the achromat closes: magenta short, green long. */
+/** Where each colour comes to focus before the achromat closes: amber short, green long. */
 const FOCUS_M = 830
 const FOCUS_G = 1130
 /** Seconds into the tracker's footage where the shot picks it up: the lamp starts to move. */
@@ -50,7 +50,7 @@ const IMPACTS: Impact[] = [
 ]
 
 const LABEL =
-  'An illustration: light from a lamp passes a lens and splits into green and magenta, landing soft on a sensor that reads a raw, low-resolution thermal street scene; a second lens element joins, both colours meet in one point, and the frame resolves three times sharper; then the lamp moves and the head turns to follow it, beside footage of the two-axis light tracker doing the same. The words sense, decide, act appear in turn.'
+  'An illustration: light from a lamp passes a lens and splits into green and amber, landing soft on a sensor that reads a raw, low-resolution thermal street scene; a second lens element joins, both colours meet in one point, and the frame resolves three times sharper; then the lamp moves and the head turns to follow it, beside footage of the two-axis light tracker doing the same. The words sense, decide, act appear in turn.'
 
 /** SVG's rotate(deg, cx, cy): positive turns clockwise on screen, so the head looks up-left. */
 function turn(x: number, y: number, deg: number, cx = LX, cy = AX) {
@@ -65,11 +65,7 @@ function keys(t: number, k: [number, number][]) {
   if (t <= k[0][0]) return k[0][1]
   for (let i = 1; i < k.length; i++) {
     if (t <= k[i][0])
-      return lerp(
-        k[i - 1][1],
-        k[i][1],
-        E.inOut(prog(t, k[i - 1][0], k[i][0]))
-      )
+      return lerp(k[i - 1][1], k[i][1], E.inOut(prog(t, k[i - 1][0], k[i][0])))
   }
   return k[k.length - 1][1]
 }
@@ -201,7 +197,10 @@ function build(root: HTMLElement, tl: gsap.core.Timeline) {
     const fG = lerp(FOCUS_G, SX, c)
     const eM = ends(fM)
     const eG = ends(fG)
-    const drawOut = (lines: SVGLineElement[], e: (readonly [number, number])[]) =>
+    const drawOut = (
+      lines: SVGLineElement[],
+      e: (readonly [number, number])[]
+    ) =>
       lines.forEach((r, i) => {
         const y0 = AX + RAYS[i]
         set(r, {
@@ -282,14 +281,16 @@ function build(root: HTMLElement, tl: gsap.core.Timeline) {
     ).toFixed(3)
     chip.dataset.x = pSweep > 0.5 ? '3' : '1'
     chip.style.opacity = (
-      prog(t, T_DECIDE + 0.2 * B, T_DECIDE + 0.8 * B) * (1 - pAct)
+      prog(t, T_DECIDE + 0.2 * B, T_DECIDE + 0.8 * B) *
+      (1 - pAct)
     ).toFixed(3)
     act.style.opacity = pAct.toFixed(3)
     act.style.transform = `scale(${lerp(1.05, 1, pAct).toFixed(4)})`
 
     // one caption at a time, under the plate
     const capOn = [
-      prog(t, 2.2 * B, 3.0 * B) * (1 - prog(t, T_DECIDE + 0.6 * B, T_DECIDE + 1.0 * B)),
+      prog(t, 2.2 * B, 3.0 * B) *
+        (1 - prog(t, T_DECIDE + 0.6 * B, T_DECIDE + 1.0 * B)),
       prog(t, T_DECIDE + 1.0 * B, T_DECIDE + 1.6 * B) *
         (1 - prog(t, T_ACT, T_ACT + 0.4 * B)),
       prog(t, T_ACT + 0.5 * B, T_ACT + 1.2 * B),
@@ -382,8 +383,8 @@ export function LightShot({ replay }: { replay: string }) {
         </filter>
         <radialGradient id="ll-glow">
           <stop offset="0" stopColor="#fff" stopOpacity="1" />
-          <stop offset="0.25" stopColor="#eef1ec" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#b7d3a8" stopOpacity="0" />
+          <stop offset="0.25" stopColor="var(--ink)" stopOpacity="0.75" />
+          <stop offset="1" stopColor="var(--sage)" stopOpacity="0" />
         </radialGradient>
       </svg>
 

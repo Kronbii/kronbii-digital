@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { HOME, vneoChrome } from '@/content/vneo/site'
+import { HOME, vneoChrome } from '@/content/vneo/chrome'
 
 import { PHONE } from './use-phone'
 
@@ -57,7 +57,7 @@ export function Menu() {
       <button
         ref={button}
         type="button"
-        className="vn-burger"
+        className="vn-icon vn-burger"
         aria-expanded={open}
         aria-controls="vn-menu"
         aria-label={open ? vneoChrome.menu.close : vneoChrome.menu.open}

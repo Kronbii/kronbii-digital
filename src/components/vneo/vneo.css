@@ -1,8 +1,8 @@
 /*
  * Vneo: v7's Sage system (v7.css) is the base; this sheet adds what the
  * other versions bring, in the same colour and type: the reel's scenes
- * (v6), the tracker field and sign-off (v2), the lock-on cursor (v3), the
- * chapter rail (v4), and the flown path (v5 and v3).
+ * (v6), the tracker field and sign-off (v2), the chapter rail (v4), and the
+ * flown path (v5 and v3).
  */
 
 /* ---------- the reel's scenes (v6), in Sage: their tokens, mapped ---------- */
@@ -32,7 +32,7 @@
   container-type: inline-size;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: calc(28px * var(--round));
   background: var(--ground);
   box-shadow: 0 0 0 1px var(--hair);
   isolation: isolate;
@@ -159,11 +159,11 @@
 /* ---------- the sign-off (v2's), in Sage ---------- */
 [data-vneo] :is(.vn-signoff, .vn-v2) {
   --wrap: 1400px;
-  --r-tile: 32px;
-  --r-card: 20px;
-  --brand: #b7d3a8;
-  --brand-tint: rgba(183, 211, 168, 0.12);
-  --brand-ink: #10180d;
+  --r-tile: calc(32px * var(--round));
+  --r-card: calc(20px * var(--round));
+  --brand: var(--sage);
+  --brand-tint: rgba(var(--sage-rgb), 0.12);
+  --brand-ink: var(--sage-ink);
   --ink-2: var(--ink2);
   --ink-3: var(--ink3);
   --hair-strong: var(--hair2);
@@ -175,130 +175,8 @@
   font-weight: 600;
 }
 [data-vneo] .vn-signoff a[href^='http'],
-[data-vneo] .vn-signoff a[href^='mailto'] {
+[data-vneo] .vn-signoff a:is([href^='mailto'], [href^='tel']) {
   font-weight: 600;
-}
-
-/* ---------- the lock-on cursor (v3's) ---------- */
-[data-vneo][data-cursor='on'],
-[data-vneo][data-cursor='on'] * {
-  cursor: none !important;
-}
-[data-vneo][data-cursor='on']
-  :is(input, textarea, select, [contenteditable='true']) {
-  cursor: text !important;
-}
-[data-vneo] .vn-cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  pointer-events: none;
-}
-[data-vneo] .vn-cbox,
-[data-vneo] .vn-cdot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity 160ms ease;
-  will-change: transform;
-}
-[data-vneo] .vn-cbox[data-show='on'],
-[data-vneo] .vn-cdot[data-show='on'] {
-  opacity: 1;
-}
-[data-vneo] .vn-cbox {
-  width: 22px;
-  height: 22px;
-  color: var(--ink);
-}
-[data-vneo] .vn-cbox[data-lock='on'] {
-  color: var(--sage);
-}
-[data-vneo] .vn-cbox i {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 0 solid currentColor;
-  filter: drop-shadow(0.75px 0 0 rgba(var(--fr-g), 0.7))
-    drop-shadow(-0.75px 0 0 rgba(var(--fr-m), 0.7));
-  transition:
-    width 220ms var(--ease),
-    height 220ms var(--ease);
-}
-[data-vneo] .vn-cbox[data-lock='on'] i {
-  width: 12px;
-  height: 12px;
-}
-[data-vneo] .vn-cbox i[data-c='tl'] {
-  top: 0;
-  left: 0;
-  border-top-width: 1.5px;
-  border-left-width: 1.5px;
-}
-[data-vneo] .vn-cbox i[data-c='tr'] {
-  top: 0;
-  right: 0;
-  border-top-width: 1.5px;
-  border-right-width: 1.5px;
-}
-[data-vneo] .vn-cbox i[data-c='bl'] {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 1.5px;
-  border-left-width: 1.5px;
-}
-[data-vneo] .vn-cbox i[data-c='br'] {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 1.5px;
-  border-right-width: 1.5px;
-}
-[data-vneo] .vn-ctag {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 4px);
-  padding: 2px 7px 3px;
-  border-radius: 4px;
-  background: var(--sage);
-  color: var(--sage-ink);
-  font-family: var(--f-mono);
-  font-size: 10px;
-  line-height: 1.2;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(3px);
-  transition:
-    opacity 160ms ease,
-    transform 160ms ease;
-}
-[data-vneo] .vn-cbox[data-lock='on'] .vn-ctag:not(:empty) {
-  opacity: 1;
-  transform: none;
-}
-[data-vneo] .vn-cdot {
-  width: 0;
-  height: 0;
-}
-/* a point of light: at rest one sage dot; moving, it splits into green and magenta along the motion */
-[data-vneo] .vn-cdot::before,
-[data-vneo] .vn-cdot::after {
-  content: '';
-  position: absolute;
-  left: -2.5px;
-  top: -2.5px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-}
-[data-vneo] .vn-cdot::before {
-  background: rgb(var(--fr-g));
-  transform: translate(calc(var(--vx, 0) * 1px), calc(var(--vy, 0) * 1px));
-}
-[data-vneo] .vn-cdot::after {
-  background: rgb(var(--fr-m));
-  transform: translate(calc(var(--vx, 0) * -1px), calc(var(--vy, 0) * -1px));
 }
 
 /* ---------- a project: the engineering, folded ---------- */
@@ -334,9 +212,8 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--raised);
-  box-shadow: inset 0 0 0 1px var(--hair2);
+  border-radius: var(--go-r);
+  background: rgba(var(--ink-rgb), 0.09);
   position: relative;
   transition: transform 0.3s var(--ease);
 }
@@ -379,7 +256,7 @@
 }
 [data-vneo] .vn-keywords li {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--hair);
   color: var(--ink2);
@@ -396,24 +273,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  width: 44px;
-  height: 44px;
-  margin: -6px -10px -6px -8px;
-  border-radius: 999px;
-  color: var(--ink2);
-  filter: drop-shadow(-1px 0 0 rgba(var(--fr-m), 0.6))
-    drop-shadow(1px 0 0 rgba(var(--fr-g), 0.6));
-  transition: color 0.3s;
-  -webkit-tap-highlight-color: transparent;
+  gap: 2.5px;
 }
 [data-vneo] .vn-sound:hover,
 [data-vneo] .vn-sound[data-playing] {
   color: var(--sage);
-}
-[data-vneo] .vn-sound:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: -4px;
 }
 [data-vneo] .vn-sound i {
   width: 2px;
@@ -461,7 +325,7 @@
   top: calc(100% + 2px);
   right: 6px;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: rgba(var(--bg-rgb), 0.86);
   box-shadow: 0 0 0 1px rgba(var(--ink-rgb), 0.12);
   color: var(--ink2);
@@ -501,52 +365,36 @@
   [data-vneo] .v7-nav {
     display: none;
   }
-  /* the music toggle takes the right edge's space first, the burger beside it */
-  [data-vneo] .vn-sound {
+  /* the round buttons keep to the right edge together */
+  [data-vneo] .v7-nav + .vn-theme {
     margin-left: auto;
-  }
-  [data-vneo] .vn-sound + .vn-burger {
-    margin-left: 0;
   }
   /* two lines, the lower one shorter, that cross into an × */
   [data-vneo] .vn-burger {
+    position: relative;
     display: grid;
-    place-items: center end;
-    width: 44px;
-    height: 44px;
-    margin: -6px -10px -6px auto;
-    padding: 0 10px;
-    border-radius: 999px;
-    color: var(--ink);
-    filter: drop-shadow(-1px 0 0 rgba(var(--fr-m), 0.75))
-      drop-shadow(1px 0 0 rgba(var(--fr-g), 0.75));
-    -webkit-tap-highlight-color: transparent;
   }
   [data-vneo] .vn-burger i {
     grid-area: 1 / 1;
-    width: 22px;
-    height: 2px;
+    width: 16px;
+    height: 1.5px;
     border-radius: 2px;
     background: currentColor;
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     transition:
       transform 0.45s var(--ease),
       width 0.45s var(--ease);
   }
   [data-vneo] .vn-burger i + i {
-    width: 14px;
-    transform: translateY(4px);
+    width: 16px;
+    transform: translateY(3px);
   }
   [data-vneo] .vn-burger[aria-expanded='true'] i {
-    width: 22px;
+    width: 18px;
     transform: rotate(45deg);
   }
   [data-vneo] .vn-burger[aria-expanded='true'] i + i {
     transform: rotate(-45deg);
-  }
-  [data-vneo] .vn-burger:focus-visible {
-    outline: 2px solid var(--sage);
-    outline-offset: -4px;
   }
 
   /* the sheet: under the bar's emblem and ×, every link set large and numbered */
@@ -643,7 +491,6 @@
 /* ---------- v2's pieces (drone, sign-off) read v2's tokens: bridged to Sage ---------- */
 [data-vneo] .vn-v2 {
   --grid: rgba(var(--ink-rgb), 0.06);
-  --bg: #0b0d0c;
 }
 
 /* ---------- the first screen: v6's name slam, v2's drone ---------- */
@@ -776,7 +623,7 @@
 }
 [data-vneo] .vn-chip {
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   box-shadow: inset 0 0 0 1.5px rgba(var(--sage-rgb), 0.6);
   font-weight: 600;
   transition:
@@ -1080,7 +927,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--round));
   overflow: hidden;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--hair);
@@ -1246,7 +1093,7 @@
   align-self: flex-start;
   margin-top: 4px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: rgba(var(--sage-rgb), 0.12);
   color: var(--sage);
   font-size: 0.82rem;
@@ -1304,7 +1151,7 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: 50% 35%;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   box-shadow: inset 0 0 0 1px var(--hair);
 }
 [data-vneo] .vn-talk-slide {
@@ -1314,7 +1161,7 @@
   gap: 14px;
   margin: 14px 14px 0;
   padding: 26px 26px 22px;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: linear-gradient(140deg, var(--raised), var(--ground));
   box-shadow: inset 0 0 0 1px var(--hair);
   min-height: 210px;
@@ -1338,7 +1185,7 @@
   gap: 8px;
   margin-top: auto;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: rgba(var(--sage-rgb), 0.14);
   color: var(--sage);
   font-size: 0.85rem;
@@ -1355,7 +1202,7 @@
   width: calc(100% - 28px);
   margin: 14px 14px 0;
   padding: 10px 6px;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: var(--ground);
   box-shadow: inset 0 0 0 1px var(--hair);
 }
@@ -1377,7 +1224,7 @@
   align-items: center;
   margin: 14px 14px 0;
   padding: 34px 20px;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: var(--ground);
   box-shadow: inset 0 0 0 1px var(--hair);
 }
@@ -1582,7 +1429,7 @@
   align-items: center;
   gap: 8px;
   padding: 14px 26px;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: var(--sage);
   color: var(--ground);
   font-weight: 600;
@@ -1616,37 +1463,7 @@
 
 /* ---------- every project: filters and tight tiles (v3) ---------- */
 [data-vneo] .vn-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: clamp(28px, calc(5 * var(--vh, 1vh)), 44px);
-}
-[data-vneo] .vn-filters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--hair);
-  color: var(--ink2);
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-[data-vneo] .vn-filters button span {
-  color: var(--ink3);
-  font-size: 0.85em;
-}
-[data-vneo] .vn-filters button[aria-pressed='true'] {
-  background: var(--sage);
-  color: var(--sage-ink);
-  box-shadow: none;
-}
-[data-vneo] .vn-filters button[aria-pressed='true'] span {
-  color: rgba(16, 24, 13, 0.65);
+  margin-top: clamp(20px, calc(4 * var(--vh, 1vh)), 36px);
 }
 [data-vneo] .vn-grid {
   display: grid;
@@ -1706,7 +1523,7 @@
   gap: 7px;
   padding: 7px 13px 7px 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--go-r);
   background: rgba(var(--bg-rgb), 0.78);
   box-shadow: inset 0 0 0 1px var(--hair2);
   color: var(--ink);
@@ -1765,7 +1582,7 @@
   margin: auto;
   padding: 0;
   border: 0;
-  border-radius: 28px;
+  border-radius: calc(28px * var(--round));
   background: var(--surface);
   color: var(--ink);
   box-shadow:
@@ -1838,7 +1655,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--go-r);
   background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--hair2);
   color: var(--ink);
@@ -1879,40 +1696,6 @@
 }
 [data-vneo] .v7-case > .vn-backbar {
   padding: 0 var(--gutter);
-}
-[data-vneo] .vn-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px 9px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--hair2);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    box-shadow 0.2s;
-}
-[data-vneo] .vn-back svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s var(--ease);
-}
-[data-vneo] .vn-back:hover {
-  background: var(--sage);
-  color: var(--sage-ink);
-  box-shadow: none;
-}
-[data-vneo] .vn-back:hover svg {
-  transform: translateX(-3px);
 }
 [data-vneo] .vn-case-foot {
   display: flex;
@@ -1981,7 +1764,7 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   box-shadow: 0 0 0 1px var(--hair);
   background: var(--surface);
 }
@@ -2134,7 +1917,7 @@
   gap: 12px;
 }
 [data-vneo] :is(.vn-tile, .vn-ctile) {
-  border-radius: 20px;
+  border-radius: calc(20px * var(--round));
 }
 [data-vneo] .vn-tile-media {
   aspect-ratio: 16 / 9;
@@ -2246,36 +2029,25 @@
   }
 }
 
-/* ---------- the lens (v3's, see lens.tsx), in Sage: green outward, magenta in ---------- */
-[data-vneo] .vn-lens-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+/* ---------- the lens (v3's, see lens.tsx), in Sage: green outward, amber in ---------- */
+/* a touch screen: the same still hint on every heading, and no script (lens.tsx) */
+@media (hover: none), (pointer: coarse) {
+  [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
+    --lx: 0.5;
+  }
 }
 [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   text-shadow:
-    calc(var(--lx, 0) * 1px) calc(var(--ly, 0) * 1px) 0 rgba(var(--fr-g), 0.7),
-    calc(var(--lx, 0) * 0.5px) calc(var(--ly, 0) * 0.5px) 0
-      rgba(var(--fr-g), 0.3),
-    calc(var(--lx, 0) * -0.5px) calc(var(--ly, 0) * -0.5px) 0
-      rgba(var(--fr-m), 0.3),
-    calc(var(--lx, 0) * -1px) calc(var(--ly, 0) * -1px) 0 rgba(var(--fr-m), 0.7);
-}
-/* while the page scrolls, the fringe changes every other frame (lens.tsx): type keeps
-   only its outer pair of shadows then, half the drawing for each repaint */
-html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
-  text-shadow:
-    calc(var(--lx, 0) * 1px) calc(var(--ly, 0) * 1px) 0 rgba(var(--fr-g), 0.7),
-    calc(var(--lx, 0) * -1px) calc(var(--ly, 0) * -1px) 0 rgba(var(--fr-m), 0.7);
+    calc(var(--lx, 0) * 1px) calc(var(--ly, 0) * 1px) 0 rgba(var(--fr-g), 0.6),
+    calc(var(--lx, 0) * -1px) calc(var(--ly, 0) * -1px) 0 rgba(var(--fr-m), 0.6);
 }
 /* type that also fringes on its own (--ca, an entrance) takes both */
 [data-vneo] .fx {
   text-shadow:
-    calc((var(--ca, 0) + var(--lx, 0)) * 1px) calc(var(--ly, 0) * 1px) 0
-      rgba(var(--fr-g), 0.75),
-    calc((var(--ca, 0) + var(--lx, 0)) * -1px) calc(var(--ly, 0) * -1px) 0
-      rgba(var(--fr-m), 0.75);
+    calc((var(--ca, 0) * var(--fr-k, 1) + var(--lx, 0)) * 1px)
+      calc(var(--ly, 0) * 1px) 0 rgba(var(--fr-g), 0.75),
+    calc((var(--ca, 0) * var(--fr-k, 1) + var(--lx, 0)) * -1px)
+      calc(var(--ly, 0) * -1px) 0 rgba(var(--fr-m), 0.75);
 }
 [data-vneo] .vn-lens-img {
   position: relative;
@@ -2290,26 +2062,9 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   object-fit: cover;
   max-width: none;
 }
-[data-vneo] .vn-li-base {
-  opacity: 0;
-}
+/* the split copies some shelved heroes still carry */
 [data-vneo] :is(.vn-li-g, .vn-li-m) {
-  mix-blend-mode: plus-lighter;
-  will-change: transform;
-}
-[data-vneo] .vn-li-g {
-  filter: url(#vn-ch-g);
-  transform: translate3d(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px), 0)
-    scale(1.01);
-}
-[data-vneo] .vn-li-m {
-  filter: url(#vn-ch-m);
-  transform: translate3d(
-      calc(var(--lx, 0) * -1px),
-      calc(var(--ly, 0) * -1px),
-      0
-    )
-    scale(1.01);
+  display: none;
 }
 
 /* ---------- what I build (v3's sentence), with the portrait ---------- */
@@ -2385,10 +2140,14 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
 [data-vneo] .vn-portrait-plate {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: 28px;
+  border-radius: calc(28px * var(--round));
   overflow: hidden;
-  background: #b7d3a8;
+  background: var(--plate);
   box-shadow: 0 0 0 1px var(--hair);
+}
+/* the portrait's own green turns with the accent */
+[data-vneo] .vn-portrait-img {
+  filter: var(--plate-turn, none);
 }
 [data-vneo] .vn-portrait-img {
   position: absolute;
@@ -2406,7 +2165,8 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   position: absolute;
   width: 26px;
   height: 26px;
-  border: 0 solid var(--sage-ink);
+  /* always dark: the plate under it stays pale in both looks */
+  border: 0 solid #10180d;
 }
 [data-vneo] .vn-plock i:nth-child(1) {
   left: 0;
@@ -2436,7 +2196,7 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   position: absolute;
   left: 21%;
   top: calc(9% - 26px);
-  color: var(--sage-ink);
+  color: #10180d;
   font-family: var(--f-mono);
   font-size: 0.72rem;
   font-weight: 500;
@@ -2468,14 +2228,6 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   background: var(--sage);
   color: var(--sage-ink);
   font-size: 0.66rem;
-}
-@media (pointer: coarse) {
-  [data-vneo] .vn-portrait[data-photo='field'] :is(.vn-li-g, .vn-li-m) {
-    display: none;
-  }
-  [data-vneo] .vn-portrait[data-photo='field'] .vn-li-base {
-    opacity: 1;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2609,7 +2361,7 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   margin-top: 10px;
   color: var(--ink3);
   font-family: var(--f-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
 }
 
@@ -2919,26 +2671,6 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-[data-vneo] .vn-topics ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-[data-vneo] .vn-topics a {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--hair2);
-  color: var(--ink2);
-  font-size: 0.92rem;
-  transition:
-    color 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
-}
-[data-vneo] .vn-topics a:hover {
-  color: var(--sage);
-  box-shadow: inset 0 0 0 1px rgba(var(--sage-rgb), 0.6);
-}
 /* a topic's own few paragraphs, under its definition */
 [data-vneo] .vn-topic-intro {
   display: grid;
@@ -2965,6 +2697,27 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   display: flex;
   gap: 22px;
 }
+
+/* ---------- a finger's room round every small link, without moving anything apart ---------- */
+@media (hover: none), (pointer: coarse) {
+  [data-vneo] :is(.vn-footer-nav a, .v7-crumbs a) {
+    display: inline-block;
+    margin: -12px -6px;
+    padding: 12px 6px;
+  }
+  [data-vneo] .v7-replay,
+  [data-vneo] :is(.vn-loop, .vn-replays) .v6-replay {
+    min-height: 42px;
+    margin-top: 8px;
+  }
+  [data-vneo] .vn-brand {
+    min-height: 44px;
+    margin: -3px 0;
+    padding-right: 12px;
+  }
+}
+
+/* (after the chips' own rule, which it widens) */
 
 /* ---------- pictures painted by CSS wait until their section is near (shot.tsx, near.tsx) ---------- */
 [data-vneo] .v6-shot:not([data-near]) .v6-scene :is(.s05-card, .s12-f) {
@@ -3014,8 +2767,8 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   border: 4px solid var(--sage);
   background: rgba(var(--sage-rgb), 0.18);
   box-shadow:
-    calc(var(--ca, 0) * -1px) 0 0 rgba(166, 230, 143, 0.6),
-    calc(var(--ca, 0) * 1px) 0 0 rgba(224, 143, 208, 0.6);
+    calc(var(--ca, 0) * var(--fr-k, 1) * -1px) 0 0 rgba(var(--fr-g), 0.6),
+    calc(var(--ca, 0) * var(--fr-k, 1) * 1px) 0 0 rgba(var(--fr-m), 0.6);
 }
 .v7-stage .dm-ping {
   position: absolute;
@@ -3029,7 +2782,7 @@ html[data-lens-busy] [data-vneo] :is(#v7-main h1, #v7-main h2, [data-lens]) {
   top: 0;
   width: 74px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: calc(14px * var(--round));
   background: var(--ink);
   box-shadow:
     0 0 0 4px var(--bg),

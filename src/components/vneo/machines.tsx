@@ -12,10 +12,12 @@ import { Slate } from './slate'
 import { PHONE, usePhone } from './use-phone'
 
 /*
- * Three machines, one loop, after the selected projects: sense, decide, act as a block diagram
+ * Off the home page since 2026-12-22, kept for later; no page uses it.
+ *
+ * Three machines, one loop: sense, decide, act as a block diagram
  * with its feedback path, run once per machine in that machine's own footage.
  * A pulse travels the loop; each plate comes into focus as it arrives, with a
- * green and magenta fringe that converges, and plays its clip. Lap one is
+ * green and amber fringe that converges, and plays its clip. Lap one is
  * the demining rover, lap two the PID light tracker, lap three the rotor-fault
  * quadrotor in simulation. Then the three laps stack into one grid, rows by
  * machine, and the pulse keeps going round. Every clip's frame is a pure

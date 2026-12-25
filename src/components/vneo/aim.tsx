@@ -16,7 +16,7 @@ import './aim.css'
  * onto the one it picks, overshooting and settling like a step response,
  * while the bird turns to its heading. Bar three: it flies the arc; at the
  * end of its trail the two wings sweep open, the ر writes itself, and the
- * full mark comes into focus, its green and magenta fringes closing to none.
+ * full mark comes into focus, its green and amber fringes closing to none.
  * Bar four holds the mark, framed by the lock. Every element is tweened on
  * the shot's timeline, so a replay lands the same.
  */

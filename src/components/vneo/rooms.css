@@ -1,0 +1,215 @@
+/*
+ * In the community (rooms.tsx): the Space Apps hall from the left edge of the
+ * screen, fading out under its words; then the talk beside three plain lines.
+ */
+[data-vneo] .vn-rm {
+  position: relative;
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0 0;
+  overflow-x: clip;
+}
+[data-vneo] .vn-rm-when {
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+}
+
+/* ---------- Space Apps ---------- */
+[data-vneo] .vn-rm-lead {
+  position: relative;
+  margin-top: clamp(20px, 2.4vw, 36px);
+  padding: 0 var(--gutter);
+}
+[data-vneo] .vn-rm-hall {
+  position: relative;
+  height: clamp(300px, 88vw, 700px);
+  margin: 0 calc(-1 * var(--gutter));
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+[data-vneo] .vn-rm-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .vn-rm-text {
+  position: relative;
+  z-index: 1;
+}
+[data-vneo] .vn-rm-name {
+  max-width: 11ch;
+  font-size: clamp(2.3rem, 4.8vw, 5rem);
+  font-weight: 650;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+[data-vneo] .vn-rm-role {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--ink2);
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+[data-vneo] .vn-rm-role span {
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[data-vneo] .vn-rm-figs {
+  margin: clamp(20px, 2.2vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .vn-rm-figs li {
+  display: grid;
+  grid-template-columns: clamp(6.9rem, 30vw, 8.6rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair2);
+}
+[data-vneo] .vn-rm-figs b {
+  color: var(--sage);
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+[data-vneo] .vn-rm-figs span {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+[data-vneo] .vn-rm-foot p {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair2);
+  color: var(--ink2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- the other rooms ---------- */
+[data-vneo] .vn-rm-rest {
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(40px, 5vw, 80px);
+  padding: 0 var(--gutter);
+}
+[data-vneo] .vn-rm-rest h3 {
+  font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  transition: color 0.2s;
+}
+[data-vneo] .vn-rm-rest p:not(.vn-rm-when) {
+  max-width: 56ch;
+  margin-top: 8px;
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+[data-vneo] .vn-rm-talk {
+  position: relative;
+}
+[data-vneo] .vn-rm-talk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(20px * var(--round));
+}
+[data-vneo] .vn-rm-talk .vn-rm-when {
+  margin: 16px 0 6px;
+}
+[data-vneo] .vn-rm-over {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: calc(20px * var(--round));
+}
+[data-vneo] .vn-rm-talk:hover h3,
+[data-vneo] .vn-rm-lines a:hover h3 {
+  color: var(--sage);
+}
+[data-vneo] .vn-rm-lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-vneo] .vn-rm-lines li {
+  display: grid;
+  border-top: 1px solid var(--hair2);
+}
+[data-vneo] .vn-rm-lines li:last-child {
+  border-bottom: 1px solid var(--hair2);
+}
+[data-vneo] .vn-rm-lines a {
+  display: grid;
+  align-content: center;
+  padding: 22px 0;
+}
+[data-vneo] .vn-rm-lines h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  [data-vneo] .vn-rm-rest {
+    gap: 28px;
+  }
+  [data-vneo] .vn-rm-lines a {
+    padding: 16px 0;
+  }
+}
+@media (min-width: 700px) and (max-width: 1020px) {
+  [data-vneo] .vn-rm-name {
+    max-width: none;
+  }
+}
+@media (min-width: 1021px) {
+  [data-vneo] .vn-rm-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(360px, 35vw, 520px));
+    align-items: center;
+    min-height: clamp(540px, 51vw, 820px);
+  }
+  [data-vneo] .vn-rm-text {
+    grid-column: 2;
+  }
+  [data-vneo] .vn-rm-hall {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 70%;
+    height: auto;
+    margin: 0;
+    --fade-x: linear-gradient(
+      to left,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 8%,
+      rgba(0, 0, 0, 0.26) 16%,
+      rgba(0, 0, 0, 0.68) 26%,
+      #000 37%
+    );
+    --fade-y: linear-gradient(transparent, #000 12%, #000 86%, transparent);
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+  [data-vneo] .vn-rm-rest {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 80px);
+  }
+}

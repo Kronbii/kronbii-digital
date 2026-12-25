@@ -1,0 +1,280 @@
+/*
+ * Projects as cards (build-card.tsx), on the home page (builds.tsx) and on the
+ * full list (project-list.tsx). The grid keeps the page's own margins, every
+ * line is shown whole, and the pictures rest in Sage, bright enough to read.
+ */
+[data-vneo] .vn-bds {
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0
+    clamp(56px, calc(10 * var(--vh, 1vh)), 96px);
+}
+[data-vneo] .vn-bds-lede {
+  color: var(--ink2);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+}
+[data-vneo] .vn-bds-home {
+  display: grid;
+  gap: 14px;
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+[data-vneo] .vn-bds-all {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 3vw, 44px);
+  padding: 0 var(--gutter);
+}
+
+/* ---------- a card ---------- */
+[data-vneo] .vn-bd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: calc(20px * var(--round));
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hair);
+  transition: box-shadow 0.25s;
+}
+@media (hover: hover) {
+  [data-vneo] .vn-bd:hover {
+    box-shadow:
+      0 0 0 1px rgba(var(--sage-rgb), 0.55),
+      -2px 0 0 rgba(var(--fr-m), 0.35),
+      2px 0 0 rgba(var(--fr-g), 0.35);
+  }
+}
+[data-vneo] .vn-bd:focus-within {
+  box-shadow: 0 0 0 2px var(--sage);
+}
+[data-vneo] .vn-bd-pic {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ground);
+}
+[data-vneo] .vn-bd-pic :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: inherit;
+  filter: grayscale(1) contrast(1.06) brightness(1.06);
+  transition: filter 0.6s var(--ease);
+}
+[data-vneo] .vn-bd-pic:has(> img, > video)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--duo);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+[data-vneo]
+  .vn-bd:is(:hover, :focus-within, [data-live], [data-lead])
+  .vn-bd-pic
+  :is(img, video) {
+  filter: none;
+}
+[data-vneo]
+  .vn-bd:is(:hover, :focus-within, [data-live], [data-lead])
+  .vn-bd-pic::after {
+  opacity: 0;
+}
+/* no picture tells it: the fact itself */
+[data-vneo] .vn-bd-fig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  background: radial-gradient(
+    circle at 24% 50%,
+    var(--raised),
+    var(--ground) 78%
+  );
+}
+[data-vneo] .vn-bd-fig b {
+  color: var(--sage);
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+[data-vneo] .vn-bd-fig span {
+  color: var(--ink2);
+  font-size: 0.95rem;
+}
+
+[data-vneo] .vn-bd-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 20px;
+}
+[data-vneo] .vn-bd-cap :is(h2, h3) {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[data-vneo] .vn-bd-cap a {
+  outline: none;
+}
+/* the whole card opens the project */
+[data-vneo] .vn-bd-cap a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+[data-vneo] .vn-bd-cap p {
+  color: var(--ink2);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- the home page's six ---------- */
+@media (min-width: 640px) {
+  [data-vneo] .vn-bds-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-vneo] .vn-bds-home > [data-lead] {
+    grid-column: 1 / -1;
+  }
+  [data-vneo] .vn-bds-home > [data-lead] .vn-bd-pic {
+    aspect-ratio: 16 / 9;
+  }
+  /* five after a full row: the last one takes its row too, so nothing is left alone */
+  [data-vneo] .vn-bds-home > :last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  [data-vneo] .vn-bds-home > :last-child .vn-bd-pic {
+    flex: 0 0 calc(50% - 7px);
+  }
+  [data-vneo] .vn-bds-home > :last-child .vn-bd-cap {
+    justify-content: center;
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1000px) {
+  [data-vneo] .vn-bds-home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-vneo] .vn-bds-home > [data-lead] {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  [data-vneo] .vn-bds-home > [data-lead] .vn-bd-pic {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  [data-vneo] .vn-bds-home > :last-child {
+    grid-column: auto;
+    flex-direction: column;
+  }
+  [data-vneo] .vn-bds-home > :last-child .vn-bd-pic {
+    flex: none;
+  }
+  [data-vneo] .vn-bds-home > :last-child .vn-bd-cap {
+    justify-content: flex-start;
+    padding-inline: 18px;
+  }
+}
+[data-vneo] .vn-bds-home > [data-lead] .vn-bd-cap h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+[data-vneo] .vn-bds-home > [data-lead] .vn-bd-cap p {
+  max-width: 34em;
+  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+}
+
+/* ---------- a phone: rows, the picture beside the words ---------- */
+@media (max-width: 639px) {
+  [data-vneo] :is(.vn-bds-home, .vn-bds-list) > .vn-bd:not([data-lead]) {
+    flex-direction: row;
+    align-items: stretch;
+    border-radius: calc(16px * var(--round));
+  }
+  [data-vneo]
+    :is(.vn-bds-home, .vn-bds-list)
+    > .vn-bd:not([data-lead])
+    .vn-bd-pic {
+    flex: 0 0 36%;
+    aspect-ratio: auto;
+    min-height: 132px;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-cap {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 14px 16px;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-cap :is(h2, h3) {
+    font-size: 1.06rem;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-cap p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-fig {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-fig b {
+    font-size: 1.45rem;
+  }
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-fig span {
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+}
+
+/* the five filters in two rows on a phone, each still a finger high */
+@media (max-width: 639px) {
+  [data-vneo] .vn-filters {
+    gap: 6px;
+  }
+  [data-vneo] .vn-filters button {
+    gap: 5px;
+    min-height: 42px;
+    padding: 8px 11px;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- the full list ---------- */
+[data-vneo] .vn-bds-list {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  [data-vneo] .vn-bds-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .vn-bd-pic :is(img, video),
+  [data-vneo] .vn-bd-pic::after {
+    transition: none;
+  }
+}

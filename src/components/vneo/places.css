@@ -1,0 +1,403 @@
+/*
+ * Where I work, the pictures first (places.tsx). On a wide screen each job is
+ * a scene: the picture is laid under the words and runs to the edge of the
+ * screen, and the words sit in the room it leaves. On a tablet and a phone it
+ * stacks: the name, the picture edge to edge, then what I do there.
+ */
+
+[data-vneo] .vn-pl {
+  position: relative;
+  padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0 0;
+  overflow-x: clip;
+}
+[data-vneo] .vn-pl-list {
+  display: grid;
+  gap: clamp(56px, 6vw, 96px);
+  margin: clamp(28px, 3vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- a job ---------- */
+[data-vneo] .vn-pl-job {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head logo'
+    'scene scene'
+    'say say'
+    'aside aside'
+    'credit credit';
+  padding: 0 var(--gutter);
+  isolation: isolate;
+}
+[data-vneo] .vn-pl-head {
+  position: relative;
+  z-index: 2;
+  grid-area: head;
+  min-width: 0;
+}
+[data-vneo] .vn-pl-org {
+  margin-left: -0.05em;
+  font-size: clamp(3rem, 11vw, 12rem);
+  font-weight: 650;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+[data-vneo] .vn-pl-role {
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(12px, 1.6vw, 22px);
+  color: var(--ink2);
+  font-size: clamp(1.25rem, 2.2vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+[data-vneo] .vn-pl-role span {
+  color: var(--sage);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* the logo: a way to the organization's site, with room for a finger round it */
+[data-vneo] .vn-pl-logo {
+  --mark: clamp(24px, 3.8vw, 64px);
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-area: logo;
+  align-self: start;
+  align-content: center;
+  min-height: 44px;
+  color: var(--ink);
+  opacity: 0.92;
+  transition: color 0.3s ease;
+}
+[data-vneo] .vn-pl-logo span {
+  display: block;
+  height: calc(var(--mark) * var(--size, 1));
+  aspect-ratio: var(--ratio, 4);
+  background: currentColor;
+  -webkit-mask: var(--logo) no-repeat right center / contain;
+  mask: var(--logo) no-repeat right center / contain;
+}
+[data-vneo] .vn-pl-logo:is(:hover, :focus-visible) {
+  color: var(--sage);
+}
+
+/* ---------- what I do there ---------- */
+[data-vneo] .vn-pl-say {
+  position: relative;
+  z-index: 2;
+  grid-area: say;
+  min-width: 0;
+}
+[data-vneo] .vn-pl-statement {
+  max-width: 14ch;
+  font-size: clamp(2rem, 3.6vw, 3.7rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+[data-vneo] .vn-pl-statement em {
+  color: var(--sage);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+[data-vneo] .vn-pl-keep {
+  white-space: nowrap;
+}
+[data-vneo] .vn-pl-support {
+  max-width: 36ch;
+  margin-top: clamp(14px, 1.6vw, 22px);
+  color: var(--ink2);
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+}
+/* the one way on from a job: a line of text with a target a finger can hit */
+
+/* ---------- the pictures ---------- */
+[data-vneo] .vn-pl-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .vn-pl-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(20px * var(--round));
+  background: var(--sunk, #070908);
+  box-shadow: 0 0 0 1px var(--hair);
+  isolation: isolate;
+}
+[data-vneo] .vn-pl-scene {
+  position: relative;
+  z-index: 0;
+  grid-area: scene;
+  height: clamp(280px, 78vw, 620px);
+  margin: 18px calc(-1 * var(--gutter)) 0;
+}
+/* an object has no plate behind it: it stands on the page */
+[data-vneo] .vn-pl-scene .vn-turn {
+  background: none;
+}
+[data-vneo] .vn-pl-scene .vn-turn-hint {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.75rem;
+}
+[data-vneo] [data-look='object'] .vn-pl-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    46% 46% at 50% 52%,
+    rgba(var(--sage-rgb), 0.13),
+    rgba(var(--sage-rgb), 0.04) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+[data-vneo] .vn-pl-credit {
+  grid-area: credit;
+  margin-top: 10px;
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+}
+/* a photograph fades into the page, as the first screen's does */
+[data-vneo] [data-look='photo'] .vn-pl-scene {
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+/* the second thing from the same job, small */
+[data-vneo] .vn-pl-aside {
+  position: relative;
+  z-index: 3;
+  grid-area: aside;
+  margin-top: 22px;
+}
+[data-vneo] .vn-pl-aside .vn-pl-frame {
+  aspect-ratio: 2 / 1;
+}
+[data-vneo] .vn-pl-aside .vn-lens {
+  --r: clamp(40px, 14cqw, 84px);
+}
+[data-vneo] .vn-pl-aside :is(.vn-scene-tag, .vn-lens-ring b) {
+  font-size: 0.72rem;
+}
+
+/* three pictures side by side: on a phone the award the full width, the two teams under it */
+[data-vneo] .vn-pl-trio {
+  display: grid;
+  grid-area: scene;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  margin-top: 22px;
+}
+[data-vneo] .vn-pl-trio figure {
+  min-width: 0;
+  margin: 0;
+}
+[data-vneo] .vn-pl-trio [data-main] {
+  grid-column: 1 / -1;
+}
+[data-vneo] .vn-pl-trio .vn-pl-frame {
+  aspect-ratio: 1;
+}
+[data-vneo] .vn-pl-trio [data-main] .vn-pl-frame {
+  aspect-ratio: 3 / 2;
+}
+[data-vneo] .vn-pl-trio figcaption {
+  margin-top: 9px;
+  color: var(--ink2);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+/* ---------- stacked: the words follow the picture ---------- */
+@media (max-width: 1020px) {
+  [data-vneo] .vn-pl-say {
+    margin-top: clamp(18px, 3vw, 30px);
+  }
+  [data-vneo] [data-look='photo'] .vn-pl-say {
+    margin-top: 4px;
+  }
+  [data-vneo] .vn-pl-statement {
+    max-width: 18ch;
+  }
+  [data-vneo] .vn-pl-support {
+    max-width: 52ch;
+  }
+}
+/* on a tablet the second picture stays second */
+@media (min-width: 641px) and (max-width: 1020px) {
+  [data-vneo] .vn-pl-aside {
+    width: min(420px, 60%);
+  }
+}
+/* on a phone the logo sits level with the name's top, small */
+@media (max-width: 640px) {
+  [data-vneo] .vn-pl-job {
+    grid-template-areas:
+      'logo logo'
+      'head head'
+      'scene scene'
+      'say say'
+      'aside aside'
+      'credit credit';
+  }
+  [data-vneo] .vn-pl-logo {
+    --mark: 22px;
+    justify-self: start;
+    min-height: 0;
+    padding: 10px 0 14px;
+  }
+  [data-vneo] .vn-pl-logo span {
+    -webkit-mask-position: left center;
+    mask-position: left center;
+  }
+  [data-vneo] .vn-pl-org {
+    font-size: clamp(2.7rem, 15vw, 4.4rem);
+  }
+}
+
+/* ---------- a scene the width of the screen ---------- */
+@media (min-width: 1021px) {
+  [data-vneo] .vn-pl-job:not([data-look='trio']) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'head logo'
+      '. .'
+      'say aside';
+    min-height: clamp(540px, 52vw, 840px);
+  }
+  [data-vneo] .vn-pl-job:not([data-look='trio']) .vn-pl-scene {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    margin: 0;
+  }
+  [data-vneo] .vn-pl-job:not([data-side='left']) .vn-pl-logo {
+    justify-self: end;
+  }
+  [data-vneo] .vn-pl-job:not([data-look='trio']) .vn-pl-say {
+    padding-bottom: clamp(20px, 3vw, 48px);
+  }
+
+  /* Oreyeon: the photograph from the right edge, fading out under the words */
+  [data-vneo] [data-look='photo'] .vn-pl-scene {
+    width: 74%;
+    --fade-x: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 8%,
+      rgba(0, 0, 0, 0.24) 18%,
+      rgba(0, 0, 0, 0.62) 29%,
+      #000 42%
+    );
+    --fade-y: linear-gradient(
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 9%,
+      #000 20%,
+      #000 84%,
+      transparent 100%
+    );
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+  [data-vneo] .vn-pl-credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0;
+    z-index: 2;
+    margin: 0;
+  }
+
+  /* CNRS-L: the country itself, wide of centre, behind the name's tail */
+  [data-vneo] [data-look='object'] .vn-pl-scene {
+    left: 26%;
+    right: 0;
+  }
+  [data-vneo] [data-look='object'] .vn-pl-aside {
+    align-self: end;
+    width: clamp(240px, 23vw, 360px);
+    margin: 0;
+  }
+
+  /* Chronos: the glove on the left, the words on the right */
+  [data-vneo] [data-side='left']:not([data-look='trio']) {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    grid-template-areas:
+      'logo head'
+      '. .'
+      '. say';
+  }
+  [data-vneo] [data-side='left'] .vn-pl-logo {
+    justify-self: start;
+  }
+  [data-vneo] [data-side='left'] .vn-pl-logo span {
+    -webkit-mask-position: left center;
+    mask-position: left center;
+  }
+  [data-vneo] [data-look='object'][data-side='left'] .vn-pl-scene {
+    left: -4%;
+    right: 40%;
+  }
+  [data-vneo] [data-side='left'] .vn-pl-credit {
+    right: auto;
+    left: var(--gutter);
+  }
+
+  /* INJAZ: the words in one line across, then the three pictures */
+  [data-vneo] [data-look='trio'] {
+    grid-template-areas:
+      'head logo'
+      'say say'
+      'scene scene';
+  }
+  [data-vneo] [data-look='trio'] .vn-pl-say {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38ch);
+    align-items: end;
+    gap: 24px 48px;
+    margin-top: clamp(28px, 3vw, 44px);
+  }
+  [data-vneo] [data-look='trio'] .vn-pl-statement {
+    max-width: 16ch;
+  }
+  [data-vneo] [data-look='trio'] .vn-pl-support {
+    margin-top: 0;
+  }
+  [data-vneo] [data-look='trio'] .vn-pl-trio {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
+    gap: 14px;
+    margin-top: clamp(24px, 2.6vw, 38px);
+  }
+  [data-vneo] .vn-pl-trio [data-main] {
+    grid-column: auto;
+  }
+  [data-vneo] .vn-pl-trio :is(.vn-pl-frame, [data-main] .vn-pl-frame) {
+    height: clamp(260px, 26vw, 420px);
+    aspect-ratio: auto;
+  }
+}

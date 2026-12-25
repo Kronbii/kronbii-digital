@@ -90,28 +90,35 @@ export function SignOff({
       { rootMargin: '200px' }
     )
     io.observe(el)
+    // the moving pattern is a download and a compile of its own: with a mouse it waits for a quiet moment
+    // after the first screen, never mid-scroll; a touch screen has a still of it instead (sign-off.module.css)
     let idle = 0
-    if (warm && !reduced) {
-      const ric = (
-        window as Window & {
-          requestIdleCallback?: (
-            cb: () => void,
-            o?: { timeout: number }
-          ) => number
-        }
-      ).requestIdleCallback
-      idle = ric
-        ? ric(() => setShow(true), { timeout: 4000 })
-        : window.setTimeout(() => setShow(true), 2500)
+    let wait = 0
+    let scrolled = 0
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void) => number
+      cancelIdleCallback?: (h: number) => void
+    }
+    const mount = () => setShow(true)
+    const onScroll = () => {
+      scrolled = performance.now()
+    }
+    const soon = () => {
+      if (performance.now() - scrolled < 600) {
+        wait = window.setTimeout(soon, 600)
+        return
+      }
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(mount)
+      else mount()
+    }
+    if (warm && !reduced && !window.matchMedia('(hover: none)').matches) {
+      window.addEventListener('scroll', onScroll, { passive: true })
+      wait = window.setTimeout(soon, 3500)
     }
     return () => {
-      if (idle) {
-        const cic = (
-          window as Window & { cancelIdleCallback?: (h: number) => void }
-        ).cancelIdleCallback
-        if (cic) cic(idle)
-        else clearTimeout(idle)
-      }
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(wait)
+      if (idle) w.cancelIdleCallback?.(idle)
       window.removeEventListener('v2-theme', read)
       window.removeEventListener('v3-theme', read)
       io.disconnect()
@@ -131,7 +138,11 @@ export function SignOff({
           onPointerEnter={() => setHot(true)}
           onPointerLeave={() => setHot(false)}
         >
-          <div className={styles.shader} aria-hidden="true">
+          <div
+            className={styles.shader}
+            data-live={show ? '' : undefined}
+            aria-hidden="true"
+          >
             {show ? (
               <Dithering
                 colorBack="#00000000"
@@ -161,10 +172,18 @@ export function SignOff({
             </ul>
 
             <div className={styles.foot}>
-              <p className={styles.address}>
-                <span className={styles.footLabel}>{copy.emailLabel}</span>
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              </p>
+              <div className={styles.reach}>
+                <p className={styles.address}>
+                  <span className={styles.footLabel}>{copy.emailLabel}</span>
+                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                </p>
+                <p className={styles.address}>
+                  <span className={styles.footLabel}>{copy.phoneLabel}</span>
+                  <a href={`tel:${siteConfig.phone.replaceAll(' ', '')}`}>
+                    {siteConfig.phone}
+                  </a>
+                </p>
+              </div>
               <div className={styles.signed}>
                 <span className={styles.footLabel}>{copy.signed}</span>
                 <span

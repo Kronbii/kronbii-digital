@@ -1,0 +1,106 @@
+/*
+ * Cedar (mist.tsx with `arabic`): the forest moved a little to the right, and
+ * my signature behind it, so that the trunk crosses only its two long strokes, 55
+ * hundredths of the way across, and every letter is in the clear. --sign is how
+ * wide it is.
+ */
+[data-vneo] .hr-cedar {
+  min-height: 360px;
+  --shift: 0.369;
+  --w: min(
+    calc((100vw - 2 * var(--gutter)) * 0.76),
+    calc(132 * var(--svh, 1svh))
+  );
+  --sign: calc(var(--w) * 1.1);
+}
+/* low enough to end in the page, high enough to leave my name its row under the
+   word, and never so high that the ا goes under the menu */
+[data-vneo] .hr-cedar .hr-mist-scene {
+  bottom: min(
+    max(var(--w) * -0.05, 208px - var(--w) * 0.27),
+    max(100 * var(--svh, 1svh), 360px) - 88px - var(--w) * 0.835
+  );
+}
+[data-vneo] .hr-cedar h1 {
+  font-size: clamp(2rem, calc(var(--w) * 0.046), 4.4rem);
+  white-space: nowrap;
+}
+[data-vneo] .hr-cedar :is(.hr-mist-far, .hr-mist-near, .hr-mist-halo) {
+  left: calc(var(--w) * var(--shift));
+}
+[data-vneo] .hr-cedar .hr-mist-name {
+  left: calc(var(--w) * (var(--shift) + 0.2464) - var(--sign) * 0.55);
+  top: calc(var(--w) * 0.196);
+  width: var(--sign);
+  font-size: inherit;
+  line-height: normal;
+}
+[data-vneo] .hr-cedar .hr-mist-words {
+  left: calc(50% - var(--all) / 2);
+  bottom: clamp(28px, calc(5 * var(--svh, 1svh)), 56px);
+  align-items: flex-end;
+  gap: 24px;
+  width: calc(var(--w) * 0.555);
+}
+[data-vneo] .hr-cedar .hr-mist-words p {
+  margin-bottom: 0;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+}
+/*
+ * A phone, or a tablet held upright, has its own picture (cedar-tall), in which
+ * I stand beside the trunk instead of across the clearing. Everything is in
+ * hundredths of the scene, --q: the width of the screen, or less if it is short.
+ * The signature is a fine line there, so it goes above the boughs, in clear fog.
+ */
+@media (orientation: portrait) and (max-width: 1100px), (max-width: 700px) {
+  [data-vneo] .hr-cedar {
+    --q: min(1vw, max(0.74vw, calc((100 * var(--svh, 1svh) - 330px) / 116)));
+    --sign: min(91vw, calc(var(--q) * 118));
+    /* how far over the scene's top edge the signature stands */
+    --over: min(calc(var(--q) * 13.5), 56px);
+    min-height: calc(100 * var(--svh, 1svh));
+  }
+  [data-vneo] .hr-cedar .hr-mist-scene {
+    width: calc(var(--q) * 100);
+    height: calc(var(--q) * 116);
+    bottom: auto;
+    margin: calc(80px + var(--over)) 0 0 calc(50% - var(--q) * 50);
+  }
+  [data-vneo] .hr-cedar .hr-mist-near {
+    left: calc(var(--q) * 36.3);
+    width: calc(var(--q) * 66.2);
+    height: calc(var(--q) * 122);
+  }
+  [data-vneo] .hr-cedar .hr-mist-far {
+    left: calc(var(--q) * 8);
+    top: calc(var(--q) * -30);
+    width: calc(var(--q) * 149);
+    height: calc(var(--q) * 154);
+  }
+  [data-vneo] .hr-cedar .hr-mist-halo {
+    display: none;
+  }
+  [data-vneo] .hr-cedar .hr-mist-name {
+    left: calc(var(--q) * 50 - var(--sign) * 0.5);
+    right: auto;
+    top: calc(var(--over) * -1);
+    width: var(--sign);
+  }
+  [data-vneo] .hr-cedar .hr-mist-words {
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin-top: 0;
+  }
+  [data-vneo] .hr-cedar h1 {
+    font-size: clamp(2.9rem, 14.4vw, 4.6rem);
+  }
+  [data-vneo] .hr-cedar .hr-mist-words p {
+    font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+  }
+}
+@media (max-width: 760px) {
+  [data-vneo] .hr-cedar .hr-mist-words {
+    align-items: flex-start;
+  }
+}

@@ -4,8 +4,8 @@
   "description": "Rami Kronbi — robotics, embedded, and systems engineer in Beirut, building for people.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0d0c",
-  "theme_color": "#0b0d0c",
+  "background_color": "#191914",
+  "theme_color": "#191914",
   "orientation": "portrait-primary",
   "icons": [
     {

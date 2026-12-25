@@ -1,0 +1,119 @@
+/* What is still being tried (development only, compare.tsx), at the foot of the screen. */
+[data-vneo] :is(.vn-compare, .vn-compare-pill) {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 85;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--hair2),
+    0 16px 48px rgba(0, 0, 0, 0.4);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+/* open, it is one slim bar, so it covers as little of the first screen as it can */
+[data-vneo] .vn-compare {
+  left: 50%;
+  right: auto;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 7px 10px;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+}
+[data-vneo] .vn-compare-pill {
+  padding: 13px 16px;
+  border: 0;
+  cursor: pointer;
+}
+[data-vneo] .vn-compare > div,
+[data-vneo] .vn-compare > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+[data-vneo] .vn-compare p {
+  margin-right: 4px;
+  color: var(--ink2);
+}
+[data-vneo] .vn-compare button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(var(--ink-rgb), 0.07);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-vneo] .vn-compare button[aria-pressed='true'] {
+  background: var(--sage);
+  color: var(--sage-ink);
+}
+[data-vneo] .vn-compare .vn-compare-hide {
+  order: 1;
+  background: none;
+}
+[data-vneo] .vn-compare i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--hair2);
+}
+@media (max-width: 720px) {
+  [data-vneo] .vn-compare-pill {
+    right: 8px;
+    bottom: 72px;
+  }
+  [data-vneo] .vn-compare {
+    bottom: 72px;
+  }
+  [data-vneo] .vn-compare button {
+    min-height: 44px;
+  }
+}
+
+/* the other ways for the sentence on About and home (say.css has Focus) */
+:is([data-about='line'], [data-about='stroke'])
+  [data-vneo]
+  .vn-say
+  :is(.vn-say-words, .vn-say-phrase) {
+  color: var(--ink);
+}
+[data-about='line'] [data-vneo] .vn-say .vn-say-phrase {
+  --line: linear-gradient(var(--hair2), var(--hair2));
+  --lit: linear-gradient(var(--sage), var(--sage));
+  background:
+    var(--lit) 0 96% / 0% 2px no-repeat,
+    var(--line) 0 96% / 100% 1px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-about='line'] [data-vneo] .vn-say .vn-say-phrase[data-on] {
+  background-size:
+    100% 2px,
+    100% 1px;
+}
+[data-about='stroke'] [data-vneo] .vn-say .vn-say-phrase {
+  --lit: rgba(var(--sage-rgb), 0.34);
+  background: linear-gradient(var(--lit), var(--lit)) 0 86% / 0% 0.34em
+    no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-about='stroke'] [data-vneo] .vn-say .vn-say-phrase[data-on] {
+  background-size: 100% 0.34em;
+}

@@ -3,10 +3,10 @@ import type { Metadata } from 'next'
 import { mediaSize } from '@/content/v2/media-size'
 import { siteConfig } from '@/lib/site'
 
-/** The site's sharing card: Rami's portrait beside the emblem and his name, in Sage. */
+/** The site's sharing card: the first screen without anybody in it (docs/design-ideas/tools/share-card draws it). */
 export const CARD = {
-  src: '/images/vneo/rami-kronbi-card.jpg',
-  alt: 'Rami Kronbi in profile beside his name and the Rā’ emblem: robotics, vision & embedded systems engineer.',
+  src: '/images/vneo/rami-kronbi-share.jpg',
+  alt: 'Rami Kronbi’s signature in Arabic, behind a cedar in the fog, and his name: robotics, vision & embedded systems engineer.',
 }
 
 /**

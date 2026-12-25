@@ -16,7 +16,7 @@ import type { Chapter } from '@/content/v7/home'
 
 /*
  * One piece of motion, whichever it is: a reel shot (v6, played calm: 96 BPM,
- * no shake or flash, a green and magenta ghost) or an explainer scene (v7).
+ * no shake or flash, a green and amber ghost) or an explainer scene (v7).
  * The host decides its frame; the motion fills it.
  */
 
@@ -89,30 +89,6 @@ export function Motion({
   )
 }
 
-/** Replays whatever motion is inside `el` (its own replay control, hidden). */
-export function replayIn(el: HTMLElement | null) {
-  el?.querySelector<HTMLButtonElement>(
-    '.v6-replay:not(:disabled), .v7-replay:not(:disabled)'
-  )?.click()
-}
-
-/** Plays what is inside `el`: its motion from the start, its footage from where it rested. */
-export function playIn(el: HTMLElement | null) {
-  replayIn(el)
-  // a card in play shows its picture in colour (vneo.css, one lens for every picture)
-  if (el) el.dataset.live = ''
-  // footage showing its controls (less motion asked for, or refused) is the visitor's to start
-  el?.querySelectorAll('video').forEach((v) => {
-    if (!v.controls) v.play().catch(() => {})
-  })
-}
-
-/** Rests what is inside `el`: footage pauses where it is (motion rests on its last frame by itself). */
-export function restIn(el: HTMLElement | null) {
-  if (el) delete el.dataset.live
-  el?.querySelectorAll('video').forEach((v) => v.pause())
-}
-
 /*
  * How a piece sits in a card, in its own stage pixels (vneo.css says how the card uses them): the
  * region that should fill the card, and the one that must stay whole. Measured from each piece's
@@ -139,9 +115,19 @@ export function fitStyle(motion: MotionRef): React.CSSProperties | undefined {
 }
 
 /** The custom properties a card reads to fit what it shows (vneo.css); `size` for footage or a picture. */
-export function fitVars({ fill, focus, size }: { fill?: Rect; focus?: Rect; size?: [number, number] }) {
+export function fitVars({
+  fill,
+  focus,
+  size,
+}: {
+  fill?: Rect
+  focus?: Rect
+  size?: [number, number]
+}) {
   const px = (name: string, keys: string[], v?: number[]) =>
-    v ? Object.fromEntries(keys.map((k, i) => [`--${name}-${k}`, `${v[i]}px`])) : {}
+    v
+      ? Object.fromEntries(keys.map((k, i) => [`--${name}-${k}`, `${v[i]}px`]))
+      : {}
   const xywh = ['x', 'y', 'w', 'h']
   return {
     ...px('fill', xywh, fill),

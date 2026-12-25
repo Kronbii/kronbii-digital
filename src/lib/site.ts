@@ -11,6 +11,7 @@ export const siteConfig = {
   /** The longer, third-person bio: structured data and llms.txt. */
   bio: 'Rami Kronbi is a robotics, computer vision and embedded systems engineer in Beirut, Lebanon. Since 2024 he has worked as Embedded Systems & Vision Engineer at Oreyeon, building real-time vision for airport runway safety. He studied Mechatronics Engineering at Rafik Hariri University from 2021 to 2025 and graduated as class valedictorian. From 2021 to 2024 he led the technical organisation of NASA Space Apps Beirut. His work spans robotics, embedded control and computer vision, from an autonomous race car and a landmine detection and extraction robot to easyPID, an open-source PID library in the Arduino Library Manager, and OmniSign, real-time Lebanese Sign Language translation.',
   email: 'ramykronby@gmail.com',
+  phone: '+961 71 170 226',
   location: 'Beirut, Lebanon',
   availability: 'Open to research collaborations and engineering roles',
   /** What the About page says he does for clients: structured data and llms.txt. */

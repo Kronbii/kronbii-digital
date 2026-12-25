@@ -3,15 +3,19 @@ import { Suspense } from 'react'
 
 import { SignOff } from '@/components/v2/home/sign-off'
 import { JsonLd } from '@/components/v2/json-ld'
-import { Build } from '@/components/vneo/build'
-import { Community } from '@/components/vneo/community'
-import { ExperienceStatements } from '@/components/vneo/experience-statements'
+import { Awards } from '@/components/vneo/awards'
+import { Builds } from '@/components/vneo/builds'
 import { Hero } from '@/components/vneo/hero'
-import { Laps } from '@/components/vneo/machines'
 import { Near } from '@/components/vneo/near'
 import { pageMeta } from '@/components/vneo/meta'
-import { Work } from '@/components/vneo/work'
-import { experienceBoard, nowYear } from '@/content/vneo/experience-board'
+import { Places } from '@/components/vneo/places'
+import { Rooms } from '@/components/vneo/rooms'
+import { Say } from '@/components/vneo/say'
+import { awards } from '@/content/vneo/awards'
+import { builds } from '@/content/vneo/builds'
+import { experienceBoard } from '@/content/vneo/experience-board'
+import { rooms } from '@/content/vneo/rooms'
+import { whatIBuild } from '@/content/vneo/say'
 import { vneo } from '@/content/vneo/site'
 import { siteConfig } from '@/lib/site'
 
@@ -51,25 +55,26 @@ const homeJsonLd = {
 
 export default function Vneo() {
   const c = vneo
+  const roles = experienceBoard()
   return (
     <>
       <JsonLd data={[homeJsonLd]} />
-      <Hero />
+      <Hero copy={c.hero} />
       {/* each section hydrates as its own unit, so the hero's entrance keeps the main thread between them */}
       <Suspense>
-        <Build />
+        <Say id="build" sentence={whatIBuild} title={c.build.title} />
       </Suspense>
       <Suspense>
-        <ExperienceStatements roles={experienceBoard()} now={nowYear()} />
+        <Places roles={roles} />
       </Suspense>
       <Suspense>
-        <Community />
+        <Rooms copy={rooms} />
       </Suspense>
       <Suspense>
-        <Work />
+        <Awards copy={awards} />
       </Suspense>
       <Suspense>
-        <Laps />
+        <Builds copy={builds} />
       </Suspense>
 
       <Near className="vn-signoff">

@@ -1,0 +1,165 @@
+/* Spelled (spelled.tsx): the name as a block that fills the screen, and one row under it. */
+[data-vneo] .hr-spelled {
+  --between: clamp(10px, 1.4vw, 24px);
+  --under: clamp(20px, calc(3.6 * var(--svh, 1svh)), 40px);
+  --foot: clamp(28px, calc(4.4 * var(--svh, 1svh)), 52px);
+  /* two rows this wide are .515 of it high: as wide as the screen's height allows */
+  --block: min(
+    100%,
+    calc(
+      (
+          100 * var(--svh, 1svh) - 140px - var(--between) - var(--under) -
+            var(--foot)
+        ) *
+        1.94
+    )
+  );
+  display: grid;
+  grid-template-columns: var(--block);
+  align-content: end;
+  gap: var(--under);
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 84px var(--gutter) var(--foot);
+}
+/* both words as wide as each other, as large as the screen lets them be */
+[data-vneo] .hr-name-block {
+  display: grid;
+  gap: var(--between);
+}
+[data-vneo] .hr-row {
+  display: flex;
+  gap: var(--gap);
+  aspect-ratio: var(--ratio);
+}
+[data-vneo] .hr-letter {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  height: 100%;
+}
+[data-vneo] .hr-letter-in {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+/* a round letter stands a little over both lines */
+[data-vneo] .hr-letter[data-round] .hr-letter-in {
+  inset: -2.12% 0;
+}
+[data-vneo] .hr-letter-in :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.12;
+  transition:
+    opacity 0.35s linear,
+    scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* a film on black would leave a hole in the name: it is drawn over a tone instead */
+[data-vneo] .hr-letter[data-dim][data-on] .hr-letter-in {
+  background: color-mix(in oklab, var(--sage) 42%, #1c1d19);
+}
+[data-vneo] .hr-letter[data-dim] :is(img, video) {
+  mix-blend-mode: screen;
+}
+[data-vneo] .hr-letter[data-dim] .hr-letter-in {
+  isolation: isolate;
+}
+[data-vneo] .hr-letter[data-on] :is(img, video) {
+  opacity: 1;
+  scale: 1;
+}
+[data-vneo] .hr-letter:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+[data-vneo] .hr-spelled-seen {
+  display: none;
+}
+[data-vneo] .hr-spelled-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: 20px clamp(24px, 4vw, 64px);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+[data-vneo] .hr-spelled-sub {
+  max-width: 15em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+[data-vneo] .hr-spelled-line {
+  color: var(--ink2);
+  text-wrap: balance;
+}
+[data-vneo] .hr-spelled-line b {
+  color: var(--ink);
+  font-weight: 650;
+}
+@media (max-width: 899px) {
+  [data-vneo] .hr-spelled {
+    --block: minmax(0, 1fr);
+    align-content: center;
+    padding-top: 84px;
+  }
+  /* the letters are small windows here, so what is in them is also shown whole under them */
+  [data-vneo] .hr-spelled-seen {
+    display: block;
+    /* whatever the name and the words leave of the screen */
+    height: clamp(112px, calc(100 * var(--svh, 1svh) - 52vw - 376px), 80vw);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--sunk);
+  }
+  [data-vneo] .hr-spelled-seen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  [data-vneo] .hr-spelled-foot {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  [data-vneo] .hr-spelled-line {
+    order: -1;
+    min-height: 2.5em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .hr-letter {
+    animation: hr-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-vneo] .hr-row + .hr-row .hr-letter {
+    animation-delay: 0.1s;
+  }
+  [data-vneo] :is(.hr-spelled-line, .hr-spelled-seen img) {
+    animation: hr-in 0.35s linear both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .hr-letter-in :is(img, video) {
+    transition: none;
+  }
+}
+@keyframes hr-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hr-up {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}

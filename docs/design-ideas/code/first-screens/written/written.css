@@ -1,0 +1,68 @@
+/* Written (written.tsx): the word, as large as the screen lets it be, and one row under it. */
+[data-vneo] .hr-written {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(20px, calc(4 * var(--svh, 1svh)), 48px);
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 84px var(--gutter) clamp(32px, calc(5.5 * var(--svh, 1svh)), 60px);
+  overflow: clip;
+}
+[data-vneo] .hr-written .hr-word {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, calc((100 * var(--svh, 1svh) - 250px) * 4.5));
+}
+/* the row every Arabic first screen ends with */
+[data-vneo] .hr-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+[data-vneo] .hr-foot h1 {
+  font-size: clamp(2.5rem, 3.9vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+[data-vneo] .hr-foot p {
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (orientation: portrait) {
+  /* it is a wide word, so on a phone it takes some of the margins too */
+  [data-vneo] .hr-written .hr-word {
+    width: calc(100% + 0.9 * var(--gutter));
+    margin: 0 calc(var(--gutter) * -0.45);
+  }
+  [data-vneo] .hr-foot h1 {
+    font-size: 4.4rem;
+  }
+  [data-vneo] .hr-foot p {
+    font-size: 1.6rem;
+  }
+}
+@media (max-width: 760px) {
+  [data-vneo] .hr-written {
+    padding-bottom: 40px;
+  }
+  [data-vneo] .hr-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  [data-vneo] .hr-foot h1 {
+    font-size: clamp(2.9rem, 14.4vw, 5rem);
+  }
+  [data-vneo] .hr-foot p {
+    font-size: clamp(1.2rem, 5.6vw, 1.9rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .hr-foot {
+    animation: hr-word-in 0.9s 0.3s ease-out both;
+  }
+}

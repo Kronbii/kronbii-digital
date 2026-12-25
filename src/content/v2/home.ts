@@ -209,6 +209,7 @@ export const v2Home = {
     heading: { text: 'Let’s build something that has to work.', emphasis: 'work.' } as EmphText,
     body: `Based in ${siteConfig.location}. ${siteConfig.availability}.`,
     emailLabel: 'Email',
+    phoneLabel: 'Phone',
     signed: 'Signed',
     witness: 'Rami Kronbi, Beirut',
   },

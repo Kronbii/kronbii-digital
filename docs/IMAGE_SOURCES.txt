@@ -216,3 +216,61 @@ chronos.png
   source:   the Chronos brand kit (chronos/brand/logo/png/chronos-wordmark-white-1200w.png), trimmed to its edges
 injaz.png
   source:   https://injaz-lebanon.org/images/injaz-lebanon-logo.png (the INJAZ Lebanon site header logo), trimmed to its edges
+
+PROJECT CARDS (2026-12-22, src/content/vneo/builds.ts)
+
+Crops of files already listed above, cut for the projects section and the full
+list; nothing is drawn or generated for them.
+
+- landmine/rover-tile.mp4 and rover-tile-poster.webp: seconds 6.0 to 8.9 of
+  landmine/detection.mp4, the rover stopping in front of the stand-in target.
+- quadrotor-rotor-fault-recovery/rotor-tile.mp4 and rotor-tile-poster.webp: the
+  third panel of rotor-loss-sim.mp4 ("Detect, isolate, recover"), enlarged.
+- thermal-super-resolution/split-card.webp: x3-showcase.webp, the left half of its
+  low-resolution panel beside the right half of its enhanced one, the same frame.
+- esp32-barn-door-star-tracker/cad-card.webp: cad-render.png without its margins.
+
+SMALLER COPIES (2026-12-22, src/components/vneo/pictures.ts)
+
+Resized copies of files already listed above, so a phone does not download a
+desktop picture. A photo named x.webp may have x-800.webp and x-1200.webp beside
+it (800 and 1200 px wide): aerial-super-resolution card and real-compare,
+awards/with-trophy, fpv-drone/build, injaz award, dosely-booth and lumiscan-team,
+oreyeon/patrol-takeoff, space-apps/hackathon-hall, talks/devfest-title, and
+public/images/vneo/portrait-sage.
+
+- cnrs-l/relief/sm/000-031.webp (720 px wide) and chronos/glove/sm/000-031.avif
+  (640 px wide): the same 32 angles as the folders above them.
+- public/images/vneo/dots.webp: one still frame of the site's own moving dot
+  pattern (src/components/v2/home/sign-off.tsx), shown on phones.
+
+THE FIRST SCREEN (2026-12-22, public/images/vneo/mist/)
+
+Made from two of Rami's own photographs, of him under Lebanon's cedars
+(vneo/rami-cedars-1.webp and -2.webp), joined inside the trunk they share.
+Only the edge of the cut-out is retouched by hand: the short hairs at the
+hairline, and the lens and rim of his glasses, which the trees behind hid.
+
+- near-wide-*: the near trunk, its boughs and Rami, with the background taken
+  away.
+- far.avif, far.webp: the forest behind.
+- halo-wide.webp: a blurred copy of the near layer's outline,
+  filled with the fog's colour.
+- cedar-tall.avif, cedar-tall.webp: the same trunk and the same Rami, moved
+  closer together, for a phone.
+- ../rami-kronbi-share.jpg: the picture shown when the site is shared. The same
+  forest without him, his signature (images/home/sig.png, traced) and his name;
+  drawn by docs/design-ideas/tools/share-card.
+- docs/design-ideas/code/first-screens/*/img: pictures of first screens that were
+  not picked, made from the same two photographs and the same signature.
+
+THE HIGHLIGHTED SENTENCE (2026-12-22, public/images/vneo/say/)
+
+- arm.mp4, arm.webp: landmine/arm.mp4.
+- road.mp4, road.webp: road-speed-audit/a40-speed-overlay.mp4.
+- desk.mp4, desk.webp: github.com/Kronbii/smart-interactive-desk,
+  images/cinematic.mp4.
+- hall.webp: space-apps/hackathon-hall.jpg, its right side.
+- hands.webp: omnisign/omnisign-lsl-arabic-alphabet-dataset.webp, twelve of
+  its hands edge to edge, without the labels.
+- jet.webp: oreyeon/patrol-takeoff.webp.

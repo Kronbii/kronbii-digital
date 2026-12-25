@@ -1,0 +1,26 @@
+/*
+ * Two quieter ways for the sentence with a picture behind each phrase (say.tsx).
+ * The live one, Stroke, is in src/components/vneo/say.css; put either of these in
+ * place of its .vn-say-phrase background.
+ */
+
+/* Focus: nothing but the ink changes. The phrase that is on stays in --ink, the rest is --ink3. */
+[data-vneo] .vn-say-phrase {
+  background: none;
+  transition: color 0.45s ease;
+}
+
+/* Line: a hairline under every phrase, the site's colour drawn over the one shown. */
+[data-vneo] .vn-say .vn-say-phrase {
+  --line: linear-gradient(var(--hair2), var(--hair2));
+  --lit: linear-gradient(var(--sage), var(--sage));
+  background:
+    var(--lit) 0 96% / 0% 2px no-repeat,
+    var(--line) 0 96% / 100% 1px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-vneo] .vn-say .vn-say-phrase[data-on] {
+  background-size:
+    100% 2px,
+    100% 1px;
+}

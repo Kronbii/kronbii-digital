@@ -1,0 +1,177 @@
+/*
+ * The two looks, both olive (Rami's pick, 2026-12-23).
+ *
+ * Every value is worked out in OKLCH from one hue, 112: the greys carry a trace
+ * of it and the accent carries it whole, as light in the dark as it is deep in
+ * the light. Light is a grey you can look at for an hour: the page sits at about
+ * 90 % lightness, cards are a step lighter than it, wells a step darker, and
+ * nothing is white. Photographs, footage and the drawn scenes keep a dark plate
+ * under them.
+ *
+ * --sage is the accent; it kept its name from the green it replaced. The fringe
+ * is olive taken apart: leaf green on one side of it (--fr-g) and amber on the
+ * other (--fr-m), which come back together as olive.
+ */
+:root {
+  --page: #191914;
+  /* corners, between a pill and a box: every picture's and card's radius is drawn at
+     this share of its old size, and everything you press has the second */
+  --round: 0.6;
+  --go-r: 12px;
+  /* how far the fringe parts as something comes into focus (1 is as it was; lens.tsx has its own gain) */
+  --fr-k: 0.35;
+}
+:root [data-v7] {
+  --bg: #191914;
+  --bg-rgb: 25, 25, 20;
+  --surface: #22221e;
+  --raised: #2e2e29;
+  --sunk: #12120e;
+  --ground: #22221e;
+  --ground-rgb: 34, 34, 30;
+  --ink: #f0f0ec;
+  --ink-rgb: 240, 240, 236;
+  --ink2: rgba(240, 240, 236, 0.74);
+  --ink3: rgba(240, 240, 236, 0.54);
+  --hair: rgba(240, 240, 236, 0.13);
+  --hair2: rgba(240, 240, 236, 0.25);
+  --sage: #cbcf97;
+  --sage-rgb: 203, 207, 151;
+  --sage2: #dee3b5;
+  --accent2-rgb: 222, 227, 181;
+  --sage-ink: #16170f;
+  --fr-g: 148, 226, 130;
+  --fr-m: 243, 174, 95;
+  /* what a resting photograph is multiplied by, the plate behind the portrait, and how far its own green turns */
+  --duo: #dee3b2;
+  --plate: #cbcf97;
+  --plate-turn: hue-rotate(-22deg) saturate(1.1);
+}
+
+/* ---------- light ---------- */
+:root[data-theme='light'] {
+  --page: #e0e0d7;
+}
+:root[data-theme='light']:has([data-v7]),
+:root[data-theme='light']:has([data-v7]) body {
+  color-scheme: light;
+}
+:root[data-theme='light'] [data-v7] {
+  --bg: #e0e0d7;
+  --bg-rgb: 224, 224, 215;
+  --surface: #eaebe1;
+  --raised: #f3f4ea;
+  --sunk: #d4d4cb;
+  --ground: #eaebe1;
+  --ground-rgb: 234, 235, 225;
+  --ink: #20201b;
+  --ink-rgb: 32, 32, 27;
+  --ink2: rgba(32, 32, 27, 0.8);
+  --ink3: rgba(32, 32, 27, 0.68);
+  --hair: rgba(32, 32, 27, 0.16);
+  --hair2: rgba(32, 32, 27, 0.3);
+  --sage: #54571d;
+  --sage-rgb: 84, 87, 29;
+  --sage2: #3e410c;
+  --accent2-rgb: 62, 65, 12;
+  --sage-ink: #f3f4ea;
+  --fr-g: 79, 140, 55;
+  --fr-m: 191, 113, 24;
+}
+/* ---------- what stays dark in the light: footage, scenes, and what is drawn on them ---------- */
+:root[data-theme='light']
+  [data-v7]
+  :is(
+    .v7-frame,
+    .v6-frame,
+    .vn-dark,
+    .vn-lens,
+    .vn-lens-pick,
+    .vn-turn-hint,
+    .vn-scene-tag,
+    .vn-gal-stage,
+    .vn-gal-arrow,
+    .vn-gal-thumbs,
+    .vn-theater
+  ) {
+  --bg: #191914;
+  --bg-rgb: 25, 25, 20;
+  --surface: #22221e;
+  --raised: #2e2e29;
+  --sunk: #12120e;
+  --ground: #22221e;
+  --ground-rgb: 34, 34, 30;
+  --ink: #f0f0ec;
+  --ink-rgb: 240, 240, 236;
+  --ink2: rgba(240, 240, 236, 0.74);
+  --ink3: rgba(240, 240, 236, 0.54);
+  --hair: rgba(240, 240, 236, 0.13);
+  --hair2: rgba(240, 240, 236, 0.25);
+  --sage: #cbcf97;
+  --sage-rgb: 203, 207, 151;
+  --sage2: #dee3b5;
+  --accent2-rgb: 222, 227, 181;
+  --sage-ink: #16170f;
+  --fr-g: 148, 226, 130;
+  --fr-m: 243, 174, 95;
+  color: var(--ink);
+}
+
+/* ---------- the toggle ---------- */
+[data-vneo] .vn-theme {
+  position: relative;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-vneo] .vn-theme :is(.vn-theme-sun, .vn-theme-moon) {
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.2s;
+}
+/* it shows what a press gives: the sun in the dark, the moon in the light */
+[data-vneo] .vn-theme-moon,
+:root[data-theme='light'] [data-vneo] .vn-theme-sun {
+  opacity: 0;
+  transform: rotate(-50deg) scale(0.6);
+}
+:root[data-theme='light'] [data-vneo] .vn-theme-moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* the new look opens out of the button */
+:root[data-flip]::view-transition-old(root) {
+  animation: none;
+}
+:root[data-flip]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: vn-flip 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes vn-flip {
+  from {
+    clip-path: inset(
+      var(--flip-y) calc(100% - var(--flip-x)) calc(100% - var(--flip-y))
+        var(--flip-x)
+    );
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .vn-theme * {
+    transition: none;
+  }
+}
+
+/* ---------- the page's own scrollbar, where there is a mouse ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html:has([data-v7]) {
+    scrollbar-width: thin;
+    scrollbar-color: #81854f transparent;
+  }
+}

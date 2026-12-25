@@ -1,28 +1,30 @@
 'use client'
 
-import { gsap } from 'gsap'
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
-import { B } from '@/components/v7/tempo'
-import { vneo } from '@/content/vneo/site'
+import { VN } from '@/content/vneo/chrome'
+import type { vneo } from '@/content/vneo/site'
 
+import { still, whenSeen } from './arrive'
 import { LensImage } from './lens'
 import { SlateMark } from './slate'
 
 /*
  * What I build (v3's), as one sentence a visitor reads in a breath; each
  * phrase lights up while you point at it (on a touch screen, while it
- * passes the middle of the screen). The work itself is the next
- * section down. Beside it, my portrait, seen through the page's lens, with
+ * passes the middle of the screen), and opens the projects it names.
+ * Beside it, my portrait, seen through the page's lens, with
  * the ID lock closing on it once, on first sight.
  */
 export function Build({
+  copy: c,
   photo = 'portrait',
 }: {
+  copy: typeof vneo.build
   /** which picture of me stands beside the sentence: the studio portrait, or under the cedars */
   photo?: 'portrait' | 'field'
-} = {}) {
-  const c = vneo.build
+}) {
   const pic = photo === 'field' ? c.field : c.portrait
   const plate = useRef<HTMLDivElement>(null)
   const sentence = useRef<HTMLParagraphElement>(null)
@@ -62,39 +64,45 @@ export function Build({
     }
   }, [])
 
+  // the ID lock closes on it, once
   useEffect(() => {
-    const el = plate.current
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ paused: true })
-      el.querySelectorAll('.vn-plock i').forEach((b, i) => {
-        tl.fromTo(
-          b,
-          { opacity: 0, x: [-40, 40, -40, 40][i], y: [-30, -30, 30, 30][i] },
-          { opacity: 1, x: 0, y: 0, duration: 0.8 * B, ease: 'power3.out' },
-          0.6 * B + i * 0.04
-        )
-      })
-      tl.fromTo(
-        '.vn-ptag',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.06, ease: 'none', repeat: 4, yoyo: true },
-        0.7 * B
-      )
-      tl.progress(0)
-      const io = new IntersectionObserver(
-        ([e]) => {
-          if (e.intersectionRatio >= 0.4) {
-            io.disconnect()
-            tl.play(0)
-          }
-        },
-        { threshold: [0, 0.4] }
-      )
-      io.observe(el)
-      return () => io.disconnect()
-    }, el)
-    return () => ctx.revert()
+    const el = plate.current!
+    if (still()) return
+    const parts = Array.from(
+      el.querySelectorAll<HTMLElement>('.vn-plock i, .vn-ptag')
+    )
+    const show = () => parts.forEach((p) => p.style.removeProperty('opacity'))
+    parts.forEach((p) => (p.style.opacity = '0'))
+    const stop = whenSeen(
+      el,
+      () => {
+        show()
+        parts.forEach((p, i) => {
+          const at = [
+            [-40, -30],
+            [40, -30],
+            [-40, 30],
+            [40, 30],
+          ][i]
+          p.animate(
+            at
+              ? { opacity: [0, 1], translate: [`${at[0]}px ${at[1]}px`, '0 0'] }
+              : { opacity: [0, 1, 0, 1] },
+            {
+              delay: at ? 200 + i * 40 : 300,
+              duration: at ? 500 : 240,
+              easing: at ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'steps(1, end)',
+              fill: 'backwards',
+            }
+          )
+        })
+      },
+      '-30%'
+    )
+    return () => {
+      stop()
+      show()
+    }
   }, [])
 
   return (
@@ -102,14 +110,24 @@ export function Build({
       <SlateMark no={2} label={c.title} />
       <div className="vn-build-top">
         <div className="vn-build-text">
-          <h2 id="build-h" className="v7-vh">
+          <h2 id="build-h" className="v7-vh" suppressHydrationWarning>
             {c.title}
           </h2>
-          <p ref={sentence} className="vn-build-sentence" data-lens="0.5">
+          <p
+            ref={sentence}
+            className="vn-build-sentence"
+            data-lens="0.5"
+            suppressHydrationWarning
+          >
             {c.lead}{' '}
             {c.groups.map((g) => (
               <span key={g.id}>
-                <span className="vn-phrase">{g.phrase}</span>
+                <Link
+                  className="vn-phrase"
+                  href={`${VN}/projects?field=${g.id}`}
+                >
+                  {g.phrase}
+                </Link>
                 {g.joiner}{' '}
               </span>
             ))}
@@ -123,7 +141,6 @@ export function Build({
               alt={pic.alt}
               position="50% 100%"
               className="vn-portrait-img"
-              weight={photo === 'field' ? 0.4 : undefined}
             />
             <span className="vn-plock" aria-hidden="true">
               <i />

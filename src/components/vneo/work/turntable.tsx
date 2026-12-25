@@ -1,99 +1,127 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+import { turner, type TurnMessage } from './turn-draw'
 import { useRun } from './use-run'
 
 /*
  * A turntable: an object rendered from 32 angles, turned by the visitor. A
  * mouse moving across it turns it with the pointer; a finger drags it round;
- * left alone it turns slowly by itself while it is shown and on screen.
+ * left alone it turns slowly by itself while it is on screen.
  *
- * The angles are drawn on a canvas, and only once each is decoded: swapping
- * an <img>'s source flashes blank whenever the next frame isn't decoded yet,
- * which made the turn stutter now and then. Until every angle is ready the
- * first one shows as a plain image and nothing turns. With reduced motion it
- * holds still (the pointer and a finger still turn it).
+ * The angles are drawn on a canvas (turn-draw.ts), away from the page's own
+ * thread, so scrolling past it costs nothing: decoding them here took a weak
+ * phone from 59 frames a second to about 30 (2026-12-22). Until every angle has
+ * arrived the first one shows as a plain image and nothing turns. With reduced
+ * motion it holds still (the pointer and a finger still turn it).
  */
 
 export function Turntable({
   base,
+  small,
   count,
   ext,
   alt,
   hint,
 }: {
   base: string
+  /** the same frames, small, for a phone */
+  small?: string
   count: number
   ext: string
   alt: string
   hint: string
 }) {
   const root = useRef<HTMLDivElement>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const seen = useRef(false)
   const { on, still } = useRun(root, '200px')
-  const src = (i: number) => `${base}${String(i).padStart(3, '0')}${ext}`
+  const name = (i: number) => `${String(i).padStart(3, '0')}${ext}`
+  const show = useRef<((n: number) => void) | null>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (!on || seen.current) return
+    seen.current = true
+    setNear(true)
+  }, [on])
 
+  // the canvas and its worker, made when it is first near the screen and kept
   useEffect(() => {
     const el = root.current
-    const cv = canvas.current
-    if (!el || !cv || !on) return
-    const ctx = cv.getContext('2d')
-    if (!ctx) return
+    if (!el || !near) return
+    // a phone takes the small frames, and draws them a little under its own density
+    const phone = !!small && matchMedia('(max-width: 640px)').matches
+    const urls = Array.from(
+      { length: count },
+      (_, i) => new URL((phone ? small : base) + name(i), location.href).href
+    )
+    const size = () => {
+      const dpr = Math.min(phone ? 1.5 : 2, devicePixelRatio || 1)
+      return {
+        w: Math.round(el.clientWidth * dpr) || 1,
+        h: Math.round(el.clientHeight * dpr) || 1,
+      }
+    }
+    const cv = document.createElement('canvas')
+    cv.setAttribute('aria-hidden', 'true')
+    el.querySelector('img')!.after(cv)
+    const ready = () => {
+      show.current?.(0)
+      el.setAttribute('data-ready', '')
+    }
+    let resize: (s: { w: number; h: number }) => void
+    let stop: () => void
+    if ('transferControlToOffscreen' in cv && typeof Worker !== 'undefined') {
+      const w = new Worker(new URL('./turn-worker.ts', import.meta.url), {
+        type: 'module',
+      })
+      const send = (m: TurnMessage, t: Transferable[] = []) =>
+        w.postMessage(m, t)
+      w.onmessage = ready
+      const off = cv.transferControlToOffscreen()
+      send({ canvas: off, urls, ...size() }, [off])
+      show.current = (n) => send({ show: n })
+      resize = (s) => send(s)
+      stop = () => w.terminate()
+    } else {
+      Object.assign(cv, { width: size().w, height: size().h })
+      const t = turner(cv, urls, ready)
+      show.current = (n) => t.show(n)
+      resize = (s) => t.size(s.w, s.h)
+      stop = () => t.stop()
+    }
+    let last = size()
+    const ro = new ResizeObserver(() => {
+      const s = size()
+      if (s.w === last.w && s.h === last.h) return
+      last = s
+      resize(s)
+    })
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      stop()
+      show.current = null
+      cv.remove()
+      el.removeAttribute('data-ready')
+    }
+    // name is derived from ext
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [near, base, small, count, ext])
+
+  // turning it: by hand, or slowly by itself while it is on screen
+  const at = useRef(0)
+  useEffect(() => {
+    const el = root.current
+    if (!el || !on) return
     const frame = el.closest('.vn-gal-slide')
     const shown = () => !frame || frame.hasAttribute('data-on')
-
-    let alive = true
-    let ready = false
-    let at = 0
-    let drawn = -1
-    const imgs: HTMLImageElement[] = []
-
-    const fit = () => {
-      const b = el.getBoundingClientRect()
-      const dpr = Math.min(2, devicePixelRatio || 1)
-      cv.width = Math.round(b.width * dpr)
-      cv.height = Math.round(b.height * dpr)
-      drawn = -1
-      if (ready) draw(at)
-    }
-    const draw = (n: number) => {
-      const im = imgs[n]
-      if (!im || !im.naturalWidth || n === drawn) return
-      const s = Math.min(
-        cv.width / im.naturalWidth,
-        cv.height / im.naturalHeight
-      )
-      const w = im.naturalWidth * s
-      const h = im.naturalHeight * s
-      ctx.clearRect(0, 0, cv.width, cv.height)
-      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h)
-      drawn = n
-    }
     const set = (i: number) => {
-      at = ((Math.round(i) % count) + count) % count
-      if (ready) draw(at)
+      const n = ((Math.round(i) % count) + count) % count
+      if (n === at.current) return
+      at.current = n
+      show.current?.(n)
     }
-
-    // load and decode every angle, then show the canvas in place of the still
-    Promise.all(
-      Array.from({ length: count }, (_, i) => {
-        const im = new Image()
-        im.decoding = 'async'
-        im.src = src(i)
-        imgs[i] = im
-        return im.decode().catch(() => undefined)
-      })
-    ).then(() => {
-      if (!alive) return
-      ready = true
-      fit()
-      el.setAttribute('data-ready', '')
-    })
-
-    const ro = new ResizeObserver(fit)
-    ro.observe(el)
-
     let held = 0
     let drag: { x: number; at: number } | null = null
     const move = (e: PointerEvent) => {
@@ -108,7 +136,7 @@ export function Turntable({
     }
     const down = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') return
-      drag = { x: e.clientX, at }
+      drag = { x: e.clientX, at: at.current }
     }
     const up = (e: PointerEvent) => {
       // a drag here turns the object; it is not a swipe to the next picture
@@ -120,41 +148,41 @@ export function Turntable({
     el.addEventListener('pointerup', up)
     el.addEventListener('pointercancel', up)
 
-    let raf = 0
-    let last = performance.now()
-    let acc = 0
-    const tick = (now: number) => {
-      const dt = now - last
-      last = now
-      if (ready && !still && shown() && now > held && !drag) {
-        acc += dt
-        // one angle every 110 ms: a full turn in about 3.5 seconds
-        if (acc > 110) {
-          acc %= 110
-          set(at + 1)
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
+    // one angle every 110 ms: a full turn in about 3.5 seconds
+    const turn = still
+      ? 0
+      : window.setInterval(() => {
+          if (
+            !drag &&
+            performance.now() > held &&
+            shown() &&
+            el.hasAttribute('data-ready')
+          )
+            set(at.current + 1)
+        }, 110)
     return () => {
-      alive = false
-      cancelAnimationFrame(raf)
-      ro.disconnect()
+      clearInterval(turn)
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
     }
-    // src is derived from base/ext/count
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, still, base, count, ext])
+  }, [on, still, count])
 
   return (
     <div ref={root} className="vn-turn" role="img" aria-label={alt}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src(0)} alt="" decoding="async" draggable={false} />
-      <canvas ref={canvas} aria-hidden="true" />
+      <img
+        srcSet={
+          small ? `${small}${name(0)} 720w, ${base}${name(0)} 1200w` : undefined
+        }
+        sizes="(max-width: 640px) 66vw, 60vw"
+        src={base + name(0)}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
       <span className="vn-scene-tag vn-turn-hint" aria-hidden="true">
         <svg viewBox="0 0 16 16">
           <path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M12 2v3H9M4 14v-3h3" />

@@ -21,13 +21,8 @@ import { shotAlt } from '@/content/v6/reel'
 import { buildChapters, buildGroups, type Chapter } from '@/content/v7/home'
 import { siteConfig } from '@/lib/site'
 
-/** Vneo is the site: its pages live at the root. */
-export const VN = ''
-/** The home page, as a link target. */
-export const HOME = '/'
+import { HOME, VN, writingHref } from './chrome'
 
-/** Writing opens inside Vneo, with a way back. */
-export const writingHref = (slug: string) => `${VN}/writing/${slug}`
 const intoVneo = (href: string) =>
   href.startsWith('/writing/') ? `${VN}${href}` : href
 
@@ -520,11 +515,14 @@ export const vneo = {
       'Rami Kronbi is a robotics, computer vision and embedded systems engineer in Beirut, Lebanon. Robots, drones and real-time vision: projects, write-ups and contact.',
   },
   hero: {
-    id: 'ID lock · engineer',
     first: 'Rami',
     last: 'Kronbi',
     sub: 'Robotics, vision & embedded systems engineer',
-    /** under the title: the one fact the at-a-glance row held that nothing else on the page says */
+    /** the one way on; the top bar has the rest */
+    go: { label: 'See my work', href: '#experience' },
+
+    // off the first screen since 2026-12-22 (too much on it): only the shelved heroes use these
+    id: 'ID lock · engineer',
     cred: {
       text: 'Valedictorian in mechatronics engineering, RHU 2025, with a 4.0/4.0',
       href: 'https://www.rhu.edu.lb/media-room/news/rhu-commencement-2025-a-tribute-to-legacy-learning-and-new-beginnings',
@@ -594,9 +592,9 @@ export const vneo = {
     all: { label: 'All writing', href: `${VN}/writing` },
   },
   build,
-  /** After the selected projects: sense, decide, act, once around each of three machines, in its own footage. */
+  /** Off the site since 2026-12-22 (machines.tsx, kept): sense, decide, act, once around each of three machines, in its own footage. */
   laps: {
-    no: 6,
+    no: 7,
     label: 'The loop',
     title: 'Three machines, one loop.',
     hot: 'loop',
@@ -611,7 +609,7 @@ export const vneo = {
   },
   /** The robot pack, the closing shot before the quad; it now opens the robotics and perception hub. */
   pack: {
-    accent: '#b7d3a8',
+    accent: '#cbcf97',
     replay: 'Play again',
     words: ['Sense', 'Decide', 'Act'],
     note: 'Illustration · 36 × Unitree Go2, simulated on a circuit board',
@@ -633,41 +631,5 @@ export const vneo = {
   signOff: v2Home.signOff,
 }
 
-export const vneoChrome = {
-  brand: 'Rami Kronbi',
-  skip: 'Skip to content',
-  nav: [
-    { label: 'Experience', href: `${HOME}#experience` },
-    { label: 'Community', href: `${HOME}#community` },
-    { label: 'Projects', href: `${VN}/projects` },
-    { label: 'Writing', href: `${VN}/writing` },
-    { label: 'About', href: `${VN}/about` },
-    { label: 'Contact', href: `${HOME}#sign-off` },
-  ],
-  /** The burger that holds the nav on a phone. */
-  menu: { open: 'Menu', close: 'Close the menu' },
-  /** The music toggle in the top bar (sound.tsx). */
-  sound: {
-    on: 'Play the music',
-    off: 'Stop the music',
-    /** The caption that slides out beside the bars: once when the music starts, and on hover or focus. */
-    started: {
-      touch: 'Sound on · tap to mute',
-      mouse: 'Sound on · click to mute',
-    },
-    stopped: 'Sound off',
-    mute: 'Mute',
-    play: 'Play music',
-  },
-  footer: {
-    links: [
-      { label: 'Projects', href: '/projects' },
-      { label: 'Writing', href: '/writing' },
-      { label: 'Topics', href: '/topics' },
-      { label: 'About', href: '/about' },
-    ],
-    copyright: `© 2026 ${siteConfig.name} · ${siteConfig.location}`,
-  },
-}
-
+export { HOME, VN, vneoChrome, writingHref } from './chrome'
 export { works, workHref }

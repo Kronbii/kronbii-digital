@@ -5,8 +5,12 @@ A library of interface ideas built for ramikronbi.com, kept so they can be reuse
 Each idea says what it is, why it works, how it is put together, how it moves, what it does on a phone and under reduced motion, what it is built with, where its code lives, what else it could be used for, and what to watch out for.
 
 - **House style** — the rules every idea follows
+- **Kept for later** — finished designs that were not picked, with their code, ready for the next thing that needs one
 - **Experience section, five takes** (November 2026) — v1 strips, v2 radar, v3 index, v4 passes, v5 departures; v3 is the live one, the other four are kept for other sections
-- **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 is the hero
+- **Buttons, a light look, colour and cursor** (December 2026) — ten buttons on one set of markup, soft middle corners, a light look that does not blind, a softer dark and six measured colours; Olive and Kashida are live
+- **The first screen, new takes** (December 2026) — his Arabic signature in the fog behind a cedar (**Cedar**, live), Written, Carved, Mist, Glass, Archer and Spelled; and the sentence with a picture behind each phrase (**Stroke**, live), with Focus, Line and the Marker
+- **The picture people see when the site is shared** (December 2026) — the first screen without anybody in it, drawn by a script
+- **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 was the hero until Cedar
 - **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live
 - **Controls: a project's colour and icon** (December 2026) — twelve swatches and a searchable icon grid, opened from the thing it changes
 - **A quieter tasks page** (December 2026) — Cockpit's tick, view tabs, cursor and motion: a soft-square tick that carries status and priority, plain-word tabs with a sliding underline, a quieter lock-on, and motion that moves only transform and opacity
@@ -19,24 +23,53 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 
 ---
 
+## Kept for later
+
+Rami, 2026-12-24: "for all the other ones, don't disregard them. Keep them in the backlog when we need a design for another thing later." So everything here is finished work that lost to something else, with its code in [`code/`](code/). Look here first when a new page, app, slide or poster needs a design, and suggest one by name.
+
+![Written, Glass, Mist and Carved, as they were on the site](img/first-screen/kept.webp)
+
+| Idea                                            | What it is                                                                        | Would suit                                                                              | Code                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Written**                                     | his signature alone, signing itself once                                          | an intro or loading moment, the end card of a video, a CV or slide cover, a certificate | [`first-screens/written`](code/first-screens/written/)                |
+| **Glass**                                       | his emblem in real glass, bending large letters under it                          | a talk's title slide, a launch page, an app's splash screen                             | [`first-screens/glass`](code/first-screens/glass/)                    |
+| **Mist**                                        | big Latin letters standing in fog between trees, with him in front                | a page about one person or one product, a poster                                        | [`first-screens/mist`](code/first-screens/mist/)                      |
+| **Carved**                                      | strokes cut into the page, lit by the mouse                                       | an awards page, a big number, a "thank you" page                                        | [`first-screens/carved`](code/first-screens/carved/)                  |
+| **Archer**                                      | Arabic letters with a bowstring that can be pulled and sings                      | a game, an easter egg, a divider that plays                                             | [`first-screens/archer`](code/first-screens/archer/)                  |
+| **Spelled**                                     | each letter of a name is a window onto something                                  | a team page, an index of chapters, a year in review                                     | [`first-screens/spelled`](code/first-screens/spelled/)                |
+| **Broad pen**                                   | رامي written by a script with a broad reed pen, and a heavy version of it carved  | any other Arabic word that has to look written                                          | [`first-screens/broad-pen`](code/first-screens/broad-pen/)            |
+| **Cedars, open**                                | the photograph alone, fading into the page beside a name                          | a calm opening for an article or an event                                               | [`first-screens/cedars-open`](code/first-screens/cedars-open/)        |
+| **Focus**, **Line**                             | one phrase in full ink while the rest steps back; or a hairline under each phrase | services, a table of contents, long sentences full of links                             | [`sentence/ways.css`](code/sentence/ways.css)                         |
+| **Marker and pen**                              | a highlighter that marks phrases in reading order and lies down beside them       | a tutorial, a lesson, first-use hints (too loud for the site)                           | [`sentence/marker`](code/sentence/marker/)                            |
+| **Cell, Bird, Beak, Focus** and five more       | buttons on the same markup as the live one                                        | a tool or an app that needs its own voice                                               | [`buttons/`](code/buttons/), [`button-shapes.css`](button-shapes.css) |
+| **Graphite**, Sage, Cedar, Lichen, Sage on grey | five more colours at the same lightness and contrast as Olive, dark and light     | any app that needs a colour of its own                                                  | [`colours/`](code/colours/)                                           |
+| **Lock-on cursor**                              | brackets that frame what can be clicked, with a tag that names it                 | a technical demo, a computer vision page                                                | [`cursor-lock-on/`](code/cursor-lock-on/)                             |
+| **The bar**                                     | the strip at the foot of the page that switches between options on the real site  | any time there is something to choose                                                   | [`try-bar/`](code/try-bar/)                                           |
+
+Older ones are further down, each with its picture: the experience section (strips, radar, passes, departures board), the eight November first screens, the 44 profile headers and Cockpit's cursors.
+
+**To bring one back:** copy its folder into `src/components/vneo/`, fix the imports at the top (`../arrive`, `../go` and `../emblem` are still there; `HeroCopy` was `Pick<typeof vneo.hero, 'first' | 'last' | 'sub' | 'go'>`), and put anything from its `img/` in `public/images/vneo/`. Two borrow from the live site: Carved lights `signature-strokes.ts` (called `rami.ts` then), and Mist shares its far trees, its fog and its wide picture with `public/images/vneo/mist/`. Nothing in `code/` is built into the site.
+
+---
+
 ## House style
 
 These hold for every idea below. Change the paradigm, the layout and the interaction freely; keep these.
 
-**Identity.** Sage on near-black, carried by chromatic aberration (green out, magenta in), Rami's favourite natural phenomenon. The aberration is the signature: headings fringe through the page lens, things come into focus out of a green/magenta fringe, a fast pointer disperses into the two colours.
+**Identity.** Olive on a warm near-black (or on a warm light grey), carried by chromatic aberration, Rami's favourite natural phenomenon. Since 2026-12-23 the fringe goes with the colour (his ask): it is olive taken apart, leaf green on one side of it and amber on the other, not green and magenta. The aberration is the signature: headings fringe through the page lens, things come into focus out of the fringe, a fast pointer disperses into the two colours.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg` | `#0b0d0c` | page |
-| `--surface` / `--raised` / `--sunk` | `#121614` / `#191e1b` / `#070908` | panels, raised controls, wells |
-| `--ink`, `--ink2`, `--ink3` | `#eef1ec` at 100 / 74 / 52 % | text, secondary, tertiary |
-| `--hair`, `--hair2` | ink at 12 / 22 % | rules and outlines |
-| `--sage`, `--sage2`, `--sage-ink` | `#b7d3a8`, `#d0e6c4`, `#10180d` | the brand, its light tint, text on sage |
-| `--fr-g`, `--fr-m` | `166, 230, 143` / `224, 143, 208` (rgb) | the green and magenta fringe |
+| Token                             | Value                                                                       | Use                                                      |
+| --------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `--bg`                            | `#191914` / `#e0e0d7`                                                       | page, dark / light                                       |
+| `--surface`, `--raised`, `--sunk` | `#22221e`, `#2e2e29`, `#12120e` / `#eaebe1`, `#f3f4ea`, `#d4d4cb`           | cards, raised controls, wells                            |
+| `--ink`, `--ink2`, `--ink3`       | `#f0f0ec` at 100 / 74 / 54 %, `#20201b` at 100 / 80 / 68 %                  | text, secondary, tertiary                                |
+| `--hair`, `--hair2`               | ink at 13 / 25 %, 16 / 30 %                                                 | rules and outlines                                       |
+| `--sage`, `--sage2`, `--sage-ink` | `#cbcf97`, `#dee3b5`, `#16170f` / `#54571d`, `#3e410c`, `#f3f4ea`           | the accent (it kept its old name), its hover, text on it |
+| `--fr-g`, `--fr-m`                | `148, 226, 130` and `243, 174, 95` / `79, 140, 55` and `191, 113, 24` (rgb) | the fringe: leaf green and amber                         |
 
-Light theme (apps): brand `#4d6b40` on `#f4f4ef`. Tokens live in `src/components/v7/v7.css`; palettes in `src/content/v3/palettes.ts`.
+All of it comes from one hue in OKLCH (112; fringe at 140 and 68), in `src/components/vneo/theme.css`. Before olive the site was sage (`#b7d3a8` on `#0b0d0c`, fringe `166, 230, 143` and `224, 143, 208`), which Rami's apps still use.
 
-**Type.** Bricolage Grotesque for display and interface (it has an optical-size axis: big type tightens), Newsreader italic for one human word in a title and for annotations (a pencil note, a caption), Spline Sans Mono for data (dates, callsigns, readouts). A section title sets its one human word in the serif: "Selected *projects*.", "Flight *log*."
+**Type.** Bricolage Grotesque for display and interface (it has an optical-size axis: big type tightens), Newsreader italic for one human word in a title and for annotations (a pencil note, a caption), Spline Sans Mono for data (dates, callsigns, readouts). A section title sets its one human word in the serif: "Selected _projects_.", "Flight _log_."
 
 **Tempo.** 96 BPM: one beat is 0.625 s, one bar 2.5 s (`src/components/v7/tempo.ts`). Calm, under 128 BPM. Motion is a focus pull: out of blur and fringe, into a sharp image (`focusIn`). One orchestrated moment when a section first comes into view, then only motion that answers the visitor (opening, selecting, dragging). No pinned or sticky scroll sections: Rami dislikes being held by the page. The site is a normal scrolling page; play and spectacle live inside it, never instead of it.
 
@@ -45,13 +78,14 @@ Light theme (apps): brand `#4d6b40` on `#f4f4ef`. Tokens live in `src/components
 **Floor.** Keyboard reachable with visible focus; screen-reader labels for anything graphic (graphics that repeat text can be `aria-hidden`); `prefers-reduced-motion` gets the finished state; perfect at 390 px and 1440 px with no horizontal page overflow; touch gets its own behaviour (no hover-only information).
 
 **Shared parts to reuse**, all in `src/components/vneo/` unless noted:
+
 - `slate.tsx` — the section opener: "SC 03 Experience", a rule that draws across, the title rising word by word.
 - `cursor.tsx` — the lock-on cursor: brackets frame anything actionable and a tag names the action; set `data-lock="Flip"` on an element to name it yourself.
 - `lens.tsx` — the page as one lens: display type and images fringe by distance from the pointer; opt in with `data-lens`.
 - `src/components/v7/tempo.ts` — `B` (one beat), `focusIn`, `focusOut`, and the `fx` class that fringes text through `--ca`.
 - `src/components/v7/optic.tsx` — real chromatic aberration for photographs, without SVG filters.
 
-**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`. The tick, view tabs, cursor and motion rules for an app are under *A quieter tasks page*. Grounds, project colours and contrast for an app are under *Colours for an app*: no near-black, cards lighter than the page in both themes.
+**Apps are plainer.** In a tool someone uses daily, being easy to understand beats the site's flourishes: plain section names, few controls, a search box and one or two dropdowns per list. The identity (mark, fringe, lens on headings, pill buttons, serif empty states, lock-on cursor) goes on top of a simple layout. Reference: `~/repos/research-leads-dashboard`. The tick, view tabs, cursor and motion rules for an app are under _A quieter tasks page_. Grounds, project colours and contrast for an app are under _Colours for an app_: no near-black, cards lighter than the page in both themes.
 
 ---
 
@@ -59,11 +93,12 @@ Light theme (apps): brand `#4d6b40` on `#f4f4ef`. Tokens live in `src/components
 
 Built 2026-11-20 for the home page's experience section, from one data set: every role as a record with a callsign, organization, role, dates, a one-line note, more detail, collaborators, and the projects and writing it led to (`src/content/vneo/experience.ts`, resolved in `experience-board.ts`). The same data drives all five, so they can be swapped and combined.
 
-The home page renders v3 (`src/app/(site)/page.tsx`). The other four stay in the code, unused, with the same props; to see one, render it in v3's place in development. The development switch that compared them in place (`?exp=` and a corner toolbar) was removed when v3 shipped; the pattern is under *Ways of working*.
+The home page renders v3 (`src/app/(site)/page.tsx`). The other four stay in the code, unused, with the same props; to see one, render it in v3's place in development. The development switch that compared them in place (`?exp=` and a corner toolbar) was removed when v3 shipped; the pattern is under _Ways of working_.
 
-**Where they stand (2026-11-27).** Rami picked **v3 (index)** for the experience section, after a shortlist of v2 and v3. **v1, v2, v4 and v5** are in the backlog: not for experience, but kept, code and all, for another section where they fit better (each says where under *Status*).
+**Where they stand (2026-11-27).** Rami picked **v3 (index)** for the experience section, after a shortlist of v2 and v3. **v1, v2, v4 and v5** are in the backlog: not for experience, but kept, code and all, for another section where they fit better (each says where under _Status_).
 
 All five share three rules worth keeping for any "experience" or "timeline" section:
+
 1. **Where I work now comes first and largest**, readable without any interaction.
 2. **Community work is not experience.** Mentoring, organizing and talks get one quiet line pointing to the community section (roles marked `side: true`).
 3. **Nothing is deleted.** A role taken off the board keeps its record (`keep: false`).
@@ -180,7 +215,7 @@ All five share three rules worth keeping for any "experience" or "timeline" sect
 
 ![v5, split-flap departures board](img/experience-v5-departures.webp)
 
-**The idea.** A terminal's split-flap departures board. Time (start year), flight (callsign), destination (organization), role and status. Current roles read "AIRBORNE" in lit Sage; past ones "LANDED 2026". The section title becomes "*Departures.*"
+**The idea.** A terminal's split-flap departures board. Time (start year), flight (callsign), destination (organization), role and status. Current roles read "AIRBORNE" in lit Sage; past ones "LANDED 2026". The section title becomes "_Departures._"
 
 **Why it works.** Instantly recognisable, mechanical and satisfying, and still a table underneath, so it reads fast. The status column does the job of "where I work now" in one word.
 
@@ -208,13 +243,13 @@ All five share three rules worth keeping for any "experience" or "timeline" sect
 
 Rami's experience had outgrown a junior's layout (a short list of employers, then a big grid of projects). The home page now runs **Where I work → In the community → Things I build**, with the space moved from the projects to the other two. Code: `src/components/vneo/experience-work.tsx` (+ `.css`), `work/gallery.tsx`, `work/lens.tsx`, `work/scenes.css`, `community.tsx` (+ `community.css`).
 
-**A chapter per current job.** A strip at the top names all three at a glance and jumps to each (house rule 1 still holds: readable without interaction). Each chapter: the name large, coming into focus letter by letter once; dates, role, a serif lede in his words, short mono tags for what the work is, *Work from here* cards (a project page or just a line), and a gallery beside it, alternating sides down the page. The older roles stay v3's index, split into *Co-founded* and *Before*.
+**A chapter per current job.** A strip at the top names all three at a glance and jumps to each (house rule 1 still holds: readable without interaction). Each chapter: the name large, coming into focus letter by letter once; dates, role, a serif lede in his words, short mono tags for what the work is, _Work from here_ cards (a project page or just a line), and a gallery beside it, alternating sides down the page. The older roles stay v3's index, split into _Co-founded_ and _Before_.
 
 **The gallery.** One large frame at a time (16:10, 4:3 on a phone) with a caption and credit, and a filmstrip in the Sage duotone, the shown frame in colour. Each picture comes into focus through v7's Optic (a real green/magenta split of its channels), then drifts slowly closer while shown. It steps on by itself every three bars while on screen, the active thumb's bar filling; hovering or focusing holds it, and picking a frame, an arrow, a key or a swipe hands it to the visitor for good. A frame can be custom: CNRS-L's first frame is the **lens**, a real 50 cm satellite picture in duotone with a fringed lens that shows the same ground through his model, sharp and in colour, over a survey grid and a true 10 m scale bar. Pictures go in as `review` until confirmed (dev only, tagged "review").
 
 **Rejected: drawn scenes.** The first take gave each job an animated illustration (a runway under a scanning camera for Oreyeon, a napkin sketch growing into a product with founder and engineer cursors for Chronos). Rami: real photographs reflect his work; no drawn or generated imagery in this section. The drawings were deleted, not benched.
 
-**Rules from this round.** Never say what tools or hardware Oreyeon uses (no Jetson, YOLO, model or sensor names) anywhere on the site; Oreyeon appears only at the level it publishes. Community figures only repeat facts the entries already state, and never pair facts the sources don't pair (which INJAZ team won which award is not stated, so it isn't said).
+**Rules from this round.** Never say what tools or hardware Oreyeon uses (no board, model or sensor names) anywhere on the site; Oreyeon appears only at the level it publishes. Community figures only repeat facts the entries already state, and never pair facts the sources don't pair (which INJAZ team won which award is not stated, so it isn't said).
 
 ### Round two: one job at a time (2026-12-19, same day)
 
@@ -233,7 +268,7 @@ Rami on the chapters: "too cluttered… too much text… it needs to be flowy, t
 
 Rami on round two: liked the decluttering, wanted more of it; disliked switching by hand (the chapters were better because they walk you through all of them) and the reel; wanted "a bold statement in each that shows what I do… without a lot of words", the company name kept as text with the logo elsewhere, and "the more that can speak louder, the better".
 
-**Statements** (`experience-statements.tsx`, the default; Switcher, Reel and Chapters stay dev-only in the corner switch): the three jobs read in turn by scrolling, about 2.7 screens. Each is the number and name small, the role and year in grey, one large statement of the impact with its human word in the sage serif ("Safer *runways*, in real time." / "Building for the Lebanese *government*." / "Ideas into *products*, made in Lebanon."), one short line, the logo apart as a quiet mark that opens the organization's site, and one large picture beside it, changing sides each time. No tags, captions, filmstrips or links lists. Each statement rises out of a mask once as it comes into view and its picture comes into focus. The roles before are one line. About 25 words a job.
+**Statements** (`experience-statements.tsx`, the default; Switcher, Reel and Chapters stay dev-only in the corner switch): the three jobs read in turn by scrolling, about 2.7 screens. Each is the number and name small, the role and year in grey, one large statement of the impact with its human word in the sage serif ("Safer _runways_, in real time." / "Building for the Lebanese _government_." / "Ideas into _products_, made in Lebanon."), one short line, the logo apart as a quiet mark that opens the organization's site, and one large picture beside it, changing sides each time. No tags, captions, filmstrips or links lists. Each statement rises out of a mask once as it comes into view and its picture comes into focus. The roles before are one line. About 25 words a job.
 
 Pictures: Oreyeon's patrol truck under a taking-off airliner; CNRS-L's lens over Beirut (a quiet lens: no grid, scale bar or picker); Chronos's Ishara glove turning. Content rule from this round: CNRS-L is described by its impact (projects for the Lebanese government, its infrastructure, used across the Arab region), not by a named project.
 
@@ -253,9 +288,163 @@ Rami: right direction; too much free space once the names grew, logos looked lik
 - **Lebanon in 3D, turned by the visitor.** His fire-forecast dashboard has a real WebGL relief view; it was captured headless from 32 angles (32.7 px of drag each at 0.006 rad/px is one full turn), its flat background keyed out to transparency, cropped to the turn, and played as a turntable (`work/turntable.tsx`, canvas). It replaced the tilted screenshot (`tilt.tsx` deleted). CNRS-L's cycle is now just two frames: the 3D forecast and the lens over Beirut.
 - **Chronos title:** "Founding Engineer, Programs & Incubation" (he runs the programmes, incubates projects, coordinates, and leads the technical work; Chronos lists him in its founding team).
 
+### Round six: pictures first (2026-12-22, picked)
+
+![Before and after](img/pictures-first/before-after.jpg)
+
+The statements stayed; their boxes went. Every job is a scene as wide as the screen, and each of the four is composed differently, so going down the page feels like walking from place to place instead of reading rows.
+
+- **Photo scene** (Oreyeon): the photograph runs off the right edge and fades into the page under the words, with two crossed masks (`--fade-x`, `--fade-y`, `mask-composite: intersect`).
+- **Object scene** (CNRS-L, Chronos): a turntable object stands on the page itself, on a faint sage glow, no plate behind it.
+- **Trio** (INJAZ): the award and the two teams side by side, each with its caption.
+- **An aside**: a second piece from the same job, small in the scene's corner, opening its project.
+
+The same idea carries the community (the Space Apps hall from the left edge, its figures beside it, then a talk and three plain lines) and the awards (the place each one took set large, every line opening the work that won it, the trophy photo fading out under them).
+
+Under 1021 px a scene stacks: name, picture edge to edge, then the words. Code: `places.tsx`, `rooms.tsx`, `awards.tsx`. **Watch out for:** small sage type over a photograph is unreadable, so a date goes on its own line under the role.
+
+## Project cards: one line, never cut (2026-12-22, picked)
+
+A card is a picture, a name and a line written to be read whole at any width; clamping is not allowed, so the copy does the work. A project with no honest picture shows the fact itself, set large ("3 fixes, merged by the maintainers"), never its title again. Pictures rest in a bright sage duotone and return to their own colours when pointed at, focused, or crossing the middle of a phone's screen; one lead card is in colour and moving from the start. On a phone the cards become rows, picture beside words: no carousel, so nothing is hidden. Code: `build-card.tsx`, `builds.tsx`, `project-list.tsx`, copy in `src/content/vneo/builds.ts`. **Also good for:** any list of things with uneven pictures.
+
+## Buttons, a light look, colour and cursor (2026-12-22, picked: Olive, and later Kashida)
+
+![The live site beside the new one, dark and light, on a desktop and a phone, and the six buttons](img/controls-light/before-after.webp)
+
+Rami no longer likes the round pills, the lock-on cursor, the near-black page, or the fringe at full strength. He tried everything below on the real page and picked **Cell**, 12 px corners, the arrow cursor, the lighter fringe (35 %), the softer dark and the 88 % light look. The colour came down to **Olive** and **Graphite**, and he picked Olive on 2026-12-23; Kashida took Cell's place the same day. The others are in [`code/buttons`](code/buttons/) and [`code/colours`](code/colours/).
+
+**Corners.** Pills are too round and 3 px is too square ("nahh too square"). 12 px on a 46 px button is the middle, and every card and picture is drawn at 60 % of its old rounding. Two tokens in `theme.css` carry it: `--go-r` and `--round`.
+
+**Six buttons on one set of markup** (`go.tsx`, `go.css`; the five he passed on are in [button-shapes.css](button-shapes.css)):
+
+- **Cell** (picked): the arrow sits in a tile of its own, which opens across the button on hover. On a phone a long label takes a second line, and the tile grows with it.
+- **Soft**: a quiet filled tile and a plain arrow.
+- **Leaf**: two open corners, two closed.
+- **Tint**: glass that fills when pointed at.
+- **Key**: a slight edge underneath, pressed in on click.
+- **Line**: words and an underline.
+
+The words say what happens next ("See my work", "Visit Chronos"), never the name of a section.
+
+**A light look that is not blinding** (`theme.css`): a sage grey page at 88 % lightness, cards a step lighter, wells a step darker, nothing white. Sage turns deep (`#3f5c33`) so it still reads as text. Footage and drawn scenes keep their dark plate. The photo on the first screen fades into whichever page is on. The switch is in the bar and is remembered.
+
+**A softer dark**: `#161a17` with cards at `#1e2420`, so edges show.
+
+**Six colours worked out in OKLCH** (worked out in [`palettes.ts`](code/colours/palettes.ts)): Sage, Sage on grey, Cedar, Olive, Lichen, Graphite. Each has the same lightness and contrast, so only the colour changes.
+
+![The same section in the six colours, dark and light](img/controls-light/six-colours.webp)
+
+**First screen**: a name, one line, one button, a photograph. Everything else it used to say is said again further down.
+
+**Watch out for:** a tone that passes on the dark page can fail on the light one, so check contrast in both looks and in every colour.
+
+## The first screen, seven new takes (2026-12-22 to 24, Cedar picked)
+
+Rami: "By home page, I just meant the landing page itself. All other sections stay the same." Each take is one idea with three things to read: his name, what he does, one button. After seeing them Rami kept Mist and Glass (2026-12-23), then asked for his signature very large, and picked **Cedar** (2026-12-24). Cedar's code is `src/components/vneo/hero.tsx`, `hero.css` and `signature.tsx`; everyone else's is in [`code/first-screens`](code/first-screens/).
+
+![Cedar on the site: dark, light, and on a phone](img/first-screen/cedar.webp)
+
+![The four takes, dark in Olive and light in Graphite](img/first-screen/four.webp)
+
+![The same on a phone](img/first-screen/four-phone.webp)
+
+### Mist
+
+![Mist after the recut, dark and light](img/first-screen/mist-recut.webp)
+
+His two photographs under Lebanon's cedars, joined into one forest inside the trunk they share, with fog in the page's own colour between the trees. The name stands in the fog: the trunk is the space between its two words, the boughs pass in front of the letters, and he looks up at it. A mouse moves the layers by their depth. No WebGL and about 130 KB in all, less than the single photograph it replaces.
+
+**How:** four layers in one length unit, so nothing slips at any size: far trees at 17 to 20 % over the fog; the name; a blurred copy of the near layer's outline, filled with the fog's colour on a tiny canvas, so the letters sink into it where something passes in front; the near trunk, boughs and Rami as an AVIF with alpha. Because the fog is the page's colour, it works in light and dark, in any accent. **Also suits:** any portrait or product with a clean outline and a big word. **Watch for:** each layer needs its own fade at the edges, or a straight line shows where its box ends; draw the fades into the pictures, because as CSS masks they took it from 59 frames a second to 42. The first cut-out was made by a dark-or-light threshold and Rami saw it at once ("poor cutout of the tree and me"): straight trunk, chopped boughs, soft elbows. What works is tracing: his outline by hand on an enlarged view with the shadows lifted, the trunk and ten boughs as widths along a line, each edge then moved to where the photograph goes from dark to light; needles kept as ink that fades with distance from the bough; colour along every rim taken from just inside it. A head needs its own pass ("my hair and glasses, my head needs a better cutout"): the first trace gave him a smooth helmet and only the arm of his glasses. Read the outline at 8 to 16 times (brow, socket, cheek and beard each have their own line); grow short hairs out of the edge, 1 to 2 pixels, a little uneven, instead of blurring it; put back what the background hid, here the lens seen from behind with its thin rim; and even out the green and purple blocks that compression leaves in dark hair.
+
+![Him, close up, on the light page and the dark one](img/first-screen/mist-head.webp)
+
+### My signature, very large, three ways (2026-12-23, Cedar picked)
+
+![Written and Cedar, on a laptop and a phone; Carved in the light](img/first-screen/arabic.webp)
+
+Rami on Archer: "I like that it is written in Arabic. I just don't like how it's implemented. I like the big, very big Arabic word." Then: "make the Arabic word exactly like my signature. It is the most nicest way you can write my name ever", and he meant the brush signature that was already on the contact card (`public/images/home/sig.png`). So the word is that signature, and nothing is hung on it: no bird, no string, no line telling anyone to pull.
+
+- **Written** ([`code/first-screens/written`](code/first-screens/written/)): the signature alone, signing itself once as the page opens. **How:** each of its four strokes is traced as its own outline, so the thick and thin and the pointed ends are the brush's own. It is uncovered by a mask: a wide line drawn along the way the pen went, with `pathLength="1"` and one dash. CSS alone, 2.4 KB. **Also suits:** any signature, logo or lettering that has to look written. **Watch for:** the brush's rough edge is lovely at 100 pixels and looks like bad pixels at 1,300, so even it a little before it goes large.
+- **Cedar** (picked, live: `hero.tsx`, `hero.css`, `signature.tsx`): Mist, with the signature in the fog. The trunk and the boughs cross only its long strokes; the م and the ا stand in the gaps between the branches. On a phone it goes above the boughs. **Also suits:** any photograph with something upright in front. **Watch for:** place it by its smallest part, not its middle, and check a sideways phone and a very wide screen, where it slid under the menu.
+- **Carved** ([`code/first-screens/carved`](code/first-screens/carved/)): the same strokes cut into the page in a V, lit by the mouse. **How:** one 26 KB picture says for each point which way its nearest edge faces and how deep the cut is; a dozen lines of shader do the light, and a frame is drawn only while it moves. **Also suits:** any logo or numeral, a trophy page. **Watch for:** take the wall's direction from the edge evened a long way along it, or the brush shows as ripples; the weakest of the three on a phone, where the cut is only a few pixels wide.
+
+Benched before these: رامي drawn by script with a broad pen, with the trunk standing in for its ا, and a heavy Noto Kufi version of Carved. Handsome, but anyone's.
+
+### Archer (benched)
+
+Rami is Arabic for archer. رامي is written across the whole screen, and the stroke that Arabic lets a writer stretch between two letters is a bowstring with his emblem on it. Move across it and it comes along; pull it far enough and it lets go, sings, and sends the bird off, which glides back and lands. It draws itself once by itself.
+
+**How:** SVG. The string's shape is the sum of the first twelve ways a real string held at both ends can move, each with its own pitch and decay, so it starts as a triangle and settles as a curve. The fringe's two colours part by how far it is bent. Nothing runs at rest. **Also suits:** a divider, a progress line, any Arabic wordmark. **Watch for:** letters must be outlines from one font, with the stroke's thickness matched to theirs.
+
+### Glass
+
+The name, and his emblem as a piece of glass gliding over it. What is under it is bent, and its edges split into the fringe's two colours: the chromatic aberration he likes, done by an optic. It follows the mouse and never turns over.
+
+**How:** a small WebGL canvas only as large as the bird, moved with it (60 frames a second on a laptop's built-in graphics). The shape is the emblem blown up like a balloon held at its edges (Poisson's equation, 110 passes, a few milliseconds), which makes it round everywhere; a plain distance to the edge gave a hard ridge that looked like chrome. Twelve samples of the letters, each bent a little more than the last; where the first ones see a letter and the last do not, the edge is amber, and the other way round it is green (the difference drives a mix, so any two colours work). **Also suits:** a logo on any page with large type. **Watch for:** keep it off small text.
+
+### Spelled (benched)
+
+RAMI over KRONBI, as large as the screen allows, both rows the same width. Each letter is the first letter of something he has done: Rover, Autonomous race car, Mentoring, Ishara; Keeping runways safe, Rotor loss, OmniSign, NASA Space Apps, BEMO, IMU dashboard. One letter at a time is a window onto the thing itself, with one line under the name; point at a letter to open it, click to go there. On a phone the picture is also shown whole under the name.
+
+**How:** the letter's outline as a CSS mask over an image or a film, one film playing at a time. **Also suits:** a team page, a chapter index. **Watch for:** films on black leave a hole in the word, so those are drawn over a tone with `mix-blend-mode: screen`.
+
+### Rejected: four formats for the whole page
+
+Plates (picture right, words left), Index (one list with a window beside it), Years (his life by year) and Case (cut-out objects in a fitted case). Rami: "the current ones are horrible, to be honest"; he had only meant the first screen. Taken out of the code.
+
+![The four rejected formats](img/home-formats/homes.webp)
+
+**The lesson:** when he says "home page" or "landing page" he means the first screen. Neat is not the same as nice: these measured well and had no idea in them.
+
+### The four buttons (Kashida, picked 2026-12-23)
+
+![Each button at rest and pointed at](img/home-formats/buttons.webp)
+
+- **Bird**: the arrow is his emblem. It turns to where the link goes, and pointed at, it flies out of the button and back in from behind. Straight down it reads as a plant, so down is a dive at 48°.
+- **Kashida**: Arabic stretches a stroke to fill a line. A tapering stroke runs from the word to the bird; pointed at, word and bird draw apart and the stroke stretches between them. The width never changes. **Live** in `src/components/vneo/go.css`. **Watch for:** the parts sit without a gap, so anything between the word and the stroke (a count) needs its own margin.
+- **Beak**: no arrow; the button's own end is drawn with the emblem's curve, and reaches forward when pointed at. A mask of a rectangle and one small SVG.
+- **Focus**: the edge is split into green and magenta, and comes together when pointed at.
+
+### The sentence with a picture behind each phrase, on the home page and on About (Stroke, picked 2026-12-24)
+
+![Stroke on the home page, dark and light](img/first-screen/stroke.webp)
+
+![Focus, Line and Stroke on About, in the light](img/first-screen/sentence.webp)
+
+Rami on the Marker with its pen: "It's not elegant. It ruined the website. I want something that is elegant. I'm subtler than this." Nearly every line was a block of colour, and a drawing of a highlighter lay on the words. All of it is gone: no blocks, no pen, no note, no slideshow on arrival, and the sentence is one step smaller and lighter.
+
+- **Focus** ([`ways.css`](code/sentence/ways.css)): the sentence is there whole; a second after it is seen the rest steps back and the phrase whose picture is up stays in full ink. Point at another and that one comes forward. The one bright phrase beside its own picture is the hint. **How:** two colours of ink and one 0.45 s fade; nothing is drawn. The quiet ink is `--ink3`, which still passes 4.5:1. **Also suits:** a list of services, a table of contents, any long sentence that has to hold several links. **Watch for:** one phrase must always be lit; all of them dim reads as unfinished.
+- **Line** ([`ways.css`](code/sentence/ways.css)): a hairline under every phrase, the site's colour drawn over the one shown. The clearest about being links, but on About, where nearly every word is in a phrase, it looks like ruled paper.
+- **Stroke** (picked, live: `src/components/vneo/say.tsx`, `say.css`): Focus, and under the one bright phrase the marker at a third of the letters' height. He turned down the full marker and kept this: the idea was right, the amount was wrong.
+
+**The lesson:** when a phrase fills most of a sentence, mark what is chosen, never everything that could be. And no drawn props on words.
+
+### Earlier: the highlighted sentence (Marker, benched)
+
+![The pen at rest, marking, and pointed at](img/first-screen/pen.webp)
+
+![The Marker on the home page and on About](img/first-screen/marker.webp)
+
+The old one was dim until pointed at, so it read as unfinished links, and nothing showed what a phrase stood for. Now the words are at full strength and each phrase has one picture of the work itself.
+
+- **The pen** (2026-12-23, dropped the same day): nothing said the phrases could be pointed at. A small highlighter does the marking, uses its last stroke on a short note in the space below ("Point at a phrase, or click it"; "Tap a phrase to open it" on a phone) and lies down beside it. Point at a phrase and it comes back, marks it, and goes home, so it never lies over words being read. The tip's path is read once from the phrase's own line boxes and handed to the browser as one animation on the same curve as the CSS stroke. **Also suits:** any first-use hint: let the thing itself demonstrate, then leave a note where it stops.
+- **Marker** (picked, then dropped 2026-12-23): a highlighter goes over the phrases in reading order, once, with each one's picture beside it; the marks stay, and the picture stays on the last phrase marked or pointed at. Never his face. One background gradient on an inline element, `box-decoration-break: slice`, so the stroke runs on across line breaks. On a phone the phrase nearest the reader's eye is the one shown.
+- **Spotlight** (not picked): one phrase at a time as a solid block, with the work it stands for named underneath.
+- **Backdrop** (not picked): the photograph fills the band behind the sentence and changes with the phrase.
+
+Tried and dropped: strips of the photograph as the highlight itself. Untidy, and hard to read over several lines.
+
+## The picture people see when the site is shared (2026-12-24)
+
+![The share picture](img/first-screen/share-card.webp)
+
+Rami: "update the preview image of my website. Don't put my image in it." It is the first screen without anybody in it: the signature in the fog behind the cedar, his name and what he does, large enough to read at the 360 px a chat app gives it. **How:** [`tools/share-card/card.js`](tools/share-card/card.js) lays it over the running site, so its colours, type and signature are the page's own, and photographs it at twice the size; [`finish.py`](tools/share-card/finish.py) halves it and adds a trace of grain, because a slow dark gradient shows steps in a JPEG. **Also suits:** a card for each article or project, by changing the words. **Watch for:** give a new picture a new file name, or apps go on showing the one they remember.
+
+---
+
 ## The first screen, eight takes
 
-Built 2026-11-27. Rami felt the hero (his name beside a 3D drone) made him look like one niche: "I'm more than a niche, I am Rami". All of them keep his name as the headline, in the same type, with the title, the valedictorian line, the three buttons and "Beirut · Lebanon". They differ in what stands beside the name. Rami compared them in place with a development-only switch (`?hero=…` and a corner toolbar, deleted once he picked). **v6, "Cedars, open", is the hero** (`src/components/vneo/hero.tsx`). The others stay in the code, unused: `hero-v2.tsx` … `hero-v8.tsx`, and the drone as `hero-drone.tsx`.
+Built 2026-11-27. Rami felt the hero (his name beside a 3D drone) made him look like one niche: "I'm more than a niche, I am Rami". All of them keep his name as the headline, in the same type, with the title, the valedictorian line, the three buttons and "Beirut · Lebanon". They differ in what stands beside the name. Rami compared them in place with a development-only switch (`?hero=…` and a corner toolbar, deleted once he picked). **v6, "Cedars, open", was the hero** until Cedar took its place on 2026-12-24; it is in [`code/first-screens/cedars-open`](code/first-screens/cedars-open/). The others stay in the code, unused: `hero-v2.tsx` … `hero-v8.tsx`, and the drone as `hero-drone.tsx`.
 
 New photographs: two of Rami from behind under Lebanon's cedars, with a tan backpack carrying a Lebanese flag patch and a "DRONE PILOT" patch (`public/images/vneo/rami-cedars-1.webp`, `-2.webp`, and `-sm` versions for phones). They were converted from the iPhone's HEIC with the location metadata stripped (`convert … -strip`).
 
@@ -329,7 +518,7 @@ Rami liked v2 (cedars, his favourite) and v5 (specimen), and dropped v3 and v4 (
 
 ![v6, the cedars opening up the whole hero](img/hero-v6-desktop.webp)
 
-**The idea.** No frame: the cedars open up the whole hero. The photograph bleeds in from the right and fades into the page toward the name; he stands whole at the lower right with the ID lock on him, and the name sits over the shade of the big trunk. The photo arrives with one slow "breath", like a camera finding focus: the canopy sharpens first, then him. **Phone:** the cedars fill the screen behind the name, with the lock and the patch callouts on him. It is the strongest of the set on a phone. **Code.** `src/components/vneo/hero.tsx`, `hero.css` (the hero since 2026-11-27).
+**The idea.** No frame: the cedars open up the whole hero. The photograph bleeds in from the right and fades into the page toward the name; he stands whole at the lower right with the ID lock on him, and the name sits over the shade of the big trunk. The photo arrives with one slow "breath", like a camera finding focus: the canopy sharpens first, then him. **Phone:** the cedars fill the screen behind the name, with the lock and the patch callouts on him. It is the strongest of the set on a phone. **Code.** [`code/first-screens/cedars-open`](code/first-screens/cedars-open/) (the hero from 2026-11-27 to 2026-12-24).
 
 <img src="img/hero-v6-phone.webp" alt="v6 on a phone" width="260">
 
@@ -361,7 +550,7 @@ Rami liked v2 (cedars, his favourite) and v5 (specimen), and dropped v3 and v4 (
 
 Built 2026-12-09 for the profile README at github.com/Kronbii (repository `Kronbii/Kronbii`, cloned at `~/repos/Kronbii`). Rami wanted the README shorter and still, with no animation, and something new, elegant and less cluttered in place of the ASCII portrait card. Every option is a 985-wide SVG card in Sage light and dark, with the same words: "EMBEDDED ROBOTICS · VISION", his name in Newsreader italic, "I build for society.", and "Oreyeon · CNRS-L · Chronos". The name is set as outlines (fontTools, with the font's own kerning), so GitHub shows it exactly as drawn. Only the picture beside or around the name changes. Each image below is light on the left, dark on the right.
 
-**Live: the emblem island** (round 6, A), drawn by `island.py` in the README repo with a phone version. **Nothing else was thrown away.** The scripts that draw every option are in `tools/readme-headers/` (see *Rebuilding* below), and the old ASCII card is still generated daily by the README's workflow, so it can come back with one README block.
+**Live: the emblem island** (round 6, A), drawn by `island.py` in the README repo with a phone version. **Nothing else was thrown away.** The scripts that draw every option are in `tools/readme-headers/` (see _Rebuilding_ below), and the old ASCII card is still generated daily by the README's workflow, so it can come back with one README block.
 
 **What Rami said, in short.** He loved the portraits at first, then asked for no more variations with his photo. Arbitrary choices get questioned: "why emphasis on K?", "why a lens? why not something more relevant?". Every motif should come from his own work. Too-literal national symbols are out: the cedar felt like "omg I'm Lebanese". The contour map he called "amazing … I might choose it even if it's not relevant", and the emblem constellation "the nicest of all". The live header combines the two.
 
@@ -372,7 +561,7 @@ Built 2026-12-09 for the profile README at github.com/Kronbii (repository `Kronb
 - **Photo banner**: the 16:9 portrait as a strip, name on the green. ![r1-photo-banner](img/readme-header-r1-photo-banner.webp)
 - **Plain text**: a markdown heading and text links (no image; `v4_page.py`, `text_header`).
 
-Code: `readme_v4.py` (`header_portrait`, `header_plate`, `header_banner`). The same round settled the sections: *Where I work* as one row per place with two lines under it (live, `parts.py` `work_svg`), with the older full cards kept as `work_card_svg`; *What I build* as natural-colour photo cards (live, `cards.py`), with a Sage-duotone version (`readme_v4.py`, `build_card(…, 'duo')`) and a plain list.
+Code: `readme_v4.py` (`header_portrait`, `header_plate`, `header_banner`). The same round settled the sections: _Where I work_ as one row per place with two lines under it (live, `parts.py` `work_svg`), with the older full cards kept as `work_card_svg`; _What I build_ as natural-colour photo cards (live, `cards.py`), with a Sage-duotone version (`readme_v4.py`, `build_card(…, 'duo')`) and a plain list.
 
 ### Round 2 · Portraits, and the first type-only ideas
 
@@ -432,7 +621,7 @@ His profile is cut out of `public/images/vneo/portrait-sage.webp` by saturation 
 - **Arm kinematics** (the landmine rover's arm) ![r5-arm-kinematics](img/readme-header-r5-arm-kinematics.webp)
 - **LiDAR scan** (the rover's SLAM) ![r5-lidar-scan](img/readme-header-r5-lidar-scan.webp)
 - **Survey flight** over the contours ![r5-survey-flight](img/readme-header-r5-survey-flight.webp)
-- **Rover route**: A* across the hill, around the steep ground. ![r5-rover-route](img/readme-header-r5-rover-route.webp)
+- **Rover route**: A\* across the hill, around the steep ground. ![r5-rover-route](img/readme-header-r5-rover-route.webp)
 - **Project constellation**: eight public projects as stars. ![r5-project-constellation](img/readme-header-r5-project-constellation.webp)
 - **Orion**: real J2000 positions, M42 in the sword, for the star tracker. ![r5-orion](img/readme-header-r5-orion.webp)
 - **GNSS sky plot** (illustrative satellites) ![r5-gnss-skyplot](img/readme-header-r5-gnss-skyplot.webp)
@@ -476,6 +665,7 @@ Built 2026-12-15 for Cockpit, after Rami asked for the "ability to customize col
 **Also good for.** A calendar's or a label's colour, a folder or a notebook, a saved search, a person's avatar colour, a dashboard's widgets.
 
 **Watch out for.**
+
 - Keep the palette small and the system's own: free colour pickers give clashing tiles that ignore light and dark.
 - A sidebar row that can be dragged and right-clicked: let the drag sensor take the left button only, and leave touch long-presses to the drag.
 - Opened from inside a modal dialog (the phone's sidebar drawer), a popover rendered outside it is inert: open it from the page instead, or render it inside the dialog.
@@ -496,10 +686,11 @@ Built 2026-12-16 for Cockpit, after Rami asked for smoother motion and more poli
 ![four takes on the tick, one over the other on the same five tasks: Now (circles, in-progress pills, red flags), A (soft squares, pills and flags kept), B (soft squares, a red edge for high priority, no flag), C (lighter circles with a faint tick)](img/status-tick-options.webp)
 
 **What was explored.**
-- *Now*: a circle, half filled for in progress, beside an IN PROGRESS pill, a red flag for high priority, and a red stripe on board cards.
-- *A · Soft square*: a square with soft corners. In progress is a smaller filled square inside it; under the pointer a faint tick shows what a click will do. The pills and the flag stay.
-- *B · Soft square with a red edge*: A, plus a red edge for high priority, so the flag goes. **Chosen.**
-- *C · Lighter circle with a faint tick*: the circle kept, thinner, with a faint tick always showing.
+
+- _Now_: a circle, half filled for in progress, beside an IN PROGRESS pill, a red flag for high priority, and a red stripe on board cards.
+- _A · Soft square_: a square with soft corners. In progress is a smaller filled square inside it; under the pointer a faint tick shows what a click will do. The pills and the flag stay.
+- _B · Soft square with a red edge_: A, plus a red edge for high priority, so the flag goes. **Chosen.**
+- _C · Lighter circle with a faint tick_: the circle kept, thinner, with a faint tick always showing.
 
 ![A and B in the dark theme](img/status-tick-options-dark.webp)
 
@@ -518,6 +709,7 @@ Built 2026-12-16 for Cockpit, after Rami asked for smoother motion and more poli
 **Also good for.** Any checklist where a status pill sits next to a checkbox: a reading list (to read, reading, read), a packing list, a test plan, a recipe's steps, a job-application tracker.
 
 **Watch out for.**
+
 - Colour alone can't carry priority: keep it in words too, in the tooltip and in the task's panel.
 - Paint the mark in the accent's text colour, not a fixed dark tick, or it disappears on dark project colours.
 - A real checkbox that borrows the class name ("Also put it on my calendar") must stay the platform's own: `appearance: auto` and `accent-color`.
@@ -527,9 +719,10 @@ Built 2026-12-16 for Cockpit, after Rami asked for smoother motion and more poli
 ![three takes on the tasks header: Now (uppercase LIST, BOARD, TABLE, CALENDAR in an outlined pill track, Display and Category pills), 1 (plain words on a hairline, the chosen one underlined, Display as an icon), 2 (a grey track with the chosen view as a white tab)](img/view-tabs-options.webp)
 
 **What was explored.**
-- *Now*: LIST, BOARD, TABLE, CALENDAR in uppercase mono with icons, inside an outlined pill track, the chosen one in a tinted pill; then Display and + Category as outlined pills, and an add bar always showing its category, Due and Add.
-- *1 · Quiet*: plain words, the chosen one in ink with an underline, all standing on one hairline. Display becomes an icon, New category moves into the ⋯ menu, and the add bar is a calm filled field whose category, date and Add appear once you start typing. **Chosen.**
-- *2 · Soft switch*: a grey track with the chosen view as a white tab, icons kept, Display in words.
+
+- _Now_: LIST, BOARD, TABLE, CALENDAR in uppercase mono with icons, inside an outlined pill track, the chosen one in a tinted pill; then Display and + Category as outlined pills, and an add bar always showing its category, Due and Add.
+- _1 · Quiet_: plain words, the chosen one in ink with an underline, all standing on one hairline. Display becomes an icon, New category moves into the ⋯ menu, and the add bar is a calm filled field whose category, date and Add appear once you start typing. **Chosen.**
+- _2 · Soft switch_: a grey track with the chosen view as a white tab, icons kept, Display in words.
 
 Rami couldn't choose between 1 and 2 ("idk which looks nicer"), so the quiet tabs went in.
 
@@ -546,6 +739,7 @@ Rami couldn't choose between 1 and 2 ("idk which looks nicer"), so the quiet tab
 **Also good for.** Any view switcher (list, board, calendar), a profile's sections, a settings page, a dashboard's time range. The soft switch (2) suits a compact choice of two or three inside a toolbar or a form (light or dark, monthly or yearly), and lives on as the `.seg` pill with the same glide.
 
 **Watch out for.**
+
 - Never leave a transform on a view's container: it becomes the frame for any `position: fixed` element inside it. Cockpit draws a dragged task fixed, so the view fades in with opacity only.
 - Keep the choice in one place, the aria state: the glide reads it, so the underline, the keyboard and screen readers always agree.
 - `.tabs` needs `position: relative` and `isolation: isolate`, so the glide (z-index −1) sits under the words but not under the page.
@@ -553,11 +747,13 @@ Rami couldn't choose between 1 and 2 ("idk which looks nicer"), so the quiet tab
 ### The cursor: a quieter lock-on
 
 **What was explored.**
-- *A quieter lock-on*: the site's lock-on cursor without its noise. **Chosen.**
-- *A soft dot that grows*, as on an iPad: a round highlight that swells to cover the button under it and shrinks back to a dot.
-- *The system cursor by default*, with the lock-on as a setting.
+
+- _A quieter lock-on_: the site's lock-on cursor without its noise. **Chosen.**
+- _A soft dot that grows_, as on an iPad: a round highlight that swells to cover the button under it and shrinks back to a dot.
+- _The system cursor by default_, with the lock-on as a setting.
 
 **What changed from the site's cursor.**
+
 - No generic tags. The site's cursor names every action (Open, Press, Toggle, Show); here a tag appears only when it says something a hover can't: External, Download, Email, or a name set with `data-lock`.
 - Only compact things are framed: buttons, pills, links. Anything wider than 360 px or taller than 96 px (a task row, a card) has its own hover and is left alone. This is decided once per target, not on every move.
 - The brackets take the colour of what they point at, read from the target's `--brand`, so inside a project they are the project's colour.
@@ -573,12 +769,14 @@ As before: the dot sits exactly on the pointer and disperses into green and mage
 **Also good for.** Any desktop app in the house identity. The two alternatives have their own places: the growing dot suits a playful or touch-first interface, and the system cursor suits apps that other people use for long stretches, where a custom cursor would be a surprise.
 
 **Watch out for.**
+
 - `getBoundingClientRect()` inside the animation loop can force a layout every frame: measure in the event handlers instead.
 - A cursor loop that runs while anything is hovered runs most of the day. Stop asking for frames once it settles.
 
 ### Motion rules for an app
 
 **The rules.**
+
 - Only transform and opacity move. The one exception is a category folding, which moves one card's height for a fifth of a second.
 - Nothing loops, nothing waits on a timer, and nothing animates on scroll.
 - Things arrive in 0.2–0.3 s on a strong ease-out, and leave faster (0.16 s).
@@ -589,36 +787,36 @@ As before: the dot sits exactly on the pointer and disperses into green and mage
 
 **Tokens** (`app/styles/tokens.css`):
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | things arriving, answers to a press |
-| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | things moving across the screen |
-| `--ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | panels that slide in |
-| `--press` | `120ms` | the press dip |
-| `--leave` | `160ms` | anything leaving |
-| `--motion` | `1`, or `0` with reduced motion | every distance is multiplied by it |
+| Token           | Value                             | Use                                 |
+| --------------- | --------------------------------- | ----------------------------------- |
+| `--ease-out`    | `cubic-bezier(0.23, 1, 0.32, 1)`  | things arriving, answers to a press |
+| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | things moving across the screen     |
+| `--ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)`  | panels that slide in                |
+| `--press`       | `120ms`                           | the press dip                       |
+| `--leave`       | `160ms`                           | anything leaving                    |
+| `--motion`      | `1`, or `0` with reduced motion   | every distance is multiplied by it  |
 
 The older `--ease` (`cubic-bezier(0.2, 0.8, 0.2, 1)`), `--fast` (180 ms) and `--med` (260 ms) stay for colour and border changes.
 
 **Durations.**
 
-| What | In | Out | How |
-| --- | --- | --- | --- |
-| A page | 240 ms (was 520) | — | fades in, rising 4 px |
-| A view (List, Board, …) | 200 ms | — | fades in, opacity only |
-| The task drawer, wide screens | 320 ms, drawer curve | 160 ms | slides 32 px from the right |
-| A sheet (phones, dialogs) | 300 ms, drawer curve | 160 ms | rises 24 px, sinks 20 px |
-| The phone menu | 300 ms, drawer curve | 160 ms | slides 32 px from the left |
-| Search | 120 ms | 120 ms | fade only: it opens many times a day |
-| Menus, selects, the date picker | 180 ms | 120 ms | grow from their button: scale 0.96 and 4 px |
-| The chosen tab | 280 ms | — | the underline or pill glides |
-| A category folding | 240 ms | 180 ms | its height (grid rows 0fr ↔ 1fr) and a fade |
-| The toast | 260 ms | 160 ms | rises 16 px, sinks 12 px |
-| A calendar month | 260 ms | — | slides 24 px from the side you're going |
-| The tick | 320 ms pop, 260 ms mark, 300 ms line | — | see the tick |
-| The sidebar's words, opening | 200 ms after 60 ms | at once | fade |
-| A press | 120 ms | — | scale 0.96 (home tiles 0.985) |
-| A card under a mouse | 180 ms | — | lifts 2 px |
+| What                            | In                                   | Out     | How                                         |
+| ------------------------------- | ------------------------------------ | ------- | ------------------------------------------- |
+| A page                          | 240 ms (was 520)                     | —       | fades in, rising 4 px                       |
+| A view (List, Board, …)         | 200 ms                               | —       | fades in, opacity only                      |
+| The task drawer, wide screens   | 320 ms, drawer curve                 | 160 ms  | slides 32 px from the right                 |
+| A sheet (phones, dialogs)       | 300 ms, drawer curve                 | 160 ms  | rises 24 px, sinks 20 px                    |
+| The phone menu                  | 300 ms, drawer curve                 | 160 ms  | slides 32 px from the left                  |
+| Search                          | 120 ms                               | 120 ms  | fade only: it opens many times a day        |
+| Menus, selects, the date picker | 180 ms                               | 120 ms  | grow from their button: scale 0.96 and 4 px |
+| The chosen tab                  | 280 ms                               | —       | the underline or pill glides                |
+| A category folding              | 240 ms                               | 180 ms  | its height (grid rows 0fr ↔ 1fr) and a fade |
+| The toast                       | 260 ms                               | 160 ms  | rises 16 px, sinks 12 px                    |
+| A calendar month                | 260 ms                               | —       | slides 24 px from the side you're going     |
+| The tick                        | 320 ms pop, 260 ms mark, 300 ms line | —       | see the tick                                |
+| The sidebar's words, opening    | 200 ms after 60 ms                   | at once | fade                                        |
+| A press                         | 120 ms                               | —       | scale 0.96 (home tiles 0.985)               |
+| A card under a mouse            | 180 ms                               | —       | lifts 2 px                                  |
 
 **Reduced motion.** The old blanket rule (every animation and transition cut to 1 ms) is gone. Every distance is written as `calc(var(--motion) * 8px)`, and `--motion` is 0 under `prefers-reduced-motion`, so things still fade in and out but don't travel. The fold becomes a fade, the tab underline and the sidebar jump, the press dip is off, and spinners turn slowly (2.4 s a turn) instead of stopping.
 
@@ -628,9 +826,10 @@ The older `--ease` (`cubic-bezier(0.2, 0.8, 0.2, 1)`), `--fast` (180 ms) and `--
 
 **Light on the machine.** Measured in headless Chrome on the development build: once things settle, no animations are running and no frames are requested at all; a view switch takes 90–160 ms from click to highlight; the cursor stops asking for frames within about half a second of the pointer stopping.
 
-**Also good for.** Any app used every day: Rami's other tools, admin pages, a web app on a phone. The site keeps its own tempo (the 96 BPM focus pulls under *House style*); these rules are for tools.
+**Also good for.** Any app used every day: Rami's other tools, admin pages, a web app on a phone. The site keeps its own tempo (the 96 BPM focus pulls under _House style_); these rules are for tools.
 
 **Watch out for.**
+
 - A transform left on a container becomes the frame for its `position: fixed` children (see the view tabs).
 - Keyframes from older files are redrawn in `motion.css`, which loads last, so reduced motion keeps their fade and drops their travel.
 - A dialog's own `close` event can arrive after the page has moved on: archiving a task from its drawer has to clear the open task straight away, or Undo reopens the drawer.
@@ -657,17 +856,17 @@ Built 2026-12-16 for Cockpit, after Rami found its dark mode "literally unusable
 
 ![four takes on the same board in dark: Now (near-black), A Charcoal with the clear colours (chosen), B Slate, a faint blue-grey, C Layered, a deeper page with clearly lighter cards](img/colour-pass-dark-options.webp)
 
-- *A · Charcoal*: true neutral greys lifted off black: page #1b1b1b, cards #232323, menus #2e2e2e, sidebar #171717. **Chosen**, with the clear project colours.
-- *B · Slate*: the same lift with a faint cool blue-grey (#1a1d22, #22262c, #2c3138). Calm, but no longer neutral.
-- *C · Layered*: a deeper page (#131313) with clearly lighter cards (#1f1f1f) and menus (#2b2b2b); closest to the old darkness.
+- _A · Charcoal_: true neutral greys lifted off black: page #1b1b1b, cards #232323, menus #2e2e2e, sidebar #171717. **Chosen**, with the clear project colours.
+- _B · Slate_: the same lift with a faint cool blue-grey (#1a1d22, #22262c, #2c3138). Calm, but no longer neutral.
+- _C · Layered_: a deeper page (#131313) with clearly lighter cards (#1f1f1f) and menus (#2b2b2b); closest to the old darkness.
 
 ### Light: three shades of white
 
 ![four takes on the same board in light: Now (white page, grey cards), A Warm paper, B Cool white, C Grey canvas with white cards (chosen)](img/colour-pass-light-options.webp)
 
-- *A · Warm paper*: off-white page #fbfaf8, warm grey cards #f4f2ee, white menus.
-- *B · Cool white*: white page, cool-grey cards #f4f6f9, white menus.
-- *C · Grey canvas*: a neutral grey page #f1f1f1 and sidebar #ebebeb, white cards with a faint shadow, white menus; board columns are grey wells holding white cards. **Chosen.**
+- _A · Warm paper_: off-white page #fbfaf8, warm grey cards #f4f2ee, white menus.
+- _B · Cool white_: white page, cool-grey cards #f4f6f9, white menus.
+- _C · Grey canvas_: a neutral grey page #f1f1f1 and sidebar #ebebeb, white cards with a faint shadow, white menus; board columns are grey wells holding white cards. **Chosen.**
 
 He picked the neutral option in both themes over the tinted ones, keeping the earlier rule that an app's greys are true neutrals (the site's are tinted green, which made other colours hard to place).
 
@@ -683,12 +882,12 @@ He picked the neutral option in both themes over the tinted ones, keeping the ea
 
 `app/styles/tokens.css` holds both themes, plus a copy of light under `prefers-color-scheme` for "match the system" (checked to be identical). Besides page, surface, raised and sunk, five role tokens let one rule serve both themes:
 
-| Token | Dark | Light | Use |
-| --- | --- | --- | --- |
-| `--side` | #171717 | #ebebeb | the sidebar's ground |
-| `--well` / `--well-card` | #232323 / #1b1b1b | #e8e8e8 / #ffffff | a board column and the cards in it |
-| `--card-shadow` | none | a 1–2 px shadow at 5 % | cards resting on the canvas |
-| `--pop-ring` | white at 17 % | the hairline | the ring around menus and lifted things |
+| Token                    | Dark              | Light                  | Use                                     |
+| ------------------------ | ----------------- | ---------------------- | --------------------------------------- |
+| `--side`                 | #171717           | #ebebeb                | the sidebar's ground                    |
+| `--well` / `--well-card` | #232323 / #1b1b1b | #e8e8e8 / #ffffff      | a board column and the cards in it      |
+| `--card-shadow`          | none              | a 1–2 px shadow at 5 % | cards resting on the canvas             |
+| `--pop-ring`             | white at 17 %     | the hairline           | the ring around menus and lifted things |
 
 A project's colour is set on an element with `accentVars(n)` (`lib/project-look.ts`), which gives `--accent`, `--accent-deep` and its rgb. Text in a project's colour always uses `--accent-deep`: tiles, search icons, idea labels, calendar arrows, meeting labels; a filled tile is `--accent-deep` with `--on-accent` text. Inside a project its colour replaces sage as the accent (Cockpit PR #28). The month and week grids are cards too, with their event tints mixed against the card.
 
@@ -701,10 +900,11 @@ A project's colour is set on an element with `accentVars(n)` (`lib/project-look.
 **Also good for.** Any app with user-chosen colours on light and dark grounds: calendars, labels, folders, charts with categories. The checks carry over as they are: measure grounds against each other, not only text against grounds.
 
 **Watch out for.**
+
 - Near-black grounds can't show shadows or small steps between surfaces; lift the page off black and let cards and menus be lighter than it.
 - A colour tuned on white often fails on the grey card it actually sits on: measure text on every ground it appears on.
 - Don't reuse light mode's saturated mid-tones in dark; raise their lightness and lower their saturation, and check that neighbours stay apart.
-- When the page becomes darker than its cards, anything that used the page colour *inside* a card (chips, a board's cards, a calendar grid, an event's ring) needs a second look.
+- When the page becomes darker than its cards, anything that used the page colour _inside_ a card (chips, a board's cards, a calendar grid, an event's ring) needs a second look.
 
 ---
 
@@ -744,6 +944,7 @@ The lock-on is the quieter lock-on above, unchanged apart from its dot: neutral 
 **Also good for.** Halo works in any desktop app in the house identity where buttons have varied shapes: it flatters pills and rounded squares alike. Lock-on suits a site's spectacle better than a daily tool.
 
 **Watch out for.**
+
 - Take the radius from the target, not a constant, or the ring cuts across a pill's ends. Cap it at half the height.
 - A cursor that trails at rest feels laggy in a tool. Ease only between the pointer and a target, then ride the pointer exactly.
 - A cursor layer can't draw under the page, so its fill tints the button's text. Keep the fill faint, around 10–16%.
@@ -766,11 +967,12 @@ From the same day's pass over the projects section, which felt overwhelming.
 
 **Don't say it twice.** A section that repeated another ("More of the work" repeated All projects) goes. Community work lives in the community section and gets one line elsewhere.
 
-**The second pass (2026-11-27)** took the home page from 12.3 to 9.7 screens on a laptop, and from 10.4 to 8.7 on a phone. Rami picked all four changes after comparing them in place (see *Before and after in place* below):
-- *A row of facts that the sections already say goes.* The at-a-glance row (Now, 4×, 2025, Mentor) repeated the experience section and had gone stale. Its one fact found nowhere else (valedictorian, RHU 2025, 4.0/4.0) became a single line under the hero's title.
-- *One card format.* Selected projects lost its bento of mixed shapes (picture on top, picture beside, tall) for an even three-by-two grid. Every card is picture, name and one sentence, with one way to all projects (the button under the grid).
-- *A section does one job.* Community was doing two: projects built for people, and the rooms where work is shared. It keeps only the second, as "Shared in *person*.": the talk, INJAZ, the workshops and Space Apps. The projects live in the projects and experience sections, and the writing row left too.
-- *Tell the idea once.* Two sections told sense, decide, act: three real machines, then a simulated 3D quad. The simulation went. That is one less 3D scene for slow laptops, and the page ends on the community and the sign-off.
+**The second pass (2026-11-27)** took the home page from 12.3 to 9.7 screens on a laptop, and from 10.4 to 8.7 on a phone. Rami picked all four changes after comparing them in place (see _Before and after in place_ below):
+
+- _A row of facts that the sections already say goes._ The at-a-glance row (Now, 4×, 2025, Mentor) repeated the experience section and had gone stale. Its one fact found nowhere else (valedictorian, RHU 2025, 4.0/4.0) became a single line under the hero's title.
+- _One card format._ Selected projects lost its bento of mixed shapes (picture on top, picture beside, tall) for an even three-by-two grid. Every card is picture, name and one sentence, with one way to all projects (the button under the grid).
+- _A section does one job._ Community was doing two: projects built for people, and the rooms where work is shared. It keeps only the second, as "Shared in _person_.": the talk, INJAZ, the workshops and Space Apps. The projects live in the projects and experience sections, and the writing row left too.
+- _Tell the idea once._ Two sections told sense, decide, act: three real machines, then a simulated 3D quad. The simulation went. That is one less 3D scene for slow laptops, and the page ends on the community and the sign-off.
 
 The benched pieces stay in the code: `glance.tsx`, `loop.tsx` (with `gl/quad.tsx`), and the community's `built` scenes in `src/content/vneo/site.ts`.
 
@@ -798,33 +1000,34 @@ The benched pieces stay in the code: `glance.tsx`, `loop.tsx` (with `gl/quad.tsx
 
 The site went through several complete versions (October 2026) before settling on the current one. Their routes are gone, but much of their code is still in `src/components/v2` … `v7` and `vneo`, and several pieces run on the live site.
 
-| Idea | What it is | Code | Where it runs |
-| --- | --- | --- | --- |
-| Lock-on cursor | Brackets spring out to frame anything actionable and name the action; the dot disperses into green and magenta when moved fast | `vneo/cursor.tsx` | every page |
-| The page as a lens | Headings and photos fringe in proportion to their distance from the pointer; fast scrolling defocuses; holding the mouse pulls focus | `vneo/lens.tsx` | every page |
-| Optic | Real chromatic aberration on a photo: drawn twice (magenta, green), screened together, slid apart by `--ca` | `v7/optic.tsx` | scenes, community plates |
-| Slates | Film-slate section openers: scene number scrambles in, rule draws, title rises | `vneo/slate.tsx` | home sections |
-| Specimen drone | The E58 in WebGL over a contour terrain; drag to tilt, a PD loop self-levels it with slight overshoot; motor bars from a quad-X mixer | `v2/home/specimen.tsx` | home hero |
-| Every arrow is a tracker | A field of arrows, each a one-axis PD tracker turning toward the cursor; presets change the damping | `v2/home/light-field.tsx` | in code |
-| Thermal drone | The drone through a thermal camera, heat as a model, tracking the cursor with the same PD law, with a detector box | `v3/home/thermal-drone.tsx` | in code |
-| Flight track | A curve threads career waypoints and is flown as the page scrolls, a small quad on its leading edge | `v3/home/flight-log.tsx` | in code |
-| What I build | One sentence, each phrase lit while pointed at, beside the portrait with the ID lock | `vneo/build.tsx` | home |
-| Timeline scrubber | The page as a video timeline: chapters, playhead = scroll, timecode, jump to chapter | `v4/shell/timeline.tsx` | in code |
-| Ground control | A single-screen station: procedural terrain drawn as an aeronautical chart, projects as airports, career as an RNAV route; webcam hand steering with no library | `v5/ground-control.tsx`, `terrain.ts`, `map-draw.ts`, `sense.ts` | in code |
-| Reel shots | The ARMED showreel's 1920 × 1080 scenes ported as scroll-played shots, scaled with `tan(atan2(100cqw, 1920px))`, holding their last frame | `v6/shot.tsx`, `v6/armed.ts` | case pages, work grid |
-| Square scenes | 1200 × 1200 explainer scenes played once at 96 BPM, held, with an ambient loop | `v7/scene.tsx` | community, work grid |
-| Three machines, one loop | Sense–decide–act as a block diagram; a pulse runs the loop once per machine in its own footage, then the laps stack into a grid | `vneo/machines.tsx` | home |
-| The closing quad | A 5-inch quad loses a rotor, the fault is caught, it holds its hover on three | `vneo/quad.tsx` | home |
-| The robot pack | 36 simulated Go2s scanned, tracked, falling into ranks and walking into "RK." | `vneo/robots.tsx` | robotics topic |
-| Rā' takes aim | The emblem acts out sense, decide, act: scan, choose an arc, fly it, become the mark | `vneo/aim.tsx` | About |
-| Through the lens | Light splits green and magenta through a lens, closes into an achromat, the frame resolves, the tracker head follows | `vneo/light.tsx` | light-tracker project |
-| Sign-off shader | The contact panel over a Sage dithering shader, warmed in idle time | `v2/home/sign-off.tsx` | home |
-| Preflight intro | A once-per-visit loading screen: the throttle bar is the real model download, then arm, flip, lens dive, and the name glides onto the page heading; 3D in a Web Worker on an OffscreenCanvas | removed 2026-11-20; recover with `git show 69d2bb7:src/components/v2/intro/intro.tsx` (and `preflight.ts`, `preflight.worker.ts`, `intro.module.css`) | — |
+| Idea                     | What it is                                                                                                                                                                                   | Code                                                                                                                                                  | Where it runs                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Lock-on cursor           | Brackets spring out to frame anything actionable and name the action; the dot disperses into green and magenta when moved fast                                                               | `vneo/cursor.tsx`                                                                                                                                     | every page                               |
+| The page as a lens       | Headings and photos fringe in proportion to their distance from the pointer; fast scrolling defocuses; holding the mouse pulls focus                                                         | `vneo/lens.tsx`                                                                                                                                       | every page                               |
+| Optic                    | Real chromatic aberration on a photo: drawn twice (magenta, green), screened together, slid apart by `--ca`                                                                                  | `v7/optic.tsx`                                                                                                                                        | scenes, community plates                 |
+| Slates                   | Film-slate section openers: scene number scrambles in, rule draws, title rises                                                                                                               | `vneo/slate.tsx`                                                                                                                                      | home sections                            |
+| Specimen drone           | The E58 in WebGL over a contour terrain; drag to tilt, a PD loop self-levels it with slight overshoot; motor bars from a quad-X mixer                                                        | `v2/home/specimen.tsx`                                                                                                                                | home hero                                |
+| Every arrow is a tracker | A field of arrows, each a one-axis PD tracker turning toward the cursor; presets change the damping                                                                                          | `v2/home/light-field.tsx`                                                                                                                             | in code                                  |
+| Thermal drone            | The drone through a thermal camera, heat as a model, tracking the cursor with the same PD law, with a detector box                                                                           | `v3/home/thermal-drone.tsx`                                                                                                                           | in code                                  |
+| Flight track             | A curve threads career waypoints and is flown as the page scrolls, a small quad on its leading edge                                                                                          | `v3/home/flight-log.tsx`                                                                                                                              | in code                                  |
+| What I build             | One sentence, each phrase lit while pointed at, beside the portrait with the ID lock                                                                                                         | `vneo/build.tsx`                                                                                                                                      | home                                     |
+| Timeline scrubber        | The page as a video timeline: chapters, playhead = scroll, timecode, jump to chapter                                                                                                         | `v4/shell/timeline.tsx`                                                                                                                               | in code                                  |
+| Ground control           | A single-screen station: procedural terrain drawn as an aeronautical chart, projects as airports, career as an RNAV route; webcam hand steering with no library                              | `v5/ground-control.tsx`, `terrain.ts`, `map-draw.ts`, `sense.ts`                                                                                      | in code                                  |
+| Reel shots               | The ARMED showreel's 1920 × 1080 scenes ported as scroll-played shots, scaled with `tan(atan2(100cqw, 1920px))`, holding their last frame                                                    | `v6/shot.tsx`, `v6/armed.ts`                                                                                                                          | case pages, work grid                    |
+| Square scenes            | 1200 × 1200 explainer scenes played once at 96 BPM, held, with an ambient loop                                                                                                               | `v7/scene.tsx`                                                                                                                                        | community, work grid                     |
+| Three machines, one loop | Sense–decide–act as a block diagram; a pulse runs the loop once per machine in its own footage, then the laps stack into a grid                                                              | `vneo/machines.tsx`                                                                                                                                   | off the home page since 2026-12-22, kept |
+| The closing quad         | A 5-inch quad loses a rotor, the fault is caught, it holds its hover on three                                                                                                                | `vneo/quad.tsx`                                                                                                                                       | home                                     |
+| The robot pack           | 36 simulated Go2s scanned, tracked, falling into ranks and walking into "RK."                                                                                                                | `vneo/robots.tsx`                                                                                                                                     | robotics topic                           |
+| Rā' takes aim            | The emblem acts out sense, decide, act: scan, choose an arc, fly it, become the mark                                                                                                         | `vneo/aim.tsx`                                                                                                                                        | About                                    |
+| Through the lens         | Light splits green and magenta through a lens, closes into an achromat, the frame resolves, the tracker head follows                                                                         | `vneo/light.tsx`                                                                                                                                      | light-tracker project                    |
+| Sign-off shader          | The contact panel over a Sage dithering shader, warmed in idle time                                                                                                                          | `v2/home/sign-off.tsx`                                                                                                                                | home                                     |
+| Preflight intro          | A once-per-visit loading screen: the throttle bar is the real model download, then arm, flip, lens dive, and the name glides onto the page heading; 3D in a Web Worker on an OffscreenCanvas | removed 2026-11-20; recover with `git show 69d2bb7:src/components/v2/intro/intro.tsx` (and `preflight.ts`, `preflight.worker.ts`, `intro.module.css`) | —                                        |
 
 ---
 
 ## Hard-won lessons
 
+- **A split photograph must load dark.** Two channels on magenta and green grounds, screened together, make a white block until the photograph arrives; put the colour over the photograph instead (`v7-chan::after` in `v7.css`).
 - **GSAP slows its clock under load.** On a heavy page (WebGL hero, many shaders) its lag smoothing stretches entrance animations; in headless software rendering they can take several times longer. Judge timing on a real GPU.
 - **A hidden browser tab never finishes streaming.** React reveals streamed Suspense sections on an animation frame; a hidden tab gets none, so sections stay in hidden holders. Verify in a visible or headless browser.
 - **SVG filters stall frames.** A chromatic "ghost" as an SVG filter dropped frames; a CSS `drop-shadow` pair does the same job on the compositor.
@@ -836,3 +1039,11 @@ The site went through several complete versions (October 2026) before settling o
 - **Long WebGL work belongs off the main thread.** The intro rendered in a Web Worker on an OffscreenCanvas (Safari falls back to the page; GLTFLoader there needs a `new Image()` shim); the hero waited for it before building its own WebGL.
 - **A drag is not a click.** Use a movement threshold before letting a pointer-up open or flip anything.
 - **A hover on a container lights it for every child.** Cockpit's `.tk-item:hover > .tk-row` lit a task whenever the pointer was on one of its subtasks. Put the hover on the row itself, and give nested rows their own.
+- **Give the browser an entrance whole.** A script that writes blur or fringe on every letter of every frame took a weak phone from 59 frames a second to 26. `Element.animate` with opacity and position plays on the graphics chip (`vneo/arrive.ts`). Blur only with a mouse.
+- **One import can bring a whole library.** A helper exported beside the 3D scenes put three.js on every page. Keep small helpers in files that import nothing heavy, and look at what a page downloads after a build.
+- **Turntables: decode in a worker, one picture at a time.** Decoding thirty-two angles on the page's own thread took that section from 59 frames a second to about 30. `work/turn-draw.ts` draws on an OffscreenCanvas and falls back to the page, and to the still if nothing decodes.
+- **Move a lens, don't re-cut it.** An animated `clip-path` repaints the picture at every step. Two nested boxes moved by opposite transforms look the same and repaint nothing.
+- **Don't ask where things are while scrolling.** `elementFromPoint` and `getBoundingClientRect` on every scrolled frame force a layout. A few times a second is enough for a cursor.
+- **Check that a scroll test scrolls.** A synthetic swipe was ignored and "60 frames a second" was a page standing still. Log how far it got.
+- **`gsap` as a leftover name passes TypeScript.** Its types declare a global, so a removed import only fails in the browser.
+- **WebKit without a phone.** `python3-gi` with WebKit2 4.1 in a `Gtk.OffscreenWindow` opens a page in Safari's engine at 390 px and takes pictures. It has no AVIF and plays no video, and it is not iOS.

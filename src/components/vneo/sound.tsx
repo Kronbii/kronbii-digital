@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { vneoChrome } from '@/content/vneo/site'
+import { vneoChrome } from '@/content/vneo/chrome'
 
 // "S.T.A.Y." from Hans Zimmer's Interstellar score, whole, as a seamless 6:09 loop that
 // begins where the organ and bass bring in the theme:
@@ -260,7 +260,7 @@ export function Sound() {
       <button
         ref={button}
         type="button"
-        className="vn-sound"
+        className="vn-icon vn-sound"
         aria-pressed={playing}
         aria-label={playing ? vneoChrome.sound.off : vneoChrome.sound.on}
         data-playing={playing ? '' : undefined}

@@ -7,7 +7,7 @@ import { useEffect } from 'react'
  * The page as one lens, with its optical axis at the centre of the screen:
  * lateral chromatic aberration grows with distance from the axis. The
  * middle of the screen, where you read, is a sharp zone; headings above and
- * below it fringe green outward and magenta inward, a little more the further
+ * below it fringe green outward and amber inward, a little more the further
  * out they sit. Scroll and the focus travels with you. Headings only, no
  * blur, quantised so nothing repaints when it would not change.
  */

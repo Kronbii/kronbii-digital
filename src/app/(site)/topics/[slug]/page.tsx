@@ -5,13 +5,15 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/v2/json-ld'
 import { collectionJsonLd, liveCrumbs } from '@/components/v2/schema'
 import { BackButton } from '@/components/vneo/back'
+import { CardList } from '@/components/vneo/build-card'
 import { CalmShot } from '@/components/vneo/calm'
 import '@/components/vneo/figures.css'
 import { Inline } from '@/components/vneo/inline'
 import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
 import { RobotsShot } from '@/components/vneo/robots'
 import { TopicLinks } from '@/components/vneo/topics'
-import { HOME, VN, vneo, workHref, writingHref } from '@/content/vneo/site'
+import { allBuilds } from '@/content/vneo/builds'
+import { HOME, vneo, writingHref } from '@/content/vneo/site'
 import { hubArticles, hubProjects, hubs } from '@/content/vneo/topics'
 
 /** The robot pack, which closed the home page before the quad, opens this hub. */
@@ -110,16 +112,11 @@ export default async function Topic({ params }: Props) {
         {projects.length ? (
           <>
             <h2 className="vn-topic-h">Projects</h2>
-            <ul className="vn-notes-list">
-              {projects.map((p) => (
-                <li key={p.slug}>
-                  <Link href={workHref(p.slug, VN)}>
-                    <b>{p.title}</b>
-                    <span>{p.summary}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <CardList
+              items={allBuilds.filter((b) =>
+                projects.some((p) => p.slug === b.slug)
+              )}
+            />
           </>
         ) : null}
 

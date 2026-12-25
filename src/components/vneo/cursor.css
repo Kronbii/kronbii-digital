@@ -1,0 +1,63 @@
+/*
+ * The pointer (cursor.tsx). The layer is as small as what it draws, so moving it
+ * never repaints the page.
+ */
+[data-vneo][data-cursor='on'],
+[data-vneo][data-cursor='on'] * {
+  cursor: none !important;
+}
+[data-vneo][data-cursor='on']
+  :is(input, textarea, select, [contenteditable='true']) {
+  cursor: text !important;
+}
+[data-vneo] .vn-ptr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  will-change: transform;
+}
+[data-vneo] .vn-ptr[data-show] {
+  opacity: 1;
+}
+
+/* the arrow: its tip is the point */
+[data-vneo] .vn-ptr svg {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  overflow: visible;
+  transform-origin: 1px 1px;
+  transition: transform 0.12s var(--ease);
+}
+[data-vneo] .vn-ptr-a {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  stroke-linejoin: miter;
+  transition: fill 0.15s;
+}
+[data-vneo] .vn-ptr-g {
+  fill: rgb(var(--fr-g));
+  opacity: 0.6;
+  transform: translate(calc(var(--vx, 0) * 1px), calc(var(--vy, 0) * 1px));
+}
+[data-vneo] .vn-ptr-m {
+  fill: rgb(var(--fr-m));
+  opacity: 0.6;
+  transform: translate(calc(var(--vx, 0) * 2px), calc(var(--vy, 0) * 2px));
+}
+[data-vneo] .vn-ptr[data-over] .vn-ptr-a {
+  fill: var(--sage);
+}
+[data-vneo] .vn-ptr[data-over] svg {
+  transform: scale(1.12);
+}
+[data-vneo] .vn-ptr[data-down] svg {
+  transform: scale(0.9);
+}
