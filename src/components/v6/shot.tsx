@@ -53,7 +53,7 @@ export interface ShotProps {
 /**
  * How a host plays its shots. The reel's own pages use the defaults; a calmer
  * host (Vneo) slows the tempo, drops the shake, flash, and inversion, and
- * keeps only the chromatic ghost, split green and magenta.
+ * keeps only the chromatic ghost, split green and amber.
  */
 export interface ShotMode {
   calm: boolean
@@ -124,11 +124,11 @@ export function Shot({
         : { x: 0, y: 0, r: 0, s: 0, fl: 0, gh: 0, inv: 0 }
       const calm = modeRef.current.calm
       if (rig.current && calm) {
-        // calm: no kick, only the aberration, green out and magenta in
+        // calm: no kick, only the aberration, the fringe
         const g = clamp(k.gh + k.fl * 0.5)
         rig.current.style.filter =
           g > 0.02
-            ? `drop-shadow(${(-9 * g).toFixed(1)}px 0 0 rgba(224, 143, 208, ${(0.7 * g).toFixed(3)})) drop-shadow(${(9 * g).toFixed(1)}px 0 0 rgba(166, 230, 143, ${(0.7 * g).toFixed(3)}))`
+            ? `drop-shadow(${(-9 * g).toFixed(1)}px 0 0 rgba(var(--fr-m), ${(0.7 * g).toFixed(3)})) drop-shadow(${(9 * g).toFixed(1)}px 0 0 rgba(var(--fr-g), ${(0.7 * g).toFixed(3)}))`
             : ''
       } else if (rig.current) {
         rig.current.style.transform =

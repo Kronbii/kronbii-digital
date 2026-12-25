@@ -1,0 +1,31 @@
+/* My signature (signature.tsx) */
+[data-vneo] .vn-sign svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+/* the wipe that uncovers a stroke */
+[data-vneo] .vn-sign mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .vn-sign mask path {
+    animation: vn-sign-stroke var(--takes) var(--from)
+      cubic-bezier(0.5, 0.1, 0.3, 1) backwards;
+  }
+}
+@keyframes vn-sign-stroke {
+  from {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+}

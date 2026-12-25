@@ -1,0 +1,482 @@
+/*
+ * Controls (go.tsx, back.tsx, the top bar, filters, cards): one label face, one
+ * height, one soft corner (--go-r, between a pill and a box), and one arrow: his
+ * emblem at the end of a stroke. Pointed at, the stroke stretches the way a
+ * kashida stretches a word in Arabic, and the two ends of the button part to
+ * give it room. (Rami's pick, 2026-12-23; the others are in
+ * docs/design-ideas/README.md.)
+ */
+[data-vneo] {
+  --f-ui: var(--font-vn-ui), var(--font-v7-display), system-ui, sans-serif;
+  --go-h: 46px;
+  --go-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- what every one of them shares ---------- */
+[data-vneo] .vn-go {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--go-h);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.12s;
+}
+[data-vneo] .vn-go:active {
+  transform: translateY(1px);
+}
+[data-vneo] .vn-go:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: var(--go-r);
+}
+[data-vneo] .vn-go-n {
+  margin-left: 9px;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  opacity: 0.72;
+}
+/* the arrow on its own, in a tile: at the end of a row, in a card's corner */
+[data-vneo] .vn-eye {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: calc(var(--go-r) * 0.72);
+  background-color: rgba(var(--ink-rgb), 0.09);
+  color: var(--ink);
+  font-style: normal;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+[data-vneo] .vn-eye svg {
+  --turn: 0deg;
+  --on: 0px;
+  display: block;
+  width: 20px;
+  height: 17px;
+  transform: rotate(var(--turn)) translateX(var(--on));
+  transition: transform 0.3s var(--ease);
+}
+[data-vneo] .vn-eye[data-way='left'] svg {
+  --turn: 180deg;
+}
+[data-vneo] .vn-eye[data-way='down'] svg {
+  --turn: 48deg;
+}
+[data-vneo] .vn-eye[data-way='out'] svg {
+  --turn: -45deg;
+}
+
+/* ---------- in a button, it ends a stroke ---------- */
+[data-vneo] .vn-go .vn-eye {
+  --stroke: 46px;
+  width: 42px;
+  margin-left: 10px;
+  justify-items: end;
+  background: none;
+  color: inherit;
+}
+[data-vneo] .vn-go .vn-eye svg {
+  --turn: 0deg;
+}
+[data-vneo] .vn-go .vn-eye::before {
+  content: '';
+  position: absolute;
+  right: 17px;
+  top: calc(50% - 1.5px);
+  width: var(--stroke);
+  height: 3px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 34%, 100% 66%, 0 100%);
+  transform: scaleX(0.5);
+  transform-origin: 100% 50%;
+  transition: transform 0.45s var(--go-ease);
+}
+[data-vneo] .vn-go[data-kind='text'] .vn-eye {
+  --stroke: 38px;
+  width: 56px;
+  margin-left: 4px;
+}
+/* the way back points back, before its word */
+[data-vneo] .vn-go .vn-eye[data-way='left'] {
+  margin: 0 4px 0 0;
+  transform: scaleX(-1);
+}
+
+/* ---------- filled, and its quiet second ---------- */
+[data-vneo] .vn-go:is([data-kind='main'], [data-kind='side']) {
+  padding: 0 32px;
+  border-radius: var(--go-r);
+  white-space: nowrap;
+}
+[data-vneo] .vn-go:is([data-kind='main'], [data-kind='side'])[data-bare] {
+  padding: 0 20px;
+}
+[data-vneo] .vn-go[data-kind='main'] {
+  background-color: var(--sage);
+  color: var(--sage-ink);
+}
+[data-vneo] .vn-go[data-kind='side'] {
+  background-color: rgba(var(--ink-rgb), 0.09);
+}
+[data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])
+  :is(.vn-go-t, .vn-go-n, .vn-eye) {
+  transition: transform 0.45s var(--go-ease);
+}
+
+@media (hover: hover) {
+  [data-vneo] .vn-go[data-kind='main']:hover {
+    background-color: var(--sage2);
+  }
+  [data-vneo] .vn-go[data-kind='side']:hover {
+    background-color: rgba(var(--ink-rgb), 0.17);
+  }
+  [data-vneo] .vn-go:hover .vn-eye::before {
+    transform: scaleX(1.02);
+  }
+  [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):not([data-bare]):hover
+    :is(.vn-go-t, .vn-go-n) {
+    transform: translateX(-12px);
+  }
+  [data-vneo] .vn-go:is([data-kind='main'], [data-kind='side']):hover .vn-eye {
+    transform: translateX(12px);
+  }
+  [data-vneo] .vn-go[data-kind='text']:hover .vn-eye {
+    color: var(--sage);
+  }
+  /* the rows and cards that carry one */
+  [data-vneo] .vn-has-eye:hover .vn-eye {
+    background-color: var(--sage);
+    color: var(--sage-ink);
+  }
+  [data-vneo] .vn-has-eye:hover .vn-eye svg {
+    --on: 2px;
+  }
+}
+
+/* ---------- a card's corner ---------- */
+[data-vneo] .vn-eye.is-corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  background-color: var(--raised);
+}
+
+/* ---------- a picture instead of a word: music, light and dark, the menu ---------- */
+[data-vneo] .vn-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--go-r);
+  background: rgba(var(--ink-rgb), 0.09);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+/* 44px for a finger, whatever is drawn */
+[data-vneo] .vn-icon::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+[data-vneo] .vn-icon:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: var(--go-r);
+}
+@media (hover: hover) {
+  [data-vneo] .vn-icon:hover {
+    background: rgba(var(--ink-rgb), 0.17);
+  }
+}
+
+/* ---------- choices: plain words, a count, and a rule under the one that's on ---------- */
+[data-vneo] .vn-tabs {
+  display: flex;
+  gap: clamp(20px, 2.2vw, 32px);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--gutter);
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+[data-vneo] .vn-tabs::-webkit-scrollbar {
+  display: none;
+}
+[data-vneo] .vn-tabs > :is(a, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  flex: none;
+  gap: 7px;
+  padding: 13px 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font-family: var(--f-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+[data-vneo] .vn-tabs > * > span {
+  color: var(--ink3);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+[data-vneo] .vn-tabs > :is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--sage);
+  box-shadow:
+    -2px 0 0 rgba(var(--fr-g), 0.7),
+    2px 0 0 rgba(var(--fr-m), 0.7);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
+}
+[data-vneo]
+  .vn-tabs
+  > :is(a, button):is([aria-pressed='true'], [aria-current])::after {
+  transform: none;
+}
+[data-vneo]
+  .vn-tabs
+  > :is(a, button):is([aria-pressed='true'], [aria-current]) {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  [data-vneo] .vn-tabs > :is(a, button):hover {
+    color: var(--ink);
+  }
+}
+[data-vneo] .vn-tabs > :is(a, button):focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- where they sit ---------- */
+[data-vneo] .v7-nav {
+  align-items: center;
+  font-family: var(--f-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+[data-vneo] .v7-nav > a:not(.vn-go) {
+  position: relative;
+  padding: 8px 0;
+}
+[data-vneo] .v7-nav > a:not(.vn-go)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 3px;
+  height: 1.5px;
+  background: var(--sage);
+  box-shadow:
+    -1px 0 0 rgba(var(--fr-g), 0.45),
+    1px 0 0 rgba(var(--fr-m), 0.45);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
+}
+[data-vneo] .v7-nav > a[aria-current] {
+  color: var(--ink);
+}
+[data-vneo] .v7-nav > a[aria-current]::after {
+  transform: none;
+}
+[data-vneo] .vn-nav-go {
+  --go-h: 40px;
+  margin-left: 2px;
+}
+[data-vneo] .vn-nav-go.vn-go:hover {
+  color: var(--ink);
+}
+[data-vneo] .v7-top {
+  gap: 10px;
+}
+@media (max-width: 860px) {
+  [data-vneo] .v7-nav {
+    gap: 18px;
+    font-size: 0.875rem;
+  }
+  [data-vneo] .vn-nav-go.vn-go {
+    padding-inline: 16px;
+  }
+}
+/* a small phone on its side: just before the menu folds, it has to close up a little more */
+@media (min-width: 641px) and (max-width: 720px) {
+  [data-vneo] .v7-top .v7-nav {
+    gap: 11px;
+  }
+  [data-vneo] .v7-top .v7-nav > * {
+    letter-spacing: -0.01em;
+  }
+}
+
+[data-vneo] .v7-nav + .vn-icon {
+  margin-left: 4px;
+}
+[data-vneo] .vn-ab-cv {
+  margin-top: 24px;
+}
+[data-vneo] .vn-ab-jump {
+  margin-top: clamp(28px, 3.4vw, 48px);
+}
+[data-vneo] .vn-article-go {
+  margin-top: 26px;
+}
+/* an arrow in a line of text */
+[data-vneo] .vn-about-list h3 svg {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+/* a row that opens something: its arrow at the far end */
+[data-vneo] .v7-sources a {
+  grid-template-columns: 9em minmax(0, 1fr) auto;
+  align-items: center;
+}
+[data-vneo] .v7-sources .vn-eye {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+[data-vneo] .v7-next a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 24px;
+}
+[data-vneo] .v7-next span {
+  font-size: 1rem;
+}
+[data-vneo] .v7-next b {
+  grid-column: 1;
+}
+[data-vneo] .v7-next .vn-eye {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 52px;
+  height: 52px;
+}
+[data-vneo] .v7-next .vn-eye svg {
+  width: 20px;
+  height: 20px;
+}
+[data-vneo] .vn-article-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+}
+[data-vneo] .vn-article-next .vn-eye {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+/* the fields a page belongs to: plain links in a line, no tags */
+[data-vneo] .vn-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+[data-vneo] .vn-topics a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--hair2);
+  text-underline-offset: 6px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+[data-vneo] .vn-topics a:hover {
+  color: var(--sage);
+  text-decoration-color: currentColor;
+}
+/* play it again, under a film */
+[data-vneo] :is(.v7-replay, :is(.vn-loop, .vn-replays) .v6-replay) {
+  font-family: var(--f-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+@media (hover: none), (pointer: coarse) {
+  [data-vneo] .vn-topics a {
+    padding-block: 12px;
+  }
+  [data-vneo] .vn-tabs > :is(a, button) {
+    padding-block: 14px 15px;
+  }
+}
+@media (max-width: 640px) {
+  /* a long label takes a second line rather than run off the page */
+  [data-vneo] main .vn-go:is([data-kind='main'], [data-kind='side']) {
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  [data-vneo] main .vn-go:is([data-kind='main'], [data-kind='side']) .vn-go-t {
+    min-width: 0;
+    padding-block: 11px;
+  }
+  [data-vneo] .v7-next .vn-eye {
+    width: 40px;
+    height: 40px;
+  }
+  [data-vneo] .v7-sources a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-vneo] .v7-sources :is(.v7-source-k, .v7-source-l, .v7-source-n) {
+    grid-column: 1;
+  }
+  [data-vneo] .v7-sources .vn-eye {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] :is(.vn-go, .vn-go *, .vn-eye, .vn-eye::before, .vn-eye svg),
+  [data-vneo] .vn-tabs *::after {
+    transition: none;
+  }
+}

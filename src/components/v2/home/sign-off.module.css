@@ -35,12 +35,36 @@
 }
 @media (max-width: 760px) {
   .shader {
-    -webkit-mask-image: radial-gradient(130% 42% at 100% 0%, #000 0%, transparent 62%);
+    -webkit-mask-image: radial-gradient(
+      130% 42% at 100% 0%,
+      #000 0%,
+      transparent 62%
+    );
     mask-image: radial-gradient(130% 42% at 100% 0%, #000 0%, transparent 62%);
   }
 }
 [data-theme='light'] .shader {
-  opacity: 0.32;
+  opacity: 0.5;
+}
+/* where the moving pattern never runs (a touch screen, or less motion asked for), one still of it: 5 KB of dots,
+   coloured here, in place of an 80 KB program that held a weak phone up for a quarter of a second */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .shader:not([data-live])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+    image-rendering: pixelated;
+    -webkit-mask: url('/images/vneo/dots.webp') right 0 top 0 / 900px auto
+      no-repeat;
+    mask: url('/images/vneo/dots.webp') right 0 top 0 / 900px auto no-repeat;
+  }
+}
+@media (hover: none) and (max-width: 760px) {
+  .shader:not([data-live])::before {
+    -webkit-mask-position: right -300px top 0;
+    mask-position: right -300px top 0;
+  }
 }
 
 .content {
@@ -121,13 +145,18 @@
 .footLabel {
   display: block;
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: 8px;
 }
 
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(2rem, 4vw, 3.5rem);
+}
 .address a {
   font-family: var(--f-mono);
   font-size: 0.9375rem;
@@ -182,6 +211,8 @@
     margin-top: 0.25rem;
   }
   .flip {
+    margin-block: -4px;
+    padding-block: 7px;
     font-size: clamp(1.5rem, 7.2vw, 1.75rem);
   }
   .foot {

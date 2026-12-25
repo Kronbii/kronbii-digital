@@ -8,7 +8,6 @@ import '@/styles/globals.css'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0d0c',
 }
 
 export const metadata: Metadata = {
@@ -29,10 +28,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/images/vneo/rami-kronbi-card.jpg',
+        url: '/images/vneo/rami-kronbi-share.jpg',
         width: 1200,
         height: 630,
-        alt: 'Rami Kronbi, robotics, vision & embedded systems engineer',
+        alt: 'Rami Kronbi’s signature in Arabic, behind a cedar in the fog, and his name: robotics, vision & embedded systems engineer.',
       },
     ],
   },
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ['/images/vneo/rami-kronbi-card.jpg'],
+    images: ['/images/vneo/rami-kronbi-share.jpg'],
   },
   icons: {
     icon: [

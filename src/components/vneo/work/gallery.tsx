@@ -11,7 +11,7 @@ import { useRun } from './use-run'
 /*
  * A chapter's pictures: real photographs and footage of the work, one at a
  * time on a large screen, with a filmstrip under it. Each picture comes into
- * focus the way the site's type does, out of blur and a green and magenta
+ * focus the way the site's type does, out of blur and a green and amber
  * fringe (a real split of its colour channels, v7's Optic), and settles into
  * a slow drift while it is shown. While the gallery is on screen it steps on
  * by itself every few bars, the active frame's bar filling as it goes; a

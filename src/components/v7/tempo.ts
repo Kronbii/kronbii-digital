@@ -11,8 +11,8 @@ export const BPM = 96
 export const B = 60 / BPM
 export const BAR = 4 * B
 
-/** The aberration's two colours, as the Sage palette's fringe: green out, magenta in. */
-export const FRINGE = { g: '166, 230, 143', m: '224, 143, 208' } as const
+/** The aberration's two colours, the palette's fringe: green out, amber in. */
+export const FRINGE = { g: 'var(--fr-g)', m: 'var(--fr-m)' } as const
 
 interface Pull {
   dur?: number

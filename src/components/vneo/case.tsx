@@ -30,6 +30,7 @@ import { TopicLinks } from './topics'
 import { CaseShot } from './case-shot'
 import { LightShot } from './light'
 import { HeroDiagram, hasDiagram } from './hero-diagram'
+import { Eye, Go } from './go'
 import './figures.css'
 
 /*
@@ -78,12 +79,29 @@ function tileFit(src: string): 'tall' | 'whole' | undefined {
 
 /** One picture or clip from the project, placed in the page where it belongs. */
 type Inline =
-  | { kind: 'image'; src: string; poster?: string; alt: string; caption?: string; step?: string }
-  | { kind: 'video'; src: string; poster: string; alt: string; caption?: string; step?: string }
+  | {
+      kind: 'image'
+      src: string
+      poster?: string
+      alt: string
+      caption?: string
+      step?: string
+    }
+  | {
+      kind: 'video'
+      src: string
+      poster: string
+      alt: string
+      caption?: string
+      step?: string
+    }
 
 function InlineFigure({ m }: { m: Inline }) {
   return (
-    <figure className="vn-inline-fig" data-fit={m.kind === 'image' ? tileFit(m.src) : undefined}>
+    <figure
+      className="vn-inline-fig"
+      data-fit={m.kind === 'image' ? tileFit(m.src) : undefined}
+    >
       {m.kind === 'video' ? (
         <video
           src={m.src}
@@ -127,7 +145,9 @@ export function Case({ slug }: { slug: string }) {
   // the car's page opens on its own reel shot (the camera reading the course), not its chapter's scene
   const ownShot = chapter?.id === 'machines' ? shot : undefined
   const diagram =
-    p.hero.kind === 'diagram' && hasDiagram(p.hero.diagramId) ? p.hero : undefined
+    p.hero.kind === 'diagram' && hasDiagram(p.hero.diagramId)
+      ? p.hero
+      : undefined
   // what the header already shows is not repeated below it
   const headShowsLead =
     !p.videos?.length &&
@@ -142,13 +162,16 @@ export function Case({ slug }: { slug: string }) {
       .slice(slug === LIGHT ? 0 : 1)
       .map((v) => ({ kind: 'video' as const, ...v })),
     ...images
-      .filter((m) => !posters.has(m.src) && !(headShowsLead && m.src === lead?.src))
+      .filter(
+        (m) => !posters.has(m.src) && !(headShowsLead && m.src === lead?.src)
+      )
       .map((m) => ({ kind: 'image' as const, ...m })),
   ]
   // a piece that names its step goes under it; of the rest, one follows the short answer and
   // the others spread over the steps still without a picture; any left over close the page
   const inSteps = new Map<number, Inline[]>()
-  const put = (k: number, m: Inline) => inSteps.set(k, [...(inSteps.get(k) ?? []), m])
+  const put = (k: number, m: Inline) =>
+    inSteps.set(k, [...(inSteps.get(k) ?? []), m])
   const loose: Inline[] = []
   for (const m of inline) {
     const k = m.step ? p.stages.findIndex((s) => s.title === m.step) : -1
@@ -213,19 +236,14 @@ export function Case({ slug }: { slug: string }) {
             </p>
             <p className="v7-ch-links">
               {src ? (
-                <a
-                  className="v7-go"
-                  href={src.href}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  {src.label} ↗
-                </a>
+                <Go href={src.href} kind="main">
+                  {src.label}
+                </Go>
               ) : null}
               {note ? (
-                <Link className="v7-go quiet" href={note}>
-                  {T.note} →
-                </Link>
+                <Go href={note} kind={src ? 'side' : 'main'}>
+                  {T.note}
+                </Go>
               ) : null}
             </p>
           </div>
@@ -243,7 +261,9 @@ export function Case({ slug }: { slug: string }) {
                 alt={p.videos[0].alt}
                 eager
               />
-              {p.videos[0].caption ? <figcaption>{p.videos[0].caption}</figcaption> : null}
+              {p.videos[0].caption ? (
+                <figcaption>{p.videos[0].caption}</figcaption>
+              ) : null}
             </figure>
           ) : slug === 'landmine-detection-extraction-robot' ? (
             <DeminingScene
@@ -388,11 +408,17 @@ export function Case({ slug }: { slug: string }) {
             <ul className="v7-sources">
               {p.sources.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} rel="noopener" target="_blank">
+                  <a
+                    className="vn-has-eye"
+                    href={s.href}
+                    rel="noopener"
+                    target="_blank"
+                  >
                     <span className="v7-source-k">
                       {sourceKindLabel[s.kind]}
                     </span>
-                    <span className="v7-source-l">{s.label} ↗</span>
+                    <span className="v7-source-l">{s.label}</span>
+                    <Eye way="out" />
                     {s.note ? (
                       <span className="v7-source-n">{s.note}</span>
                     ) : null}
@@ -403,9 +429,7 @@ export function Case({ slug }: { slug: string }) {
           ) : null}
           {note ? (
             <p className="vn-case-note">
-              <Link className="v7-go quiet" href={note}>
-                {T.note} →
-              </Link>
+              <Go href={note}>{T.note}</Go>
             </p>
           ) : null}
           <TopicLinks slugs={p.topics} />
@@ -413,14 +437,13 @@ export function Case({ slug }: { slug: string }) {
 
         <div className="vn-case-foot">
           <BackButton fallback={`${VN}/projects`} label="Back" />
-          <Link className="v7-go quiet" href={`${VN}/projects`}>
-            All projects →
-          </Link>
+          <Go href={`${VN}/projects`}>All projects</Go>
         </div>
         <nav className="v7-next" aria-label={T.next}>
-          <Link href={workHref(next.project.slug, VN)}>
+          <Link className="vn-has-eye" href={workHref(next.project.slug, VN)}>
             <span>{T.next}</span>
-            <b>{next.project.title} →</b>
+            <b>{next.project.title}</b>
+            <Eye />
           </Link>
         </nav>
       </article>

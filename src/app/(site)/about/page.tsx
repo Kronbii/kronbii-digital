@@ -7,9 +7,13 @@ import { AimShot } from '@/components/vneo/aim'
 import { BackButton } from '@/components/vneo/back'
 import { CalmShot } from '@/components/vneo/calm'
 import { pageMeta } from '@/components/vneo/meta'
+import { Say } from '@/components/vneo/say'
 import { about, type AboutEntry } from '@/content/vneo/about'
+import { whoIAm } from '@/content/vneo/say'
 import { HOME } from '@/content/vneo/site'
 import { siteConfig } from '@/lib/site'
+import { Arrow, Go } from '@/components/vneo/go'
+import '@/components/vneo/about.css'
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
@@ -124,33 +128,31 @@ export default function VneoAbout() {
             </ol>
           </nav>
         </div>
-        <h1 className="v7-index-title" data-lens="">
-          {about.title}
-        </h1>
-        <p className="v7-more-lede">{about.lede}</p>
-        <p className="v7-ch-links">
-          <a
-            className="v7-go"
-            href="/ramikronbi-2026.pdf"
-            target="_blank"
-            rel="noopener"
-          >
-            Download my CV (PDF) ↗
-          </a>
-        </p>
-        <figure className="vn-about-shot">
-          <CalmShot>
-            <AimShot replay={about.emblem.replay} />
-          </CalmShot>
-          <figcaption>{about.emblem.caption}</figcaption>
-        </figure>
+        <Say
+          page
+          title={about.title}
+          sentence={whoIAm}
+          foot={
+            <Go href="/ramikronbi-2026.pdf" kind="main">
+              My CV (PDF)
+            </Go>
+          }
+        />
+        <nav className="vn-tabs vn-ab-jump" aria-label="On this page">
+          {about.sections.map((s) => (
+            <a key={s.id} href={`#about-${s.id}`}>
+              {s.title}
+            </a>
+          ))}
+        </nav>
         {about.sections.map((s) => (
           <section
             key={s.id}
+            id={`about-${s.id}`}
             className="vn-about-sec"
-            aria-labelledby={`about-${s.id}`}
+            aria-labelledby={`about-${s.id}-h`}
           >
-            <h2 id={`about-${s.id}`}>{s.title}</h2>
+            <h2 id={`about-${s.id}-h`}>{s.title}</h2>
             {s.photos?.length ? (
               <div className="vn-about-photos">
                 {s.photos.map((ph) => (
@@ -172,7 +174,7 @@ export default function VneoAbout() {
                         e.what
                       ) : external(e.href) ? (
                         <a href={e.href} rel="noopener" target="_blank">
-                          {e.what} ↗
+                          {e.what} <Arrow way="out" />
                         </a>
                       ) : (
                         <Link href={e.href}>{e.what}</Link>
@@ -188,6 +190,12 @@ export default function VneoAbout() {
             </ol>
           </section>
         ))}
+        <figure className="vn-about-shot">
+          <CalmShot>
+            <AimShot replay={about.emblem.replay} />
+          </CalmShot>
+          <figcaption>{about.emblem.caption}</figcaption>
+        </figure>
       </section>
     </>
   )

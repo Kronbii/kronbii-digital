@@ -21,34 +21,19 @@ export interface AboutSection {
 export const about: {
   title: string
   description: string
-  lede: string
-  /** Rā' takes aim: the emblem acting out sense, decide, act, under the lede */
+  /** Rā' takes aim: the emblem acting out sense, decide, act, closing the page */
   emblem: { caption: string; replay: string }
   sections: AboutSection[]
 } = {
   title: 'About',
   description:
     'Rami Kronbi’s record beyond the projects: a mechatronics degree from RHU, embedded and vision engineering at Oreyeon, research and development at CNRS-L, engineering at the Chronos incubator, teaching and mentoring, community work, awards, and certificates.',
-  lede: 'I’m a robotics, vision, and embedded systems engineer in Beirut. This is the record behind the projects: where I studied, where I work, where I teach, and what came of it.',
   emblem: {
     caption:
       'My emblem, Rā’, moving the way my machines do: it senses, decides, and acts.',
     replay: 'Play again',
   },
   sections: [
-    {
-      id: 'education',
-      title: 'Education',
-      entries: [
-        {
-          when: '2021 – 2025',
-          what: 'Bachelor of Mechatronics Engineering',
-          where: 'Rafik Hariri University (RHU), Lebanon',
-          note: 'CGPA 4.0/4.0, class valedictorian.',
-          href: 'https://www.rhu.edu.lb/media-room/news/rhu-commencement-2025-a-tribute-to-legacy-learning-and-new-beginnings',
-        },
-      ],
-    },
     {
       id: 'work',
       title: 'Work',
@@ -99,6 +84,69 @@ export const about: {
           where: 'RHU project, field-tested with the Lebanese Armed Forces',
           note: 'I led all the software: 2D then 3D LiDAR SLAM, navigation, detection and segmentation, and the arm’s kinematics.',
           href: workHref('landmine-detection-extraction-robot', VN),
+        },
+      ],
+    },
+    {
+      id: 'awards',
+      title: 'Awards',
+      photos: [
+        {
+          src: '/images/authority/awards/with-trophy.jpg',
+          alt: 'Rami Kronbi holding a large trophy in the RHU mechanical engineering lab, in front of a table of competition robots.',
+          caption:
+            'With one of our competition trophies, in front of the robots that won them.',
+        },
+        {
+          src: '/images/authority/awards/trophies-shelf.jpg',
+          alt: 'A row of seven gold trophies on a shelf in the RHU engineering lab.',
+          caption: 'The trophies my teams and I brought back to RHU’s lab.',
+        },
+      ],
+      entries: [
+        {
+          when: '2025',
+          what: 'Nazik Rafik Hariri Graduate Studies Award',
+          href: 'https://www.rhu.edu.lb/media-room/news/rhu-commencement-2025-a-tribute-to-legacy-learning-and-new-beginnings',
+          note: 'Graduated valedictorian with a 4.0/4.0 CGPA and a 100% master’s scholarship.',
+        },
+        {
+          when: '2025',
+          what: 'Best Graduating Project, RHU Engineering Jury',
+          href: workHref('posture-aware-classroom-desk', VN),
+        },
+        {
+          when: '2025',
+          what: 'Public Choice first prize, National FYP Demo Day',
+          note: 'With the OmniSign team.',
+          href: workHref('omnisign-lebanese-sign-language', VN),
+        },
+        {
+          when: '2025',
+          what: 'CRDP certificate of appreciation',
+          note: 'From CRDP Lebanon, in April 2025, for my volunteer work with the NASA Space Apps Beirut team.',
+        },
+        {
+          when: '2024',
+          what: 'Third place, Disaster Assistance and Response Engineering (DARE) at LAU',
+          note: 'For the landmine detection and extraction robot, with the RHU Robotics and Technology Club team.',
+          href: workHref('landmine-detection-extraction-robot', VN),
+        },
+        {
+          when: '2023',
+          what: 'Second place in Lebanon, ASME EFx',
+          note: 'A quick-build vehicle competition at NDU, with Ibrahim and Wassim Ghaddar.',
+          href: 'https://rhu.edu.lb/media-room/news/rhu-achieves-a-glorious-win-in-the-2023-asme-efx-competition',
+        },
+        {
+          when: '2023',
+          what: 'World Robot Olympiad, Future Engineers',
+          note: 'Second place with the Brainiacs, Wassim Ghaddar and me.',
+          href: workHref('brainiacs-autonomous-race-car', VN),
+        },
+        {
+          when: '2021',
+          what: 'NASA Space Apps Lebanon, Distinctive Team Award',
         },
       ],
     },
@@ -207,65 +255,15 @@ export const about: {
       ],
     },
     {
-      id: 'awards',
-      title: 'Awards',
-      photos: [
-        {
-          src: '/images/authority/awards/with-trophy.jpg',
-          alt: 'Rami Kronbi holding a large trophy in the RHU mechanical engineering lab, in front of a table of competition robots.',
-          caption:
-            'With one of our competition trophies, in front of the robots that won them.',
-        },
-        {
-          src: '/images/authority/awards/trophies-shelf.jpg',
-          alt: 'A row of seven gold trophies on a shelf in the RHU engineering lab.',
-          caption: 'The trophies my teams and I brought back to RHU’s lab.',
-        },
-      ],
+      id: 'education',
+      title: 'Education',
       entries: [
         {
-          when: '2025',
-          what: 'Nazik Rafik Hariri Graduate Studies Award',
+          when: '2021 – 2025',
+          what: 'Bachelor of Mechatronics Engineering',
+          where: 'Rafik Hariri University (RHU), Lebanon',
+          note: 'CGPA 4.0/4.0, class valedictorian.',
           href: 'https://www.rhu.edu.lb/media-room/news/rhu-commencement-2025-a-tribute-to-legacy-learning-and-new-beginnings',
-          note: 'Graduated valedictorian with a 4.0/4.0 CGPA and a 100% master’s scholarship.',
-        },
-        {
-          when: '2025',
-          what: 'Best Graduating Project, RHU Engineering Jury',
-          href: workHref('posture-aware-classroom-desk', VN),
-        },
-        {
-          when: '2025',
-          what: 'Public Choice first prize, National FYP Demo Day',
-          note: 'With the OmniSign team.',
-          href: workHref('omnisign-lebanese-sign-language', VN),
-        },
-        {
-          when: '2025',
-          what: 'CRDP certificate of appreciation',
-          note: 'From CRDP Lebanon, in April 2025, for my volunteer work with the NASA Space Apps Beirut team.',
-        },
-        {
-          when: '2024',
-          what: 'Third place, Disaster Assistance and Response Engineering (DARE) at LAU',
-          note: 'For the landmine detection and extraction robot, with the RHU Robotics and Technology Club team.',
-          href: workHref('landmine-detection-extraction-robot', VN),
-        },
-        {
-          when: '2023',
-          what: 'Second place in Lebanon, ASME EFx',
-          note: 'A quick-build vehicle competition at NDU, with Ibrahim and Wassim Ghaddar.',
-          href: 'https://rhu.edu.lb/media-room/news/rhu-achieves-a-glorious-win-in-the-2023-asme-efx-competition',
-        },
-        {
-          when: '2023',
-          what: 'World Robot Olympiad, Future Engineers',
-          note: 'Second place with the Brainiacs, Wassim Ghaddar and me.',
-          href: workHref('brainiacs-autonomous-race-car', VN),
-        },
-        {
-          when: '2021',
-          what: 'NASA Space Apps Lebanon, Distinctive Team Award',
         },
       ],
     },

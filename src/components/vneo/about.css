@@ -1,0 +1,75 @@
+/*
+ * About (about/page.tsx): the short version first (say.css), a way to jump to
+ * any part, then the record, each part's name beside what it holds so the
+ * page uses its whole width.
+ */
+/* (Writing sets its groups the same way) */
+[data-vneo] .vn-about .vn-notes-list {
+  max-width: none;
+  margin-top: 0;
+}
+[data-vneo] .vn-about .vn-about-sec {
+  max-width: none;
+  scroll-margin-top: 90px;
+}
+[data-vneo] .vn-about .vn-about-sec h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+/* a title that is a link has room for a finger, without moving the lines apart */
+[data-vneo] .vn-about .vn-about-list h3 a {
+  display: inline-block;
+  margin: -9px 0;
+  padding: 9px 0;
+}
+[data-vneo] .vn-about .vn-about-when {
+  color: var(--sage);
+}
+[data-vneo] .vn-about .vn-about-shot {
+  max-width: none;
+  margin-top: clamp(56px, 7vw, 110px);
+}
+@media (min-width: 1000px) {
+  [data-vneo] .vn-about .vn-about-sec {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: clamp(24px, 3vw, 56px);
+    padding-top: 26px;
+    border-top: 1px solid var(--hair2);
+  }
+  [data-vneo] .vn-about .vn-about-sec > :not(h2) {
+    grid-column: 2;
+  }
+  [data-vneo] .vn-about .vn-about-photos {
+    margin-top: 4px;
+  }
+  [data-vneo] .vn-about .vn-about-list li:first-child,
+  [data-vneo] .vn-about .vn-notes-list li:first-child a {
+    border-top: 0;
+  }
+  [data-vneo] .vn-about .vn-notes-list li:first-child a {
+    padding-top: 6px;
+  }
+  [data-vneo] .vn-about .vn-about-sec > h2 + .vn-about-list li:first-child {
+    padding-top: 6px;
+  }
+}
+/* two pictures stay side by side on a phone, so a part starts with its words in view */
+@media (max-width: 760px) {
+  [data-vneo] .vn-about .vn-about-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  [data-vneo] .vn-about .vn-about-photos img {
+    aspect-ratio: 1;
+  }
+  [data-vneo] .vn-about .vn-about-photos figcaption {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  [data-vneo] .vn-about .vn-about-list li {
+    padding: 14px 0;
+  }
+}

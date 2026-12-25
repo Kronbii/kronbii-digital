@@ -1,9 +1,6 @@
 'use client'
 
-import { gsap } from 'gsap'
 import { useEffect, useRef, useState } from 'react'
-
-import { B } from '@/components/v7/tempo'
 
 import { finePointer, useRun } from './use-run'
 
@@ -12,11 +9,16 @@ import { finePointer, useRun } from './use-run'
  * a real 50 cm satellite picture, resting in the
  * site's Sage duotone, and a lens that shows the same ground through my
  * super-resolution model, sharp and in colour, its rim fringed green and
- * magenta. A mouse carries the lens; a finger taps where to look; left alone
+ * amber. A mouse carries the lens; a finger taps where to look; left alone
  * it drifts slowly over the picture while it is on screen. A survey grid and
  * a scale bar sit over it, for the surveying side of the work. Two scenes:
  * North Carolina after Hurricane Helene, and Los Angeles after the January
  * 2025 fires.
+ *
+ * The glass is a round window with the sharp picture behind it, and it moves by
+ * transform alone: the window one way, the picture the other, so the graphics
+ * chip slides two finished pictures. As a clip path it repainted both of them
+ * on every frame it drifted, the slowest thing on the page (2026-12-22).
  */
 
 export interface LensScene {
@@ -74,63 +76,57 @@ export function Lens({
   // the lens: follows a mouse a beat behind, goes where a finger taps, and drifts when left alone
   useEffect(() => {
     const el = root.current
-    if (!el) return
-    const b = () => el.getBoundingClientRect()
-    const place = (nx: number, ny: number, now?: boolean) => {
-      const r = b()
-      if (now) {
-        xTo(nx * r.width, nx * r.width)
-        yTo(ny * r.height, ny * r.height)
-      } else {
-        xTo(nx * r.width)
-        yTo(ny * r.height)
+    const glass = el?.querySelector<HTMLElement>('.vn-lens-glass')
+    const see = el?.querySelector<HTMLElement>('.vn-lens-see')
+    const ring = el?.querySelector<HTMLElement>('.vn-lens-ring')
+    if (!el || !glass || !see || !ring) return
+    let w = 0
+    let h = 0
+    let r = 0
+    // where it is and where it is going, as shares of the picture
+    const now = { x: 0.62, y: 0.48 }
+    const goal = { ...now }
+    const draw = () => {
+      const x = now.x * w - r
+      const y = now.y * h - r
+      glass.style.transform =
+        ring.style.transform = `translate3d(${x}px, ${y}px, 0)`
+      see.style.transform = `translate3d(${-x}px, ${-y}px, 0)`
+    }
+    const fit = () => {
+      w = el.clientWidth
+      h = el.clientHeight
+      r = ring.offsetWidth / 2
+      see.style.width = `${w}px`
+      see.style.height = `${h}px`
+      draw()
+    }
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    fit()
+    if (!on) return () => ro.disconnect()
+
+    const aim = (e: PointerEvent) => {
+      const b = el.getBoundingClientRect()
+      goal.x = (e.clientX - b.left) / b.width
+      goal.y = (e.clientY - b.top) / b.height
+      if (still) {
+        Object.assign(now, goal)
+        draw()
       }
     }
-    const xTo = gsap.quickTo(el, '--lx', {
-      duration: still ? 0.001 : 0.9 * B,
-      ease: 'power3.out',
-    })
-    const yTo = gsap.quickTo(el, '--ly', {
-      duration: still ? 0.001 : 0.9 * B,
-      ease: 'power3.out',
-    })
-    const vTo = gsap.quickTo(el, '--lv', {
-      duration: 0.6 * B,
-      ease: 'power2.out',
-    })
-    place(0.62, 0.48, true)
-    if (!on) return
-
     let held = 0 // until when the visitor's own placing holds
-    let last = { x: 0, y: 0, t: 0 }
-    let calm = 0
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
-      const r = b()
-      place((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+      aim(e)
       held = Infinity
-      // a fast pointer disperses the rim into its two colours
-      if (!still && last.t) {
-        const dt = Math.max(8, e.timeStamp - last.t)
-        vTo(
-          Math.min(
-            6,
-            (Math.hypot(e.clientX - last.x, e.clientY - last.y) / dt) * 3
-          )
-        )
-        window.clearTimeout(calm)
-        calm = window.setTimeout(() => vTo(0), 90)
-      }
-      last = { x: e.clientX, y: e.clientY, t: e.timeStamp }
     }
     const leave = () => {
       held = performance.now() + 2500
-      last = { x: 0, y: 0, t: 0 }
     }
     const tap = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') return
-      const r = b()
-      place((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+      aim(e)
       held = performance.now() + 6000
     }
     el.addEventListener('pointermove', move)
@@ -140,31 +136,33 @@ export function Lens({
     // left alone: a slow figure of eight over the picture
     let raf = 0
     let t0 = performance.now()
+    let last = t0
     let wasHeld = false
     const frame = el.closest('.vn-gal-slide')
-    const drift = (now: number) => {
-      if (frame && !frame.hasAttribute('data-on')) {
-        raf = requestAnimationFrame(drift)
-        return
-      }
-      if (now < held) wasHeld = true
+    const drift = (t: number) => {
+      raf = requestAnimationFrame(drift)
+      const dt = Math.min(0.05, (t - last) / 1000)
+      last = t
+      if (frame && !frame.hasAttribute('data-on')) return
+      if (t < held) wasHeld = true
       else {
         if (wasHeld) {
-          t0 = now
+          t0 = t
           wasHeld = false
         }
-        const t = (now - t0) / 1000
-        place(
-          0.5 + 0.26 * Math.sin(t * 0.31 + 0.5),
-          0.5 + 0.22 * Math.sin(t * 0.62)
-        )
+        const s = (t - t0) / 1000
+        goal.x = 0.5 + 0.26 * Math.sin(s * 0.31 + 0.5)
+        goal.y = 0.5 + 0.22 * Math.sin(s * 0.62)
       }
-      raf = requestAnimationFrame(drift)
+      const k = 1 - Math.exp(-dt * 7)
+      now.x += (goal.x - now.x) * k
+      now.y += (goal.y - now.y) * k
+      draw()
     }
     if (!still) raf = requestAnimationFrame(drift)
     return () => {
       cancelAnimationFrame(raf)
-      window.clearTimeout(calm)
+      ro.disconnect()
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerleave', leave)
       el.removeEventListener('pointerdown', tap)
@@ -189,14 +187,6 @@ export function Lens({
               loading="lazy"
               decoding="async"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="vn-lens-out"
-              src={s.output}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
           </div>
         ))}
         {quiet ? null : (
@@ -214,6 +204,21 @@ export function Lens({
             ))}
           </svg>
         )}
+        <span className="vn-lens-glass" aria-hidden="true">
+          <span className="vn-lens-see">
+            {scenes.map((s, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={s.id}
+                data-on={i === at ? '' : undefined}
+                src={s.output}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </span>
+        </span>
         <span className="vn-lens-ring" aria-hidden="true">
           <i />
           <b>{outLabel}</b>

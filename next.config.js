@@ -14,6 +14,12 @@ const nextConfig = {
     return [
       { source: '/vneo', destination: '/', permanent: true },
       { source: '/vneo/:path*', destination: '/:path*', permanent: true },
+      // the old share picture, for link previews that still ask for it
+      {
+        source: '/images/vneo/rami-kronbi-card.jpg',
+        destination: '/images/vneo/rami-kronbi-share.jpg',
+        permanent: true,
+      },
       // a topic taken off the site
       { source: '/topics/local-first-software', destination: '/topics', permanent: true },
       // the satellite project grew into aerial (drone and satellite) super-resolution

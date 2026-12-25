@@ -17,6 +17,7 @@ import { getArticle, getProject, readyArticles } from '@/content/authority'
 import { mediaSize } from '@/content/v2/media-size'
 import { sourceKindLabel } from '@/content/v2/record'
 import { HOME, VN, racePhoto, workHref, writingHref } from '@/content/vneo/site'
+import { Eye, Go } from '@/components/vneo/go'
 
 /** A picture's intrinsic size, so the page does not shift as it loads. */
 const sizeOf = (m: { src: string; width?: number; height?: number }) => {
@@ -101,9 +102,11 @@ export default async function VneoArticle({ params }: Props) {
           <h1 data-lens="">{a.title}</h1>
           <p className="vn-article-dek">{a.dek}</p>
           {companion ? (
-            <Link className="v7-go" href={workHref(companion.slug, VN)}>
-              The project: {companion.title.split(' — ')[0]} →
-            </Link>
+            <p className="vn-article-go">
+              <Go href={workHref(companion.slug, VN)} kind="side">
+                The project: {companion.title.split(' — ')[0]}
+              </Go>
+            </p>
           ) : null}
           {hero ? (
             <figure className="vn-article-hero">
@@ -147,11 +150,17 @@ export default async function VneoArticle({ params }: Props) {
             <ul className="v7-sources">
               {a.sources.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} rel="noopener" target="_blank">
+                  <a
+                    className="vn-has-eye"
+                    href={s.href}
+                    rel="noopener"
+                    target="_blank"
+                  >
                     <span className="v7-source-k">
                       {sourceKindLabel[s.kind]}
                     </span>
-                    <span className="v7-source-l">{s.label} ↗</span>
+                    <span className="v7-source-l">{s.label}</span>
+                    <Eye way="out" />
                     {s.note ? (
                       <span className="v7-source-n">{s.note}</span>
                     ) : null}
@@ -164,9 +173,13 @@ export default async function VneoArticle({ params }: Props) {
         </section>
         <nav className="vn-article-foot" aria-label="More writing">
           <BackButton fallback={`${VN}/writing`} label="Back" />
-          <Link className="vn-article-next" href={writingHref(next.slug)}>
+          <Link
+            className="vn-article-next vn-has-eye"
+            href={writingHref(next.slug)}
+          >
             <span>Next note</span>
-            <b>{next.title} →</b>
+            <b>{next.title}</b>
+            <Eye />
           </Link>
         </nav>
       </article>

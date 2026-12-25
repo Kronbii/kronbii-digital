@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AutoVideo } from '@/components/vneo/auto-video'
 import { showcase, vneo, VN } from '@/content/vneo/site'
 
-import { Motion, fitStyle, fitVars, playIn, restIn } from './motion'
+import { Motion, fitStyle, fitVars } from './motion'
+import { playIn, restIn } from './play'
 import { Slate } from './slate'
 
 /*

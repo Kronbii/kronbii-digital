@@ -25,7 +25,7 @@
 [data-vneo] .vn-diagram-plate > figure > div {
   padding: clamp(16px, 4cqi, 32px);
   border: 0;
-  border-radius: 32px;
+  border-radius: calc(32px * var(--round));
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--hair);
 }
@@ -56,7 +56,7 @@
 [data-vneo] .vn-diagram-plate > figure > div > div > div {
   padding: 14px 16px;
   border: 1px solid var(--hair2);
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: var(--raised);
   color: var(--ink);
   font-size: 0.9rem;
@@ -159,7 +159,7 @@
   height: auto;
   max-width: 100%;
   max-height: min(calc(72 * var(--svh, 1svh)), 680px);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--round));
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--hair);
 }
@@ -188,7 +188,7 @@
 [data-vneo] .vn-article-code {
   margin: 28px 0;
   padding: 18px 20px;
-  border-radius: 14px;
+  border-radius: calc(14px * var(--round));
   background: rgba(var(--ink-rgb), 0.04);
   box-shadow: 0 0 0 1px var(--hair);
   overflow-x: auto;
@@ -211,7 +211,7 @@
   width: 100%;
   max-height: calc(72 * var(--svh, 1svh));
   object-fit: contain;
-  border-radius: 26px;
+  border-radius: calc(26px * var(--round));
   background: #121614;
   box-shadow: 0 0 0 1px var(--hair);
 }
@@ -223,7 +223,7 @@
 [data-vneo] .v7-media video {
   display: block;
   width: 100%;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--round));
   background: #121614;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -255,7 +255,7 @@
   height: auto;
   max-height: calc(72 * var(--vh, 1vh));
   object-fit: contain;
-  border-radius: 18px;
+  border-radius: calc(18px * var(--round));
   box-shadow: 0 0 0 1px var(--hair);
   background: var(--surface);
 }

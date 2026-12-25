@@ -1,6 +1,7 @@
 import {
   Bricolage_Grotesque,
   Newsreader,
+  Spline_Sans,
   Spline_Sans_Mono,
 } from 'next/font/google'
 import Link from 'next/link'
@@ -13,7 +14,12 @@ import { RaMark } from '@/components/vneo/emblem'
 import { Lens } from '@/components/vneo/lens'
 import { Menu } from '@/components/vneo/menu'
 import { Sound } from '@/components/vneo/sound'
+import { Nav } from '@/components/vneo/nav'
+import { THEME_SCRIPT, ThemeToggle } from '@/components/vneo/theme'
+import '@/components/vneo/go.css'
+import '@/components/vneo/cursor.css'
 import '@/components/vneo/vneo.css'
+import '@/components/vneo/theme.css'
 import { HOME, vneoChrome } from '@/content/vneo/site'
 
 const display = Bricolage_Grotesque({
@@ -34,6 +40,16 @@ const mono = Spline_Sans_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-v7-mono',
+  preload: false,
+})
+
+/** The face of the controls: the mono's own sibling (go.css). */
+const ui = Spline_Sans({
+  subsets: ['latin'],
+  // the one weight labels use: a third of the variable file
+  weight: '500',
+  display: 'swap',
+  variable: '--font-vn-ui',
 })
 
 /**
@@ -50,8 +66,12 @@ export default function VneoLayout({
       data-v7=""
       data-vneo=""
       data-lenis-prevent=""
-      className={`${display.variable} ${serif.variable} ${mono.variable}`}
+      className={`${display.variable} ${serif.variable} ${mono.variable} ${ui.variable}`}
     >
+      {/* here rather than in the root's viewport, which writes it again on every page change */}
+      <meta name="theme-color" content="#191914" />
+      {/* the look the visitor picked, before anything is painted */}
+      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <a className="v7-skip" href="#v7-main">
         {vneoChrome.skip}
       </a>
@@ -63,13 +83,8 @@ export default function VneoLayout({
         >
           <RaMark />
         </Link>
-        <nav className="v7-nav" aria-label="Primary">
-          {vneoChrome.nav.map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+        <Nav />
+        <ThemeToggle />
         <Sound />
         <Menu />
       </header>
