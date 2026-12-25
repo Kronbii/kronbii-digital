@@ -1,0 +1,162 @@
+/*
+ * The two looks. (palettes.ts works out the other colours being compared, in
+ * development only.)
+ *
+ * Light is a sage grey you can look at for an hour: the page sits at about 88 %
+ * lightness, cards are a step lighter than it, wells a step darker, and nothing
+ * is white. Sage itself turns deep, so it still reads as text. Photographs,
+ * footage and the drawn scenes keep a dark plate under them.
+ */
+:root {
+  --page: #161a17;
+  /* corners, between a pill and a box: every picture's and card's radius is drawn at
+     this share of its old size, and everything you press has the second */
+  --round: 0.6;
+  --go-r: 12px;
+}
+/* how far the green and magenta part as something comes into focus (1 is as it was; lens.tsx has its own gain) */
+:root {
+  --fr-k: 0.35;
+}
+:root [data-v7] {
+  /* lifted off black: still dark, and its cards have edges again */
+  --bg: #161a17;
+  --bg-rgb: 22, 26, 23;
+  --surface: #1e2420;
+  --raised: #28302a;
+  --sunk: #101411;
+  --ink3: rgba(238, 241, 236, 0.56);
+  --hair: rgba(238, 241, 236, 0.13);
+  --hair2: rgba(238, 241, 236, 0.25);
+}
+:root [data-vneo] {
+  --ground: var(--surface);
+  --ground-rgb: 30, 36, 32;
+}
+
+/* ---------- light ---------- */
+:root[data-theme='light'] {
+  --page: #dde3d8;
+}
+:root[data-theme='light']:has([data-v7]),
+:root[data-theme='light']:has([data-v7]) body {
+  color-scheme: light;
+}
+:root[data-theme='light'] [data-v7] {
+  --bg: #dde3d8;
+  --bg-rgb: 221, 227, 216;
+  --surface: #e8ece4;
+  --raised: #f1f4ee;
+  --sunk: #d0d7ca;
+  --ink: #1b211c;
+  --ink-rgb: 27, 33, 28;
+  --ink2: rgba(27, 33, 28, 0.8);
+  --ink3: rgba(27, 33, 28, 0.68);
+  --hair: rgba(27, 33, 28, 0.16);
+  --hair2: rgba(27, 33, 28, 0.3);
+  --sage: #3f5c33;
+  --sage-rgb: 63, 92, 51;
+  --sage2: #2f4726;
+  --sage-ink: #f1f4ee;
+  --fr-g: 88, 160, 56;
+  --fr-m: 196, 82, 172;
+  --ground-rgb: 232, 236, 228;
+  --accent2-rgb: 47, 71, 38;
+}
+/* ---------- what stays dark in the light: footage, scenes, and what is drawn on them ---------- */
+:root[data-theme='light']
+  [data-v7]
+  :is(
+    .v7-frame,
+    .v6-frame,
+    .vn-dark,
+    .vn-h6-lock,
+    .vn-lens,
+    .vn-lens-pick,
+    .vn-turn-hint,
+    .vn-scene-tag,
+    .vn-gal-stage,
+    .vn-gal-arrow,
+    .vn-gal-thumbs,
+    .vn-theater
+  ) {
+  --bg: #161a17;
+  --bg-rgb: 22, 26, 23;
+  --surface: #1e2420;
+  --raised: #28302a;
+  --sunk: #101411;
+  --ground: #1e2420;
+  --ground-rgb: 30, 36, 32;
+  --ink: #eef1ec;
+  --ink-rgb: 238, 241, 236;
+  --ink2: rgba(238, 241, 236, 0.74);
+  --ink3: rgba(238, 241, 236, 0.56);
+  --hair: rgba(238, 241, 236, 0.13);
+  --hair2: rgba(238, 241, 236, 0.25);
+  --sage: #b7d3a8;
+  --sage-rgb: 183, 211, 168;
+  --sage2: #d0e6c4;
+  --sage-ink: #10180d;
+  --fr-g: 166, 230, 143;
+  --fr-m: 224, 143, 208;
+  color: var(--ink);
+}
+
+/* ---------- the toggle ---------- */
+[data-vneo] .vn-theme {
+  position: relative;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-vneo] .vn-theme :is(.vn-theme-sun, .vn-theme-moon) {
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.2s;
+}
+/* it shows what a press gives: the sun in the dark, the moon in the light */
+[data-vneo] .vn-theme-moon,
+:root[data-theme='light'] [data-vneo] .vn-theme-sun {
+  opacity: 0;
+  transform: rotate(-50deg) scale(0.6);
+}
+:root[data-theme='light'] [data-vneo] .vn-theme-moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* the new look opens out of the button */
+:root[data-flip]::view-transition-old(root) {
+  animation: none;
+}
+:root[data-flip]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: vn-flip 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes vn-flip {
+  from {
+    clip-path: inset(
+      var(--flip-y) calc(100% - var(--flip-x)) calc(100% - var(--flip-y))
+        var(--flip-x)
+    );
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .vn-theme * {
+    transition: none;
+  }
+}
+
+/* ---------- the page's own scrollbar, where there is a mouse ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html:has([data-v7]) {
+    scrollbar-width: thin;
+    scrollbar-color: #6f8a62 transparent;
+  }
+}

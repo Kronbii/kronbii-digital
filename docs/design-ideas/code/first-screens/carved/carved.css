@@ -1,0 +1,52 @@
+/* Carved (carved.tsx): the signature as large as it goes, and one row under it. */
+[data-vneo] .hr-carved {
+  /* the cut's own colours: the page, its lit side and its side in shade */
+  --page: var(--bg);
+  --lit: color-mix(in oklab, var(--sage) 55%, var(--ink));
+  --shade: #070705;
+  --word: min(
+    100vw - 2 * var(--gutter),
+    calc((100 * var(--svh, 1svh) - 250px) * 4.5)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 84px var(--gutter) clamp(32px, calc(5.5 * var(--svh, 1svh)), 60px);
+  overflow: clip;
+}
+:root[data-theme='light'] [data-vneo] .hr-carved {
+  --lit: #fbfbf4;
+  --shade: color-mix(in oklab, var(--sage) 72%, var(--bg));
+}
+[data-vneo] .hr-carved-word {
+  position: relative;
+  width: var(--word);
+  aspect-ratio: 4579 / 992;
+  margin: auto;
+}
+[data-vneo] :is(.hr-carved-word svg, .hr-carved-word canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the plain drawing, for a browser that cannot light it */
+[data-vneo] .hr-carved-word svg {
+  fill: var(--shade);
+  opacity: 0;
+}
+[data-vneo] .hr-carved-word[data-lit='no'] svg {
+  opacity: 1;
+}
+@media (max-width: 760px), (orientation: portrait) {
+  [data-vneo] .hr-carved {
+    --word: calc(100vw - 1.1 * var(--gutter));
+    padding-bottom: 40px;
+  }
+  [data-vneo] .hr-carved-word {
+    margin: auto calc(var(--gutter) * -0.45);
+  }
+}

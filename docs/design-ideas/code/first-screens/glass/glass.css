@@ -1,0 +1,45 @@
+/* Glass (glass.tsx): the name, the emblem in glass over it, and one row under them. */
+[data-vneo] .hr-glass {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(20px, calc(4 * var(--svh, 1svh)), 44px);
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 92px var(--gutter) clamp(32px, calc(5.5 * var(--svh, 1svh)), 60px);
+  overflow: clip;
+  isolation: isolate;
+}
+[data-vneo] .hr-glass-name {
+  align-self: center;
+  width: min(100%, calc((100 * var(--svh, 1svh) - 250px) * 2.32));
+  fill: var(--ink);
+}
+[data-vneo] .hr-glass-bird {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+[data-vneo] .hr-glass-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 40px;
+}
+[data-vneo] .hr-glass-foot p {
+  font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+@media (max-width: 640px) {
+  [data-vneo] .hr-glass-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

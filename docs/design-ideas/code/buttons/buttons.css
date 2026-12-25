@@ -1,0 +1,311 @@
+/*
+ * Buttons being tried against Cell (development only; the panel writes data-btn
+ * on <html>). All four are drawn from things that are only Rami's: his emblem,
+ * Arabic writing, and the green and magenta his pictures come into focus from.
+ */
+[data-vneo] .vn-eye > .vn-bird {
+  display: none;
+}
+:root:is([data-btn='bird'], [data-btn='kashida']) [data-vneo] .vn-eye > svg {
+  display: none;
+}
+:root:is([data-btn='bird'], [data-btn='kashida'])
+  [data-vneo]
+  .vn-eye
+  > .vn-bird {
+  --turn: 0deg;
+  --on: 0%;
+  display: block;
+  width: 20px;
+  height: 17px;
+  transform: rotate(var(--turn)) translateX(var(--on));
+  transition: none;
+}
+:root[data-btn] [data-vneo] .vn-eye[data-way='left'] > .vn-bird {
+  --turn: 180deg;
+}
+:root[data-btn] [data-vneo] .vn-eye[data-way='down'] > .vn-bird {
+  --turn: 48deg;
+}
+:root[data-btn] [data-vneo] .vn-eye[data-way='out'] > .vn-bird {
+  --turn: -45deg;
+}
+/* none of them has Cell's tile */
+:root:is(
+    [data-btn='bird'],
+    [data-btn='kashida'],
+    [data-btn='beak'],
+    [data-btn='focus']
+  )
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])::before {
+  clip-path: none;
+  background: none;
+}
+:root:is(
+    [data-btn='bird'],
+    [data-btn='kashida'],
+    [data-btn='beak'],
+    [data-btn='focus']
+  )
+  [data-vneo]
+  .vn-go[data-kind='main'],
+:root:is(
+    [data-btn='bird'],
+    [data-btn='kashida'],
+    [data-btn='beak'],
+    [data-btn='focus']
+  )
+  [data-vneo]
+  .vn-go[data-kind='main']
+  .vn-eye {
+  color: var(--sage-ink);
+}
+
+/* ---------- Bird: the arrow is his emblem, and it flies through ---------- */
+:root[data-btn='bird'] [data-vneo] .vn-eye {
+  overflow: hidden;
+}
+:root[data-btn='bird']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side']) {
+  gap: 6px;
+}
+:root[data-btn='bird']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])
+  .vn-bird {
+  width: 24px;
+  height: 21px;
+}
+@keyframes vn-fly {
+  0% {
+    transform: rotate(var(--turn)) translateX(0);
+  }
+  45% {
+    transform: rotate(var(--turn)) translateX(190%);
+    animation-timing-function: step-end;
+  }
+  46% {
+    transform: rotate(var(--turn)) translateX(-190%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    transform: rotate(var(--turn)) translateX(0);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-btn='bird']
+    [data-vneo]
+    :is(.vn-go, .vn-has-eye):hover
+    .vn-eye
+    .vn-bird {
+    animation: vn-fly 0.62s cubic-bezier(0.6, 0, 0.9, 0.4) both;
+  }
+}
+@media (hover: hover) {
+  :root:is([data-btn='bird'], [data-btn='kashida'], [data-btn='focus'])
+    [data-vneo]
+    .vn-go[data-kind='main']:hover {
+    background-color: var(--sage2);
+    color: var(--sage-ink);
+  }
+}
+
+/* ---------- Kashida: a word is stretched, the way Arabic stretches a line ---------- */
+:root[data-btn='kashida']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side']) {
+  gap: 0;
+  padding: 0 32px;
+}
+:root[data-btn='kashida'] [data-vneo] .vn-go .vn-eye {
+  position: relative;
+  width: 42px;
+  height: 30px;
+  margin-left: 10px;
+  background: none;
+  justify-items: end;
+}
+:root[data-btn='kashida'] [data-vneo] .vn-go .vn-eye::before {
+  content: '';
+  position: absolute;
+  right: 17px;
+  top: calc(50% - 1.5px);
+  width: 46px;
+  height: 3px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 34%, 100% 66%, 0 100%);
+  transform: scaleX(0.5);
+  transform-origin: 100% 50%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-btn='kashida'] [data-vneo] .vn-go .vn-bird {
+  --turn: 0deg !important;
+}
+:root[data-btn='kashida']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])
+  :is(.vn-go-t, .vn-go-n, .vn-eye) {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  :root[data-btn='kashida'] [data-vneo] .vn-go:hover .vn-eye::before {
+    transform: scaleX(1.02);
+  }
+  :root[data-btn='kashida']
+    [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):hover
+    :is(.vn-go-t, .vn-go-n) {
+    transform: translateX(-12px);
+  }
+  :root[data-btn='kashida']
+    [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):hover
+    .vn-eye {
+    transform: translateX(12px);
+  }
+  :root[data-btn='kashida'] [data-vneo] .vn-go[data-kind='text']:hover .vn-eye {
+    background: none;
+    color: var(--sage);
+  }
+}
+
+:root[data-btn='kashida'] [data-vneo] .vn-go[data-kind='text'] .vn-eye {
+  width: 56px;
+  margin-left: 4px;
+}
+:root[data-btn='kashida'] [data-vneo] .vn-go[data-kind='text'] .vn-eye::before {
+  width: 38px;
+}
+
+/* ---------- Beak: the button itself points, with the emblem's own curve ---------- */
+:root[data-btn='beak']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side']) {
+  padding: 0 40px 0 20px;
+  background: none !important;
+}
+:root[data-btn='beak']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])
+  .vn-eye {
+  display: none;
+}
+:root[data-btn='beak']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])::before {
+  --beak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0C7 0 10 3 13 8 17 15.500 24 20.500 34 23 24 25.500 17 30.500 13 38 10 43 7 46 0 46Z'/%3E%3C/svg%3E");
+  right: 6px;
+  border-radius: var(--go-r) 0 0 var(--go-r);
+  background: var(--sage);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / calc(100% - 33.5px) 100% no-repeat,
+    var(--beak) 100% 0 / 34px 100% no-repeat;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / calc(100% - 33.5px) 100% no-repeat,
+    var(--beak) 100% 0 / 34px 100% no-repeat;
+  transition:
+    right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s;
+}
+:root[data-btn='beak'] [data-vneo] .vn-go[data-kind='side']::before {
+  background: rgba(var(--ink-rgb), 0.11);
+}
+@media (hover: hover) {
+  :root[data-btn='beak'] [data-vneo] .vn-go[data-kind='main']:hover {
+    color: var(--sage-ink);
+  }
+  :root[data-btn='beak']
+    [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):hover::before {
+    right: -4px;
+  }
+  :root[data-btn='beak'] [data-vneo] .vn-go[data-kind='main']:hover::before {
+    background: var(--sage2);
+  }
+  :root[data-btn='beak'] [data-vneo] .vn-go[data-kind='side']:hover::before {
+    background: rgba(var(--ink-rgb), 0.18);
+  }
+}
+
+:root[data-btn='beak'] [data-vneo] :not(.vn-go) > .vn-eye:not(.is-corner),
+:root[data-btn='beak'] [data-vneo] .vn-go[data-kind='text'] .vn-eye {
+  --turn: 0deg;
+  width: 20px;
+  height: 24px;
+  border-radius: 0;
+  background-color: rgba(var(--ink-rgb), 0.42);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0C7 0 10 3 13 8 17 15.500 24 20.500 34 23 24 25.500 17 30.500 13 38 10 43 7 46 0 46Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0C7 0 10 3 13 8 17 15.500 24 20.500 34 23 24 25.500 17 30.500 13 38 10 43 7 46 0 46Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  transform: rotate(var(--turn));
+}
+:root[data-btn='beak'] [data-vneo] :not(.vn-go) > .vn-eye:not(.is-corner) svg,
+:root[data-btn='beak'] [data-vneo] .vn-go[data-kind='text'] .vn-eye svg {
+  display: none;
+}
+@media (hover: hover) {
+  :root[data-btn='beak'] [data-vneo] .vn-has-eye:hover .vn-eye:not(.is-corner),
+  :root[data-btn='beak'] [data-vneo] .vn-go[data-kind='text']:hover .vn-eye {
+    background-color: var(--sage);
+  }
+}
+:root[data-btn='beak'] [data-vneo] .vn-eye[data-way='left'] {
+  --turn: 180deg !important;
+}
+:root[data-btn='beak'] [data-vneo] .vn-eye[data-way='down'] {
+  --turn: 90deg !important;
+}
+:root[data-btn='beak'] [data-vneo] .vn-eye[data-way='out'] {
+  --turn: -45deg !important;
+}
+
+/* ---------- Focus: its edge is split into green and magenta until you point at it ---------- */
+:root[data-btn='focus']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side']) {
+  gap: 0;
+}
+:root[data-btn='focus']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])::before,
+:root[data-btn='focus']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid rgba(var(--fr-g), 0.85);
+  border-radius: inherit;
+  transform: translateX(-3px);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s;
+}
+:root[data-btn='focus']
+  [data-vneo]
+  .vn-go:is([data-kind='main'], [data-kind='side'])::after {
+  border-color: rgba(var(--fr-m), 0.85);
+  transform: translateX(3px);
+}
+@media (hover: hover) {
+  :root[data-btn='focus']
+    [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):hover::before,
+  :root[data-btn='focus']
+    [data-vneo]
+    .vn-go:is([data-kind='main'], [data-kind='side']):hover::after {
+    transform: none;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-btn] [data-vneo] .vn-go :is(*, *::before),
+  :root[data-btn] [data-vneo] .vn-go::before,
+  :root[data-btn] [data-vneo] .vn-go::after {
+    transition: none !important;
+  }
+}
