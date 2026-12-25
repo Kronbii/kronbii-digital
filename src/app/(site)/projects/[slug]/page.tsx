@@ -9,9 +9,16 @@ import { RACE_PHOTO, racePhoto } from '@/content/vneo/site'
 
 /** Imagen's photographs belong to its client: its card stays the site's. */
 const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
-/** A project whose first photograph is not the one to share: the car's refined photo, not the old one on the bench. */
+/** A project whose first picture is not the one to share: the car's refined photo, not the old one on the bench; the drone, not a plot. */
 const CARD_PHOTO: Record<string, string> = {
   'brainiacs-autonomous-race-car': RACE_PHOTO,
+  'quadrotor-rotor-fault-recovery':
+    '/images/authority/quadrotor-rotor-fault-recovery/recovery-og.jpg',
+  'ice-engine-simulator': '/images/authority/ice-engine/engine-cut-og.jpg',
+  'drone-control-bootcamp':
+    '/images/authority/drone-control-bootcamp/rig-og.jpg',
+  'esp32-barn-door-star-tracker':
+    '/images/authority/esp32-barn-door-star-tracker/tracker-og.jpg',
 }
 
 interface Props {

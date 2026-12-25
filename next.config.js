@@ -9,6 +9,20 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  // pictures, clips and music keep for a day on the visitor's side, and for a month
+  // while a newer one is looked for: a second visit draws them at once. A file that
+  // changes gets a new name, or a returning visitor may see the old one for a day.
+  async headers() {
+    return ['images', 'audio', 'models'].map((d) => ({
+      source: `/${d}/:path*`,
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=86400, stale-while-revalidate=2592000',
+        },
+      ],
+    }))
+  },
   // the site was reviewed at /vneo before it became the site: those links land on its pages
   async redirects() {
     return [

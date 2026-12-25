@@ -8,6 +8,7 @@ import { VN } from '@/content/vneo/chrome'
 
 import { arrive } from './arrive'
 import { BuildCard } from './build-card'
+import { ahead } from './line'
 import { useTouchPlay } from './touch-play'
 import { Slate } from './slate'
 import { Go } from './go'
@@ -21,6 +22,8 @@ export function Builds({ copy: c }: { copy: typeof builds }) {
   const root = useRef<HTMLElement>(null)
   const list = useRef<HTMLUListElement>(null)
   useTouchPlay(list)
+
+  useEffect(() => ahead(list.current!), [])
 
   // once, on first sight
   useEffect(

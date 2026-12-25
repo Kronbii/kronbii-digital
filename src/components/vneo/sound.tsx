@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { vneoChrome } from '@/content/vneo/chrome'
 
+import { inPieces, sparing } from './line'
+
 // "S.T.A.Y." from Hans Zimmer's Interstellar score, whole, as a seamless 6:09 loop that
 // begins where the organ and bass bring in the theme:
 // its quiet ending laid over its quiet opening, evened out a little and set quiet
@@ -35,13 +37,18 @@ type Player = {
   loop?: AudioBuffer
 }
 
+/** The music never takes the line from the pictures: it comes in pieces, between them (line.ts). */
 const load = (ctx: AudioContext, url: string) =>
-  fetch(url, { priority: 'low' } as RequestInit)
-    .then((r) => r.arrayBuffer())
-    .then((b) => ctx.decodeAudioData(b))
+  inPieces(url).then((b) => ctx.decodeAudioData(b))
 
 /** Plays `buffer` from `offset` at `at` on the context's clock, and returns its level. */
-function playFrom(p: Player, buffer: AudioBuffer, at: number, offset: number, loop: boolean) {
+function playFrom(
+  p: Player,
+  buffer: AudioBuffer,
+  at: number,
+  offset: number,
+  loop: boolean
+) {
   const level = p.ctx.createGain()
   level.connect(p.gain)
   const node = p.ctx.createBufferSource()
@@ -98,7 +105,8 @@ export function Sound() {
       if (!player.current) {
         // on an iPhone, Web Audio is silenced by the ring/silent switch unless the
         // page says it is playing music (Safari 17+)
-        const session = (navigator as { audioSession?: { type: string } }).audioSession
+        const session = (navigator as { audioSession?: { type: string } })
+          .audioSession
         if (session) session.type = 'playback'
         const ctx = new AudioContext()
         const gain = ctx.createGain()
@@ -113,7 +121,12 @@ export function Sound() {
           setRunning(on)
           if (on && !told && wanted.current) {
             told = true
-            say(touch() ? vneoChrome.sound.started.touch : vneoChrome.sound.started.mouse, SAID)
+            say(
+              touch()
+                ? vneoChrome.sound.started.touch
+                : vneoChrome.sound.started.mouse,
+              SAID
+            )
           }
         }
         ctx.addEventListener('statechange', heard)
@@ -130,7 +143,10 @@ export function Sound() {
       }
       // the opening first, then the whole loop, so the two never share the connection
       p.opening ??= load(p.ctx, OPENING).catch(() => undefined)
-      p.buffer ??= p.opening.then(() => load(p.ctx, SRC))
+      // (a visitor sparing their data hears the opening, and no more)
+      p.buffer ??= p.opening.then((o) =>
+        o && sparing() ? new Promise<AudioBuffer>(() => {}) : load(p.ctx, SRC)
+      )
       void p.opening.then((opening) => {
         if (!opening || !wanted.current || p.node || p.loop) return
         const at = p.ctx.currentTime
@@ -195,10 +211,13 @@ export function Sound() {
     p.node = undefined
     p.level = undefined
     p.openedAt = undefined
-    setTimeout(() => {
-      node?.stop()
-      if (!wanted.current) void p.ctx.suspend()
-    }, FADE_OUT * 1000 + 50)
+    setTimeout(
+      () => {
+        node?.stop()
+        if (!wanted.current) void p.ctx.suspend()
+      },
+      FADE_OUT * 1000 + 50
+    )
   }, [say])
 
   // as the page opens: play at once, and listen for the first gesture in case the browser holds it
@@ -212,7 +231,13 @@ export function Sound() {
     start(false)
     // every kind of gesture a browser may count, kept until one of them has really
     // let the sound start: a tap that ends a scroll doesn't, on an iPhone
-    const events = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const
+    const events = [
+      'pointerdown',
+      'pointerup',
+      'touchend',
+      'click',
+      'keydown',
+    ] as const
     const first = (e: Event) => {
       if (button.current?.contains(e.target as Node)) return
       if (chosen.current || player.current?.ctx.state === 'running') {
@@ -222,7 +247,8 @@ export function Sound() {
       start(true)
     }
     events.forEach((t) => window.addEventListener(t, first, true))
-    return () => events.forEach((t) => window.removeEventListener(t, first, true))
+    return () =>
+      events.forEach((t) => window.removeEventListener(t, first, true))
   }, [start])
 
   // quiet while the tab is hidden
@@ -232,7 +258,10 @@ export function Sound() {
       if (!p || !wanted.current) return
       if (document.hidden) {
         fadeTo(p, 0, FADE_OUT)
-        setTimeout(() => document.hidden && void p.ctx.suspend(), FADE_OUT * 1000 + 50)
+        setTimeout(
+          () => document.hidden && void p.ctx.suspend(),
+          FADE_OUT * 1000 + 50
+        )
       } else {
         void p.ctx.resume()
         fadeTo(p, VOLUME, FADE_IN / 2)

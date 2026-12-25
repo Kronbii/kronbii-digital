@@ -53,10 +53,6 @@ oreyeon/patrol-takeoff.webp, debris-pickup.webp, unit-runway-view.webp, debris-c
   source:   Oreyeon's public website (https://oreyeon.com/, its home, About, Mobile Detection Unit and Operational
             Results pages), re-encoded to WebP (at most 1920 px wide) with metadata dropped and neutral file names;
             in review until Rami confirms Oreyeon is happy for them to appear here
-cnrs-l/relief/000-031.webp
-  source:   Rami's Lebanese forecast dashboard (CNRS-L work), its experimental 3D relief view, captured headless from his
-            development build from 32 angles (ML past product, 11 Aug 2026, day average, spread rate), the background
-            keyed out to transparency and cropped to the turn
 cnrs-l/fire-forecast.webp
   source:   screenshot of the public dashboard at https://fire.ramikronbi.com on its dark satellite view (map imagery
             Esri, Maxar, Earthstar Geographics; borders CNRS-L)
@@ -239,12 +235,12 @@ awards/with-trophy, fpv-drone/build, injaz award, dosely-booth and lumiscan-team
 oreyeon/patrol-takeoff, space-apps/hackathon-hall, talks/devfest-title, and
 public/images/vneo/portrait-sage.
 
-- cnrs-l/relief/sm/000-031.webp (720 px wide) and chronos/glove/sm/000-031.avif
-  (640 px wide): the same 32 angles as the folders above them.
+- chronos/glove/sm/000-031.avif (640 px wide): the same 32 angles as the folder
+  above it.
 - public/images/vneo/dots.webp: one still frame of the site's own moving dot
   pattern (src/components/v2/home/sign-off.tsx), shown on phones.
 
-THE FIRST SCREEN (2026-12-22, public/images/vneo/mist/)
+THE FIRST SCREEN UNTIL 2026-12-25 (now docs/design-ideas/code/first-screens/cedar-middle/img/)
 
 Made from two of Rami's own photographs, of him under Lebanon's cedars
 (vneo/rami-cedars-1.webp and -2.webp), joined inside the trunk they share.
@@ -274,3 +270,17 @@ THE HIGHLIGHTED SENTENCE (2026-12-22, public/images/vneo/say/)
 - hands.webp: omnisign/omnisign-lsl-arabic-alphabet-dataset.webp, twelve of
   its hands edge to edge, without the labels.
 - jet.webp: oreyeon/patrol-takeoff.webp.
+
+Added 25 December 2026
+- fpv-drone/finished.jpg, finished-800.webp, finished-1200.webp, og-finished.jpg: Rami's own photo of the finished quad.
+- quadrotor-rotor-fault-recovery/recovery.mp4, recovery-tile.mp4, recovery-poster.webp, recovery-og.jpg: rendered in Blender for this site. The flight is a run of the public repository's own simulator (Kronbii/rotor-fault-recovery), drawn on a model of Rami's 5-inch quad and slowed down four times.
+- thermal-super-resolution/night-drive.mp4, night-drive-tile.mp4, night-drive-poster.webp, night-cars.webp, night-van.webp, og-night.jpg: made from the comparison clip and test frames in the public repository (Kronbii/thermal-super-resolution).
+- cnrs-l/sprig/sprig.*: rendered in Blender for this site: the kinds of equipment the work uses (a drone, a dish, a camera, a weather station, a computer, probes, an antenna, a circuit board), with a branch of cedar and a patch of the Lebanese flag, drawn to article 5 of the constitution. An illustration, not a photograph of CNRS-L's own equipment. Script: docs/design-ideas/code/3d/cnrs/gear.py.
+- pid-light-tracker/follow.mp4, follow-poster.webp: 11 seconds of video-two-axis-final.mp4, without the caption at its start.
+- cards/*: small copies of the pictures above and of the projects' own card pictures, made by scripts/card-pictures.mjs.
+- vneo/cedar/*: the first screen's cedar photograph (Rami's own), with the tree and Rami as separate layers.
+- imu-bench/{imx-live,px4-sitl,vibration,camera,signals}.webp and road-speed-audit/{scene,a40-speed-fits,distance}.webp: the PNGs of the same name, about a seventh of the weight. The PNGs stay, since write-ups published elsewhere may point at them.
+- spherical-panorama/goat-card.mp4, road-speed-audit/a40-card.mp4, imu-bench/tile-card.mp4: the clips of the same name, re-encoded at about half the weight for the project cards.
+- ice-engine/engine-cut.mp4, engine-cut-tile.mp4, engine-cut-poster.webp, engine-cut-og.jpg: rendered in Blender for this site. A model of the engine in the simulator, with its bore, stroke, rods, valves and flywheel; the pistons, valve lifts, burn and gas temperature are read from the part2.mat its scripts saved (Kronbii/ICE-matlab-simulator). The block, head and crankcase are drawn for the picture. Script: docs/design-ideas/code/3d/engine.
+- drone-control-bootcamp/rig.mp4, rig-tile.mp4, rig-poster.webp, rig-og.jpg: rendered in Blender for this site from the public repository's build notes and STL parts (Kronbii/drone-control-bootcamp, hardware/rig). The motion is a run of its own rig model under its rate and angle cascade. The parts are a corrected version of those files, so that they fit together; the cage is left out.
+- esp32-barn-door-star-tracker/tracker.mp4, tracker-tile.mp4, tracker-poster.webp, tracker-og.jpg: rendered in Blender for this site from the public repository's own CAD (Kronbii/star-tracker, cad), with a generic camera on it. The board opens from 7 to 31 degrees, inside the design's travel, and the stars (random points, not a star map) turn by the same angle about the hinge.

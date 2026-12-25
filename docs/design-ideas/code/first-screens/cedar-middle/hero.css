@@ -1,0 +1,234 @@
+/*
+ * The first screen (hero.tsx). Everything in the forest is placed from one
+ * length, --w: how wide it is drawn (it is 1940 by 2000), so the signature, the
+ * trunk and I keep our places to each other at any size. The trunk crosses only
+ * the signature's two long strokes, 55 hundredths of the way along it, and every
+ * letter is in the clear. --sign is how wide the signature is.
+ */
+[data-vneo] .vn-cedar {
+  /* the fog: the page's colour, lifted toward its accent where the trees are */
+  --fog: color-mix(in oklab, var(--sage) 23%, var(--bg));
+  --far: 0.17;
+  --written: var(--ink);
+  --shift: 0.369;
+  --w: min(
+    calc((100vw - 2 * var(--gutter)) * 0.76),
+    calc(132 * var(--svh, 1svh))
+  );
+  --sign: calc(var(--w) * 1.1);
+  /* the whole picture's width */
+  --all: calc(var(--w) / 0.76);
+  position: relative;
+  height: calc(100 * var(--svh, 1svh));
+  min-height: 360px;
+  overflow: clip;
+  isolation: isolate;
+}
+:root[data-theme='light'] [data-vneo] .vn-cedar {
+  --fog: color-mix(in oklab, var(--raised) 78%, var(--bg));
+  --far: 0.2;
+  --written: color-mix(in oklab, var(--sage) 90%, var(--fog));
+}
+/* low enough to end in the page, high enough to leave my name its row under the
+   signature, and never so high that the ا goes under the menu */
+[data-vneo] .vn-cedar-scene {
+  position: absolute;
+  left: 50%;
+  bottom: min(
+    max(var(--w) * -0.05, 208px - var(--w) * 0.27),
+    max(100 * var(--svh, 1svh), 360px) - 88px - var(--w) * 0.835
+  );
+  width: var(--all);
+  height: calc(var(--w) * 1.031);
+  margin-left: calc(var(--all) / -2);
+}
+[data-vneo] .vn-cedar-scene > * {
+  position: absolute;
+}
+/* the picture's own box, inside the scene */
+[data-vneo] :is(.vn-cedar-far, .vn-cedar-near, .vn-cedar-halo) {
+  left: calc(var(--w) * var(--shift));
+  top: 0;
+  width: var(--w);
+  height: 100%;
+}
+[data-vneo] :is(.vn-cedar-far, .vn-cedar-near) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .vn-cedar-fog {
+  inset: -30% -20% 0;
+  background: radial-gradient(
+    56% 60% at 62% 56%,
+    var(--fog) 20%,
+    color-mix(in oklab, var(--fog) 60%, transparent) 60%,
+    transparent 100%
+  );
+}
+[data-vneo] .vn-cedar-far {
+  opacity: var(--far);
+}
+[data-vneo] .vn-cedar-sign {
+  left: calc(var(--w) * (var(--shift) + 0.2464) - var(--sign) * 0.55);
+  top: calc(var(--w) * 0.196);
+  width: var(--sign);
+  color: var(--written);
+}
+/* the fog that gathers in front of the signature, round what is nearest (hero.tsx fills it) */
+[data-vneo] .vn-cedar-halo {
+  color: var(--fog);
+  opacity: 0.6;
+}
+/* the forest ends in the page */
+[data-vneo] .vn-cedar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+
+[data-vneo] .vn-cedar-words {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - var(--all) / 2);
+  bottom: clamp(28px, calc(5 * var(--svh, 1svh)), 56px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  width: calc(var(--w) * 0.555);
+}
+[data-vneo] .vn-cedar h1 {
+  font-size: clamp(2.5rem, 3.9vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+[data-vneo] .vn-cedar-words p {
+  margin-top: 10px;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (orientation: portrait) {
+  [data-vneo] .vn-cedar h1 {
+    font-size: 4.4rem;
+  }
+}
+
+/* depth: a mouse moves each layer by how near it is (hero.tsx) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-vneo]
+    :is(.vn-cedar-far, .vn-cedar-sign, .vn-cedar-halo, .vn-cedar-near) {
+    will-change: transform;
+  }
+}
+
+/*
+ * A phone, or a tablet held upright, has its own picture (cedar-tall), in which
+ * I stand beside the trunk instead of across the clearing. Everything is in
+ * hundredths of the scene, --q: the width of the screen, or less if it is short.
+ * The signature is a fine line there, so it goes above the boughs, in clear fog.
+ */
+@media (orientation: portrait) and (max-width: 1100px), (max-width: 700px) {
+  [data-vneo] .vn-cedar {
+    --q: min(1vw, max(0.74vw, calc((100 * var(--svh, 1svh) - 330px) / 116)));
+    --sign: min(91vw, calc(var(--q) * 118));
+    /* how far over the scene's top edge the signature stands */
+    --over: min(calc(var(--q) * 13.5), 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: auto;
+    min-height: calc(100 * var(--svh, 1svh));
+    padding: 0 var(--gutter) 40px;
+  }
+  [data-vneo] .vn-cedar-scene {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex: none;
+    width: calc(var(--q) * 100);
+    height: calc(var(--q) * 116);
+    margin: calc(80px + var(--over)) 0 0 calc(50% - var(--q) * 50);
+  }
+  /* the fog thins out past the forest, above and below */
+  [data-vneo] .vn-cedar-fog {
+    inset: -30% -20% -22%;
+    background: radial-gradient(
+      64% 50% at 56% 50%,
+      var(--fog) 20%,
+      color-mix(in oklab, var(--fog) 60%, transparent) 60%,
+      transparent 100%
+    );
+  }
+  [data-vneo] .vn-cedar-near {
+    left: calc(var(--q) * 36.3);
+    width: calc(var(--q) * 66.2);
+    height: calc(var(--q) * 122);
+  }
+  [data-vneo] .vn-cedar-far {
+    left: calc(var(--q) * 8);
+    top: calc(var(--q) * -30);
+    width: calc(var(--q) * 149);
+    height: calc(var(--q) * 154);
+  }
+  [data-vneo] .vn-cedar-halo {
+    display: none;
+  }
+  [data-vneo] .vn-cedar-sign {
+    left: calc(var(--q) * 50 - var(--sign) * 0.5);
+    top: calc(var(--over) * -1);
+  }
+  [data-vneo] .vn-cedar-words {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+  }
+  [data-vneo] .vn-cedar-words p {
+    font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+  }
+}
+@media (max-width: 760px) {
+  [data-vneo] .vn-cedar-words {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  [data-vneo] .vn-cedar h1 {
+    font-size: clamp(2.9rem, 14.4vw, 5rem);
+  }
+}
+
+/* ---------- arriving: the fog is there, then what is near, and the signature signs itself ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .vn-cedar-far {
+    animation: vn-cedar-in 1.8s ease-out both;
+  }
+  [data-vneo] .vn-cedar-sign {
+    animation: vn-cedar-in 1.4s 0.35s ease-out both;
+  }
+  [data-vneo] :is(.vn-cedar-near img, .vn-cedar-halo) {
+    animation: vn-cedar-near 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-vneo] .vn-cedar-words {
+    animation: vn-cedar-in 0.9s 0.3s ease-out both;
+  }
+}
+@keyframes vn-cedar-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vn-cedar-near {
+  from {
+    opacity: 0;
+    scale: 1.035;
+  }
+}

@@ -15,15 +15,14 @@ export const CARD = {
  * a 1200×630 JPG made from it instead, kept beside the original.
  */
 const OG_CROP: Record<string, string> = {
-  '/images/authority/fpv-drone/build.jpg': '/images/authority/fpv-drone/og.jpg',
+  '/images/authority/fpv-drone/finished.jpg':
+    '/images/authority/fpv-drone/og-finished.jpg',
   '/images/authority/spherical-panorama/pano-on-band.jpg':
     '/images/authority/spherical-panorama/og.jpg',
   '/images/authority/smart-desk/night-pic.jpeg':
     '/images/authority/smart-desk/og.jpg',
-  '/images/authority/thermal-super-resolution/x2-showcase.webp':
-    '/images/authority/thermal-super-resolution/og.jpg',
-  '/images/authority/thermal-super-resolution/x3-showcase.webp':
-    '/images/authority/thermal-super-resolution/og-x3.jpg',
+  '/images/authority/thermal-super-resolution/night-cars.webp':
+    '/images/authority/thermal-super-resolution/og-night.jpg',
   '/images/authority/aerial-super-resolution/real-compare.webp':
     '/images/authority/aerial-super-resolution/og.jpg',
 }

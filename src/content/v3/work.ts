@@ -160,9 +160,9 @@ export const plain: Record<string, PlainWork> = {
     part: 'Designer and builder',
     field: 'machines',
     image: {
-      src: '/images/authority/fpv-drone/build.jpg',
-      alt: 'The drone mid-build: the 5-inch carbon-fiber frame and its motors on an ESD mat, beside the electronics, battery, and radio.',
-      position: '50% 52%',
+      src: '/images/authority/fpv-drone/finished.jpg',
+      alt: 'The finished drone held up in one hand: a black 5-inch frame, clear three-blade propellers, and a battery strapped on top.',
+      position: '50% 42%',
     },
   },
   'upstream-open-source-contributions': {

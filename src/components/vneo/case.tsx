@@ -28,7 +28,6 @@ import { BackButton } from './back'
 import { CalmShot } from './calm'
 import { TopicLinks } from './topics'
 import { CaseShot } from './case-shot'
-import { LightShot } from './light'
 import { HeroDiagram, hasDiagram } from './hero-diagram'
 import { Eye, Go } from './go'
 import './figures.css'
@@ -61,9 +60,6 @@ const T = {
   next: 'Next project',
   replay: 'Play again',
 }
-
-/** The light tracker opens on its own shot, the light it follows through a lens; its videos follow below. */
-const LIGHT = 'pid-light-tracking-robot'
 
 /** Imagen's photographs belong to its client; that page shows none. */
 const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
@@ -158,9 +154,7 @@ export function Case({ slug }: { slug: string }) {
     !!lead
   const posters = new Set((p.videos ?? []).map((v) => v.poster))
   const inline: Inline[] = [
-    ...(p.videos ?? [])
-      .slice(slug === LIGHT ? 0 : 1)
-      .map((v) => ({ kind: 'video' as const, ...v })),
+    ...(p.videos ?? []).slice(1).map((v) => ({ kind: 'video' as const, ...v })),
     ...images
       .filter(
         (m) => !posters.has(m.src) && !(headShowsLead && m.src === lead?.src)
@@ -247,14 +241,11 @@ export function Case({ slug }: { slug: string }) {
               ) : null}
             </p>
           </div>
-          {slug === LIGHT ? (
-            <div className="vn-case-reel">
-              <CalmShot>
-                <LightShot replay={T.replay} />
-              </CalmShot>
-            </div>
-          ) : p.videos?.length ? (
-            <figure className="vn-case-video">
+          {p.videos?.length ? (
+            <figure
+              className="vn-case-video"
+              data-fit={tileFit(p.videos[0].poster)}
+            >
               <AutoVideo
                 src={p.videos[0].src}
                 poster={p.videos[0].poster}

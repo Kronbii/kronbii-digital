@@ -236,9 +236,9 @@ python -m satsr.enhance orthomosaic.tif --scale 2`,
       'How Rami Kronbi built a 5-inch carbon-fiber FPV drone: sized from thrust, weight, and current, tuned in Betaflight through GPS and return-to-home.',
     dek: 'Building a five-inch FPV drone is an exercise in coupled constraints: every part you choose changes what the others have to do.',
     heroMedia: {
-      src: '/images/authority/fpv-drone/build.jpg',
-      alt: 'The drone mid-build on an ESD mat: the 5-inch carbon-fiber frame with its four motors, beside the electronics, a battery, the radio transmitter, and calipers.',
-      caption: 'Mid-build: the frame and its motors, with the electronics, battery, and radio laid out beside it.',
+      src: '/images/authority/fpv-drone/finished.jpg',
+      alt: 'The finished drone held up in one hand: a black 5-inch frame, four motors with clear three-blade propellers, and a battery strapped on top.',
+      caption: 'The finished drone: propellers on, battery strapped down.',
     },
     body: [
       {
@@ -588,9 +588,9 @@ void loop() {
       'Upscaling a thermal frame is not the same problem as enlarging an RGB photograph, especially when the result must run beside the rest of a perception stack.',
     dek: 'Upscaling a thermal frame is not the same problem as enlarging an RGB photograph, especially when the result must run beside the rest of a perception stack.',
     heroMedia: {
-      src: '/images/authority/thermal-super-resolution/x3-showcase.webp',
-      alt: 'A low-resolution thermal frame beside its ×3 super-resolved output.',
-      caption: 'The low-resolution input beside the ×3 output.',
+      src: '/images/authority/thermal-super-resolution/night-cars.webp',
+      alt: 'A thermal picture of two parked cars and a person walking past, split by a line: coarse squares on the left, the model’s sharp ×4 output on the right.',
+      caption: 'The low-resolution input, left of the line, and the ×4 output.',
     },
     body: [
       {
@@ -2170,7 +2170,7 @@ void loop() {
     projectSlug: 'road-speed-audit',
     topics: ['computer-vision', 'civic-technology'],
     heroMedia: {
-      src: '/images/authority/road-speed-audit/scene.png',
+      src: '/images/authority/road-speed-audit/scene.webp',
       alt: 'A rendered street scene labelled “Simulated scene”, with tracked vehicles showing measured and true speeds.',
       caption: 'A frame from the simulator, with measured and true speeds. Simulated, not a real road.',
     },

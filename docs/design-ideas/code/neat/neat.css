@@ -1,0 +1,451 @@
+/*
+ * Neat: a trial of the site with the order of the Chronos and E-Shara sites
+ * (2026-12-25). Nothing here applies unless <html data-feel="neat">, which
+ * only the development build sets (feel.tsx), so the live site is untouched.
+ *
+ * What it changes, and nothing else:
+ *   - two tracks: words on the left, the picture on the right, in every section
+ *   - one scale of seven sizes, and no text under 13px
+ *   - the same space above and below every section, on flat grounds that alternate
+ *   - pictures in crisp frames: no fades into the page, no colour fringe
+ *
+ * :not(#_) lifts every rule above the stylesheets it overrides, whatever their
+ * selectors, so none of them needs editing for the trial.
+ */
+:root[data-feel='neat']:not(#_) {
+  [data-vneo] {
+    --n-display: clamp(2.75rem, 5vw, 4.5rem);
+    --n-h2: clamp(2rem, 3.4vw, 3rem);
+    --n-h3: clamp(1.45rem, 2.2vw, 2rem);
+    --n-lead: clamp(1.15rem, 1.5vw, 1.35rem);
+    --n-body: clamp(1.0625rem, 1.25vw, 1.125rem);
+    --n-small: 0.9375rem;
+    --n-label: 0.8125rem;
+    --n-space: clamp(64px, 9vw, 128px);
+    --n-gap: clamp(28px, 5vw, 72px);
+    --n-tracks: minmax(0, 5fr) minmax(0, 7fr);
+    --n-r: 12px;
+    --n-plate: var(--surface);
+    --n-ui: var(--font-vn-ui), var(--f-display);
+    /* no fringe: a picture and a word are simply there */
+    --fr-k: 0;
+  }
+
+  /* ---------- stillness: no fringe on type or pictures, no focus pulls ---------- */
+  [data-vneo] :is(.fx, .vn-work, .vn-community) {
+    text-shadow: none;
+  }
+  [data-vneo] .fx {
+    filter: none !important;
+  }
+  [data-v7] .v7-optic .v7-chan {
+    display: none;
+  }
+
+  /* ---------- a section: the same room above and below, grounds that alternate ---------- */
+  [data-vneo] :is(.vn-pl, .vn-rm, .vn-aw, .vn-bds) {
+    padding: var(--n-space) 0;
+  }
+  [data-vneo] :is(.vn-pl, .vn-aw) {
+    --n-plate: var(--bg);
+    background: var(--surface);
+  }
+
+  /* its label is a plain word, and its heading one step of the scale */
+  [data-vneo] .vn-slate-meta {
+    gap: 16px;
+    color: var(--ink2);
+    font-family: var(--n-ui);
+    font-size: var(--n-label);
+    font-weight: 500;
+  }
+  [data-vneo] .vn-sc {
+    display: none;
+  }
+  [data-vneo] .vn-slate h2 {
+    margin-top: 16px;
+    font-size: var(--n-h2);
+    line-height: 1.04;
+  }
+  [data-vneo] .vn-slate-extra p {
+    color: var(--ink2);
+    font-size: var(--n-body);
+  }
+
+  /* dates, credits, tags on a picture and small notes: the controls' face, one size */
+  [data-vneo]
+    :is(
+      .vn-pl-role span,
+      .vn-rm-role span,
+      .vn-rm-when,
+      .vn-pl-credit,
+      .vn-aw-fig figcaption,
+      .vn-pl-trio figcaption,
+      .vn-scene-tag,
+      .vn-lens-ring b,
+      .vn-go-n
+    ) {
+    font-family: var(--n-ui);
+    font-size: var(--n-label);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* ---------- where I work: every job on the same two tracks ---------- */
+  [data-vneo] .vn-pl-list {
+    gap: 0;
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+  [data-vneo] .vn-pl-job {
+    padding-block: clamp(36px, 4.4vw, 64px);
+    border-top: 1px solid var(--hair2);
+  }
+  [data-vneo] .vn-pl-job:last-child {
+    padding-bottom: 0;
+  }
+  [data-vneo] .vn-pl-org {
+    margin-left: -0.04em;
+    font-size: var(--n-display);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  [data-vneo] .vn-pl-role {
+    gap: 6px;
+    margin-top: 14px;
+    font-size: var(--n-lead);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  [data-vneo] .vn-pl-statement {
+    max-width: 17ch;
+    font-size: var(--n-h3);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  [data-vneo] .vn-pl-support {
+    max-width: 46ch;
+    margin-top: 12px;
+    font-size: var(--n-body);
+    line-height: 1.55;
+  }
+  /* a picture is a frame with an edge: nothing fades into the page */
+  [data-vneo] .vn-pl-scene {
+    margin: 20px 0 0;
+    overflow: hidden;
+    border-radius: var(--n-r);
+    background: var(--n-plate);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  [data-vneo] [data-look='object'] .vn-pl-scene::before {
+    content: none;
+  }
+  [data-vneo] .vn-pl-scene .vn-turn-hint {
+    bottom: 12px;
+    font-size: var(--n-label);
+  }
+  [data-vneo] .vn-pl-aside :is(.vn-scene-tag, .vn-lens-ring b) {
+    font-size: var(--n-label);
+  }
+  [data-vneo] .vn-pl-frame {
+    border-radius: var(--n-r);
+  }
+
+  @media (min-width: 1021px) {
+    [data-vneo] .vn-pl-job {
+      grid-template-columns: var(--n-tracks);
+      grid-template-rows: auto auto auto auto 1fr auto;
+      grid-template-areas:
+        'logo scene'
+        'head scene'
+        'say scene'
+        'aside scene'
+        '. scene'
+        '. credit';
+      column-gap: var(--n-gap);
+      min-height: 0;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-scene {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: auto;
+      min-height: clamp(380px, 33vw, 540px);
+      margin: 0;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-logo {
+      --mark: clamp(22px, 2.2vw, 32px);
+      justify-self: start;
+      margin-bottom: 14px;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-logo span {
+      -webkit-mask-position: left center;
+      mask-position: left center;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-say {
+      display: block;
+      margin-top: clamp(22px, 2.6vw, 36px);
+      padding-bottom: 0;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-support {
+      margin-top: 12px;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-aside {
+      align-self: start;
+      width: min(100%, 420px);
+      margin: 28px 0 0;
+    }
+    [data-vneo] .vn-pl-job .vn-pl-credit {
+      position: static;
+      grid-area: credit;
+      justify-self: end;
+      margin: 10px 0 0;
+    }
+    /* three pictures: the award the track's width, the two teams under it */
+    [data-vneo] .vn-pl-job .vn-pl-trio {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+      margin: 0;
+    }
+    [data-vneo] .vn-pl-trio [data-main] {
+      grid-column: 1 / -1;
+    }
+    [data-vneo] .vn-pl-trio .vn-pl-frame {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    [data-vneo] .vn-pl-trio [data-main] .vn-pl-frame {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* ---------- in the community ---------- */
+  [data-vneo] .vn-rm-lead {
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+  [data-vneo] .vn-rm-hall {
+    margin: 0 0 24px;
+    overflow: hidden;
+    border-radius: var(--n-r);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  [data-vneo] .vn-rm-name {
+    max-width: 12ch;
+    font-size: var(--n-display);
+    line-height: 0.96;
+  }
+  [data-vneo] .vn-rm-role {
+    gap: 6px;
+    font-size: var(--n-lead);
+  }
+  [data-vneo] .vn-rm-figs b {
+    font-size: var(--n-h3);
+  }
+  [data-vneo] .vn-rm-figs span {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-rm-foot p {
+    font-size: var(--n-small);
+  }
+  [data-vneo] .vn-rm-rest {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  [data-vneo] .vn-rm-rest h3 {
+    font-size: var(--n-lead);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  [data-vneo] .vn-rm-rest p:not(.vn-rm-when) {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-rm-talk img,
+  [data-vneo] .vn-rm-over {
+    border-radius: var(--n-r);
+  }
+
+  @media (min-width: 1021px) {
+    [data-vneo] .vn-rm-lead {
+      grid-template-columns: var(--n-tracks);
+      align-items: stretch;
+      column-gap: var(--n-gap);
+      min-height: 0;
+    }
+    [data-vneo] .vn-rm-text {
+      grid-row: 1;
+      grid-column: 1;
+    }
+    [data-vneo] .vn-rm-hall {
+      position: relative;
+      inset: auto;
+      grid-row: 1;
+      grid-column: 2;
+      width: auto;
+      height: auto;
+      min-height: clamp(420px, 38vw, 600px);
+      margin: 0;
+    }
+    [data-vneo] .vn-rm-rest {
+      grid-template-columns: var(--n-tracks);
+      column-gap: var(--n-gap);
+    }
+  }
+
+  /* ---------- won along the way ---------- */
+  [data-vneo] .vn-aw-body {
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+  [data-vneo] .vn-aw-pic {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--n-r);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  [data-vneo] .vn-aw-fig figcaption {
+    margin-top: 10px;
+  }
+  [data-vneo] .vn-aw-place {
+    font-size: var(--n-h3);
+  }
+  [data-vneo] .vn-aw-what strong {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-aw-what > span {
+    font-size: var(--n-small);
+  }
+  [data-vneo] .vn-aw-list li,
+  [data-vneo] .vn-aw-list li:last-child {
+    border-color: var(--hair2);
+  }
+
+  @media (min-width: 1021px) {
+    [data-vneo] .vn-aw-body {
+      display: grid;
+      grid-template-columns: var(--n-tracks);
+      align-items: stretch;
+      column-gap: var(--n-gap);
+      min-height: 0;
+    }
+    [data-vneo] .vn-aw-list {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: center;
+      width: auto;
+    }
+    [data-vneo] .vn-aw-fig {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-row: 1;
+      grid-column: 2;
+    }
+    [data-vneo] .vn-aw-pic {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: auto;
+      min-height: clamp(380px, 34vw, 560px);
+    }
+    [data-vneo] .vn-aw-fig figcaption {
+      position: static;
+      justify-self: end;
+    }
+  }
+}
+
+/* the sentence, the projects and the contact card */
+:root[data-feel='neat']:not(#_) {
+  [data-vneo] .vn-say:not([data-page]) {
+    padding: var(--n-space) var(--gutter);
+  }
+  [data-vneo] .vn-say-seen {
+    border-radius: var(--n-r);
+  }
+
+  [data-vneo] .vn-bds-lede {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-bd-cap :is(h2, h3) {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-bd-cap p {
+    font-size: var(--n-small);
+  }
+  [data-vneo] .vn-bds-home > [data-lead] .vn-bd-cap h3 {
+    font-size: var(--n-h3);
+  }
+  [data-vneo] .vn-bds-home > [data-lead] .vn-bd-cap p {
+    font-size: var(--n-body);
+  }
+
+  /* the card on the page's own column, its type on the scale, its labels plain words */
+  [data-vneo] .vn-signoff > [class*='__section'] {
+    padding-block: var(--n-space);
+  }
+  [data-vneo] .vn-signoff [class*='__inner'] {
+    max-width: none;
+  }
+  [data-vneo] .vn-signoff [class*='__panel'] {
+    border-radius: var(--n-r);
+  }
+  [data-vneo] .vn-signoff [class*='__h2'] {
+    font-size: var(--n-display);
+  }
+  [data-vneo] .vn-signoff [class*='__body'] {
+    font-size: var(--n-body);
+  }
+  [data-vneo] .vn-signoff [class*='__flip'] {
+    font-size: var(--n-h3);
+  }
+  [data-vneo] .vn-signoff [class*='__footLabel'] {
+    font-family: var(--n-ui);
+    font-size: var(--n-label);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [data-vneo] .vn-signoff [class*='__address'] a {
+    font-family: var(--f-display);
+    font-size: var(--n-body);
+  }
+}
+
+/* every page: a line of running text stops at about 75 characters */
+:root[data-feel='neat']:not(#_) {
+  [data-vneo] main :is(p, .v7-limits > li) {
+    max-width: 34em;
+  }
+}
+
+/* ---------- the trial's switch (development only) ---------- */
+.vn-feel {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2147483000;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(128, 128, 120, 0.45);
+  border-radius: 12px;
+  background: #191914;
+  font:
+    500 13px/1 system-ui,
+    sans-serif;
+}
+.vn-feel button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: #c9c9c0;
+  font: inherit;
+  cursor: pointer;
+}
+.vn-feel button[aria-pressed='true'] {
+  background: #cbcf97;
+  color: #16170f;
+}

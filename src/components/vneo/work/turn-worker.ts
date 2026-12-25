@@ -7,5 +7,6 @@ self.onmessage = ({ data }: MessageEvent<TurnMessage>) => {
     data.canvas.height = data.h
     turn = turner(data.canvas, data.urls, () => self.postMessage('ready'))
   } else if ('show' in data) turn?.show(data.show)
+  else if ('hold' in data) turn?.hold(data.hold)
   else turn?.size(data.w, data.h)
 }

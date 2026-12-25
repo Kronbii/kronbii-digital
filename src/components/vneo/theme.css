@@ -114,6 +114,18 @@
   --sage-ink: #16170f;
   --fr-g: 148, 226, 130;
   --fr-m: 243, 174, 95;
+  /* the reel's scenes read these names, which are worked out where they are set: set them again here */
+  --accent: var(--sage);
+  --accent-rgb: var(--sage-rgb);
+  --accent2: var(--sage2);
+  --paper: var(--ink);
+  --paper-rgb: var(--ink-rgb);
+  --paper-75: rgba(var(--ink-rgb), 0.75);
+  --paper-60: rgba(var(--ink-rgb), 0.6);
+  --paper-52: rgba(var(--ink-rgb), 0.52);
+  --paper-40: rgba(var(--ink-rgb), 0.4);
+  --paper-24: rgba(var(--ink-rgb), 0.24);
+  --paper-12: rgba(var(--ink-rgb), 0.12);
   color: var(--ink);
 }
 
