@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: friday
+      time: "09:00"
+      timezone: Asia/Beirut
+    open-pull-requests-limit: 3
+    groups:
+      # Small updates come together in one PR; each major update gets its own.
+      minor-and-patch:
+        update-types: [minor, patch]
