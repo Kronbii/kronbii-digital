@@ -15,6 +15,7 @@ import { Lens } from '@/components/vneo/lens'
 import { Menu } from '@/components/vneo/menu'
 import { Sound } from '@/components/vneo/sound'
 import { Nav } from '@/components/vneo/nav'
+import { Retry } from '@/components/vneo/retry'
 import { THEME_SCRIPT, ThemeToggle } from '@/components/vneo/theme'
 import '@/components/vneo/go.css'
 import '@/components/vneo/cursor.css'
@@ -100,6 +101,7 @@ export default function VneoLayout({
         <p>{vneoChrome.footer.copyright}</p>
       </footer>
       <NavTrail />
+      <Retry />
       <Lens />
       <Cursor />
     </div>

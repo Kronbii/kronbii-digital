@@ -1,12 +1,12 @@
-/** The reel's film stock: warm black, cream, and one rose-burgundy. Canvas and WebGL read these; CSS has the same as tokens. */
+/** The reel's film stock: a warm near-black, a soft white and the site's olive. Canvas and WebGL read these; CSS has the same as tokens. */
 export const C = {
-  ground: '#0e0b0b',
-  sunk: '#0a0808',
-  paper: '#fbf5ea',
-  accent: '#c9686a',
-  accent2: '#e08a8b',
+  ground: '#22221e',
+  sunk: '#12120e',
+  paper: '#f0f0ec',
+  accent: '#cbcf97',
+  accent2: '#dee3b5',
 } as const
 
-export const PAPER_RGB = '251, 245, 234'
-export const ACCENT_RGB = '201, 104, 106'
-export const ACCENT2_RGB = '224, 138, 139'
+export const PAPER_RGB = '240, 240, 236'
+export const ACCENT_RGB = '203, 207, 151'
+export const ACCENT2_RGB = '222, 227, 181'

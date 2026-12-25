@@ -37,7 +37,7 @@ export const kindLabel: Record<RoleKind, string> = {
  * pictures go in as `review` until they are confirmed for the public site.
  */
 export interface Media {
-  kind: 'photo' | 'video' | 'lens' | 'turntable'
+  kind: 'photo' | 'video' | 'lens' | 'turntable' | 'stand'
   src?: string
   poster?: string
   /** a still for the filmstrip */
@@ -327,17 +327,12 @@ export const roles: Role[] = [
     areas: ['Data analysis', 'Embedded', 'Vision', 'Surveying'],
     media: [
       {
-        kind: 'turntable',
+        kind: 'stand',
         hero: true,
-        frames: {
-          base: '/images/authority/cnrs-l/relief/',
-          small: '/images/authority/cnrs-l/relief/sm/',
-          count: 32,
-          ext: '.webp',
-        },
-        thumb: '/images/authority/cnrs-l/relief/000.webp',
-        alt: 'Lebanon in 3D, turning: a national forecast draped over the country’s real relief, the mountains in red and purple, the Bekaa valley in green.',
-        caption: 'A national forecast on Lebanon’s real relief',
+        src: '/images/authority/cnrs-l/sprig/sprig.webp',
+        thumb: '/images/authority/cnrs-l/sprig/sprig-900.webp',
+        alt: 'Field equipment laid out in 3D: a quadcopter, a dish, a camera, a weather station, a small rugged computer, three probes, an antenna, a circuit board and a patch of the Lebanese flag, beside a branch of cedar and its cone.',
+        caption: 'Drones, stations, sensors and a branch of cedar',
         state: 'ready',
       },
       {

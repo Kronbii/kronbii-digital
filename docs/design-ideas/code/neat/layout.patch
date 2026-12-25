@@ -1,0 +1,38 @@
+diff --git a/src/app/(site)/layout.tsx b/src/app/(site)/layout.tsx
+index 7debda8..c1cbee1 100644
+--- a/src/app/(site)/layout.tsx
++++ b/src/app/(site)/layout.tsx
+@@ -10,6 +10,7 @@ import '@/components/v6/scenes.css'
+ import '@/components/v7/v7.css'
+ import { NavTrail } from '@/components/vneo/back'
+ import { Cursor } from '@/components/vneo/cursor'
++import { FEEL_SCRIPT, FeelSwitch } from '@/components/vneo/feel'
+ import { RaMark } from '@/components/vneo/emblem'
+ import { Lens } from '@/components/vneo/lens'
+ import { Menu } from '@/components/vneo/menu'
+@@ -52,6 +53,8 @@ const ui = Spline_Sans({
+   variable: '--font-vn-ui',
+ })
+ 
++const TRIAL = process.env.NODE_ENV === 'development'
++
+ /**
+  * The site (Vneo): v7's Sage system (data-v7) carrying what every version
+  * contributed (data-vneo), around every page at the root.
+@@ -72,6 +75,8 @@ export default function VneoLayout({
+       <meta name="theme-color" content="#191914" />
+       {/* the look the visitor picked, before anything is painted */}
+       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
++      {/* the Neat trial: only a development build sets it (feel.tsx) */}
++      {TRIAL && <script dangerouslySetInnerHTML={{ __html: FEEL_SCRIPT }} />}
+       <a className="v7-skip" href="#v7-main">
+         {vneoChrome.skip}
+       </a>
+@@ -102,6 +107,7 @@ export default function VneoLayout({
+       <NavTrail />
+       <Lens />
+       <Cursor />
++      {TRIAL && <FeelSwitch />}
+     </div>
+   )
+ }

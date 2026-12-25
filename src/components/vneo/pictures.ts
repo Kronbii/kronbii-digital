@@ -9,6 +9,7 @@ const COPIES: Record<string, [full: number, ...copies: number[]]> = {
   [`${m}/oreyeon/patrol-takeoff.webp`]: [1920, 800, 1200],
   [`${m}/space-apps/hackathon-hall.jpg`]: [1600, 800, 1200],
   [`${m}/fpv-drone/build.jpg`]: [1200, 800],
+  [`${m}/fpv-drone/finished.jpg`]: [1600, 800, 1200],
   [`${m}/aerial-super-resolution/real-compare.webp`]: [1780, 800, 1200],
   [`${m}/aerial-super-resolution/card.webp`]: [1600, 800, 1200],
   [`${m}/injaz/dosely-booth.jpg`]: [1396, 800, 1200],

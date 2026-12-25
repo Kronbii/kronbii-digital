@@ -210,12 +210,11 @@ export const projects: ProjectRecord[] = [
     hero: {
       kind: 'image',
       media: {
-        src: '/images/authority/fpv-drone/build.jpg',
-        alt: 'The drone mid-build on an ESD mat: the 5-inch carbon-fiber frame with its four motors, beside the electronics, a battery, the radio transmitter, and calipers.',
-        caption:
-          'Mid-build: the 5-inch carbon-fiber frame and its motors, with the electronics, battery, and radio laid out beside it.',
-        width: 1200,
-        height: 1600,
+        src: '/images/authority/fpv-drone/finished.jpg',
+        alt: 'The finished drone held up in one hand: a black 5-inch frame, four motors with clear three-blade propellers, and a battery strapped on top.',
+        caption: 'Finished: propellers on, battery strapped down.',
+        width: 1600,
+        height: 1200,
       },
     },
     answer: {
@@ -251,6 +250,16 @@ export const projects: ProjectRecord[] = [
       },
     ],
     limits: [],
+    media: [
+      {
+        src: '/images/authority/fpv-drone/build.jpg',
+        alt: 'The drone mid-build on an ESD mat: the 5-inch carbon-fiber frame with its four motors, beside the electronics, a battery, the radio transmitter, and calipers.',
+        caption:
+          'Mid-build: the 5-inch carbon-fiber frame and its motors, with the electronics, battery, and radio laid out beside it.',
+        width: 1200,
+        height: 1600,
+      },
+    ],
     sources: [
       {
         label: 'Betaflight',
@@ -648,7 +657,7 @@ export const projects: ProjectRecord[] = [
     hero: {
       kind: 'image',
       media: {
-        src: '/images/authority/imu-bench/imx-live.png',
+        src: '/images/authority/imu-bench/imx-live.webp',
         alt: 'The dashboard live on a real Inertial Sense RUG-3-IMX-5 over USB: the enclosure drawn in 3D over a contour-line terrain with its X, Y and Z axes, live roll, pitch and yaw, an attitude indicator, a heading card, and the unit\'s serial number.',
         caption:
           'Live on a real Inertial Sense RUG-3-IMX-5: the enclosure, modelled from its engineering drawing, moves with the sensor in real time.',
@@ -739,28 +748,28 @@ export const projects: ProjectRecord[] = [
     ],
     media: [
       {
-        src: '/images/authority/imu-bench/px4-sitl.png',
+        src: '/images/authority/imu-bench/px4-sitl.webp',
         step: 'Connect',
         alt: 'The same dashboard connected over MAVLink to PX4 1.18 running in software-in-the-loop: the name reads PX4, a quadrotor model with nose, right and down axes and a motor callout showing Disarmed and LOITER, and the firmware version.',
         caption:
           'Point it at a flight controller instead: on PX4 1.18 in software-in-the-loop it recognises the vehicle, draws a quadrotor and reads the flight mode and sensor health.',
       },
       {
-        src: '/images/authority/imu-bench/vibration.png',
+        src: '/images/authority/imu-bench/vibration.webp',
         step: 'Analyse',
         alt: 'A log-scale power spectrum with X, Y and Z traces and peaks labelled in hertz, beside a 30-second spectrogram in which two motor tones step between throttle settings above a steady frame resonance.',
         caption:
           'Vibration by frequency, from the simulator: a motor tone and its harmonic stepping with throttle, and a fixed 23 Hz frame resonance.',
       },
       {
-        src: '/images/authority/imu-bench/camera.png',
+        src: '/images/authority/imu-bench/camera.webp',
         step: 'Analyse',
         alt: 'Left: a synthetic camera view with the horizon and pitch ladder predicted by the IMU drawn over the tilted scene. Right: the same image warped by rotation alone so the horizon is level, the cropped border hatched.',
         caption:
           'A camera on the IMU, here synthetic: once mount and time offset are dialled in, the predicted horizon sits on the real one and the stabilised view holds level.',
       },
       {
-        src: '/images/authority/imu-bench/signals.png',
+        src: '/images/authority/imu-bench/signals.webp',
         step: 'Show',
         alt: 'Four live strip charts: tilt, angular rate, specific force and magnetic field, each with X, Y and Z traces in orange, green and blue, a time window selector and a CSV button per chart.',
         caption:
@@ -944,12 +953,22 @@ export const projects: ProjectRecord[] = [
     hero: {
       kind: 'image',
       media: {
-        src: '/images/authority/thermal-super-resolution/x2-showcase.webp',
-        alt: 'Side-by-side comparison of a low-resolution thermal frame and its ×2 super-resolved output.',
+        src: '/images/authority/thermal-super-resolution/night-cars.webp',
+        alt: 'A thermal picture of two parked cars and a person walking past, split by a line: coarse squares on the left, the model’s sharp ×4 output on the right.',
         caption:
-          '×2 super-resolution — a low-resolution thermal frame beside the reconstructed output on the same scene.',
+          'The same thermal picture on both sides of the line: as it went in, and ×4.',
       },
     },
+    videos: [
+      {
+        src: '/images/authority/thermal-super-resolution/night-drive.mp4',
+        poster:
+          '/images/authority/thermal-super-resolution/night-drive-poster.webp',
+        alt: 'A drive through a street in thermal video. A line sweeps across it: coarse squares on its left, and on its right the same moment through the model, with the car, the road and the people on the pavement sharp.',
+        caption:
+          'One thermal clip, on both sides of the line: the low-resolution input on the left, my model’s ×3 output on the right.',
+      },
+    ],
     answer: {
       what: 'A single-channel super-resolution pipeline that adapts an Information Multi-Distillation Network to thermal imagery for deployment near the sensor.',
       problem:
@@ -1017,15 +1036,10 @@ export const projects: ProjectRecord[] = [
     ],
     media: [
       {
-        src: '/images/authority/thermal-super-resolution/x2-showcase.webp',
-        alt: 'Low-resolution thermal frame and its ×2 super-resolved reconstruction placed side by side.',
-        caption: '×2 comparison.',
-      },
-      {
-        src: '/images/authority/thermal-super-resolution/x3-showcase.webp',
-        alt: 'Low-resolution thermal frame and its ×3 super-resolved reconstruction placed side by side.',
+        src: '/images/authority/thermal-super-resolution/night-van.webp',
+        alt: 'A thermal picture of a van on a tree-lined road, split by a line: noisy squares on the left, the model’s clean ×4 output on the right.',
         caption:
-          '×3 comparison — the task becomes less constrained as scale grows.',
+          'A van from behind, ×4: the noise goes, the edges and the heat under it stay.',
       },
     ],
     sources: [
@@ -1067,8 +1081,8 @@ export const projects: ProjectRecord[] = [
     },
     videos: [
       {
-        src: '/images/authority/pid-light-tracker/video-two-axis-final.mp4',
-        poster: '/images/authority/pid-light-tracker/video-two-axis-final-poster.jpg',
+        src: '/images/authority/pid-light-tracker/follow.mp4',
+        poster: '/images/authority/pid-light-tracker/follow-poster.webp',
         alt: 'The finished two-axis tracker turning to follow a desk lamp as it is moved by hand.',
         caption: 'The finished tracker following a moving lamp on two axes.',
       },
@@ -2014,11 +2028,12 @@ export const projects: ProjectRecord[] = [
     role: 'Team lead on a senior graduation project at Rafik Hariri University, supervised by Prof. Ahmad Kubeissi, with Bassam Kousa, Ali Daaboul, Mohamad Berjawi, and Mohamad Hariri; I worked on everything except the hardware design.',
     form: 'artifact',
     schemaType: 'CreativeWork',
-    media: [
+    videos: [
       {
-        src: '/images/authority/smart-desk/demo.webp',
-        alt: 'Animated demonstration of the BEMO desk adjusting height and tilt while its display updates.',
-        caption: 'Demonstration animation from the project repository.',
+        src: '/images/authority/smart-desk/demo-tile.mp4',
+        poster: '/images/authority/smart-desk/demo-tile-poster.jpg',
+        alt: 'BEMO, a wooden desk with a camera on an arm, a tilting top and a small screen, on the grass in front of the RHU hedge.',
+        caption: 'BEMO, the desk we built, on the lawn at RHU.',
       },
     ],
     diagramIds: ['posture-loop'],
@@ -3069,6 +3084,14 @@ export const projects: ProjectRecord[] = [
     },
     videos: [
       {
+        src: '/images/authority/quadrotor-rotor-fault-recovery/recovery.mp4',
+        poster:
+          '/images/authority/quadrotor-rotor-fault-recovery/recovery-poster.webp',
+        alt: 'A black 5-inch quadrotor in hover. One propeller stops and turns orange; the drone tilts and starts to spin, then holds itself in the air on the other three, a thin line showing the way it went.',
+        caption:
+          'The orange propeller stops, and the drone flies on with three. This is a flight from my simulator, drawn on a model of my own 5-inch quad and slowed down four times.',
+      },
+      {
         src: '/images/authority/quadrotor-rotor-fault-recovery/rotor-loss-sim.mp4',
         poster: '/images/authority/quadrotor-rotor-fault-recovery/rotor-loss-sim-poster.jpg',
         alt: 'Side-by-side 3D animation of a quadrotor losing one rotor: the left one flips and is lost; the right one tilts, spins and holds near its hover point, with the detection statistic crossing its threshold underneath.',
@@ -3283,6 +3306,14 @@ export const projects: ProjectRecord[] = [
         caption: 'Predicted longest sharp exposure per focal length. Model predictions, not sky measurements.',
       },
     ],
+    videos: [
+      {
+        src: '/images/authority/esp32-barn-door-star-tracker/tracker.mp4',
+        poster: '/images/authority/esp32-barn-door-star-tracker/tracker-poster.webp',
+        alt: 'The star tracker at night: a camera on a plywood board that a brass lead screw pushes slowly open from its hinge, while the stars behind turn by the same amount about the same axis.',
+        caption: 'About an hour and a half of night in six seconds. The board opens exactly as far as the sky turns, so the stars hold still for the camera. Drawn from my CAD; it has not been built yet.',
+      },
+    ],
     sources: [
       {
         label: 'GitHub — star-tracker',
@@ -3316,6 +3347,14 @@ export const projects: ProjectRecord[] = [
           'Session 4 on the rig model: a single loop against a rate and angle cascade, both stepping to 10° and then hit by a tap. Simulation with assumed parameters.',
       },
     },
+    videos: [
+      {
+        src: '/images/authority/drone-control-bootcamp/rig.mp4',
+        poster: '/images/authority/drone-control-bootcamp/rig-poster.webp',
+        alt: 'A bench rig: an aluminium beam tilting on an axle between two plywood uprights, a motor and a guarded propeller at each end, with a small Arduino on a breadboard and a red emergency stop beside it.',
+        caption: 'The course’s test rig, one axis of a drone on a bench, drawn from its build plans. The beam moves as my simulator and its controller move it, in real time. It has not been built yet, and is shown without its safety cage.',
+      },
+    ],
     answer: {
       what: 'A ready-to-run, seven-evening bootcamp on drone control — PID, attitude, fault tolerance — with auto-checked notebooks, Arduino labs on a two-motor seesaw rig, slides, an instructor guide and a cohort plan.',
       problem:
@@ -3430,7 +3469,7 @@ export const projects: ProjectRecord[] = [
     hero: {
       kind: 'image',
       media: {
-        src: '/images/authority/road-speed-audit/scene.png',
+        src: '/images/authority/road-speed-audit/scene.webp',
         alt: 'A rendered street scene labelled “Simulated scene”: a two-lane road with a green measurement zone, three tracked vehicles with their measured and true speeds, such as 54.8 km/h against a true 54.4.',
         caption:
           'A frame from the simulator, which knows every vehicle’s true speed. Measured speed beside the truth for each tracked vehicle. Simulated, not a real road.',
@@ -3515,13 +3554,13 @@ export const projects: ProjectRecord[] = [
     ],
     media: [
       {
-        src: '/images/authority/road-speed-audit/a40-speed-fits.png',
+        src: '/images/authority/road-speed-audit/a40-speed-fits.webp',
         step: 'Validate',
         alt: 'Two panels of position against time: six vehicles approaching at 35–43 km/h and two leaving at 99 and 112 km/h, each a straight line through tracked points.',
         caption: 'The A40 clip: each valid vehicle’s position along the road over time; the slope of its fitted line is its speed.',
       },
       {
-        src: '/images/authority/road-speed-audit/distance.png',
+        src: '/images/authority/road-speed-audit/distance.webp',
         step: 'Measure',
         alt: 'Plot of the 95th-percentile speed error against the distance of the measurement zone from the pole, rising from about 0.8 km/h at 25 m to about 11 km/h at 95 m, with the share of vehicles measured at each distance.',
         caption: 'Simulated video: the error grows with distance, and fewer vehicles are measured.',
@@ -3697,6 +3736,12 @@ export const projects: ProjectRecord[] = [
       alt: 'Diagram of the simulator pipeline: geometry and parameters, slider-crank kinematics, thermodynamic cycle, crank torque summed over four cylinders, flywheel sizing, and gear ratios.',
     },
     videos: [
+      {
+        src: '/images/authority/ice-engine/engine-cut.mp4',
+        poster: '/images/authority/ice-engine/engine-cut-poster.webp',
+        alt: 'A four-cylinder engine cut open, its cut faces painted red: four steel rods and aluminium pistons on a turning crankshaft, a camshaft pushing eight valves against their springs, and the gas glowing orange in one cylinder after another.',
+        caption: 'One full cycle of the simulated engine, slowed about 110 times. The pistons, the valves and the glow of the burning gas follow the simulator’s own numbers.',
+      },
       {
         src: '/images/authority/ice-engine/engine-simulation.mp4',
         poster: '/images/authority/ice-engine/engine-simulation-poster.jpg',

@@ -204,8 +204,8 @@ const shelf: ShowItem[] = [
     size: 'big',
     area: 'fpv',
     image: {
-      src: '/images/authority/fpv-drone/build.jpg',
-      position: '50% 54%',
+      src: '/images/authority/fpv-drone/finished.jpg',
+      position: '50% 42%',
     },
   },
   {

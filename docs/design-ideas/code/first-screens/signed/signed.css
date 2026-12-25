@@ -1,0 +1,109 @@
+/* The first screen made of my signature (signed.tsx) */
+[data-vneo] .vn-signed {
+  --fog: color-mix(in oklab, var(--sage) 25%, var(--bg));
+  /* what the drawing is drawn with (it reads these) */
+  --c-ink: var(--ink);
+  --c-fog: var(--fog);
+  --c-shade: color-mix(in oklab, #000 62%, var(--bg));
+  --c-shadow: 0.42;
+  --c-leaf: #8fd06a;
+  --c-amber: #e9a23b;
+  --sign: min(100vw - 2 * var(--gutter), 158 * var(--svh, 1svh));
+  position: relative;
+  height: calc(100 * var(--svh, 1svh));
+  min-height: 420px;
+  overflow: clip;
+  isolation: isolate;
+}
+:root[data-theme='light'] [data-vneo] .vn-signed {
+  --fog: color-mix(in oklab, var(--raised) 80%, var(--bg));
+  --c-ink: color-mix(in oklab, var(--sage) 92%, #000);
+  --c-shade: color-mix(in oklab, var(--sage) 70%, #000);
+  --c-shadow: 0.2;
+  --c-leaf: #6fae4b;
+  --c-amber: #d98f2b;
+}
+[data-vneo] .vn-signed canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the light it hangs in, and the ground it stands over */
+[data-vneo] .vn-signed-fog {
+  position: absolute;
+  inset: 0 -10%;
+  background:
+    radial-gradient(
+      46% 26% at 50% 78%,
+      color-mix(in oklab, var(--fog) 88%, var(--sage)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      58% 58% at 50% 50%,
+      var(--fog) 10%,
+      color-mix(in oklab, var(--fog) 55%, transparent) 60%,
+      transparent 100%
+    );
+}
+/* where it reads: the drawing takes its size and place from this */
+[data-vneo] .vn-signed-place {
+  position: absolute;
+  left: calc(50% - var(--sign) / 2);
+  top: calc(44% - var(--sign) * 0.108);
+  width: var(--sign);
+  aspect-ratio: 4579 / 992;
+  color: var(--c-ink);
+}
+[data-vneo] .vn-signed-words {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(28px, calc(5 * var(--svh, 1svh)), 56px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+[data-vneo] .vn-signed h1 {
+  font-size: clamp(2.5rem, 3.9vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+[data-vneo] .vn-signed-words p {
+  margin-top: 10px;
+  max-width: 17em;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  [data-vneo] .vn-signed-words {
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: 40px;
+  }
+  [data-vneo] .vn-signed h1 {
+    font-size: clamp(2.9rem, 14.4vw, 5rem);
+  }
+  [data-vneo] .vn-signed-words p {
+    font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+  }
+  [data-vneo] .vn-signed-place {
+    top: 30%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] :is(.vn-signed-fog, .vn-signed-words) {
+    animation: vn-signed-in 1.2s 0.1s ease-out both;
+  }
+}
+@keyframes vn-signed-in {
+  from {
+    opacity: 0;
+  }
+}

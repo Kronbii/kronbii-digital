@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { clearLine } from '../line'
 import { turner, type TurnMessage } from './turn-draw'
 import { useRun } from './use-run'
 
@@ -38,11 +39,21 @@ export function Turntable({
   const { on, still } = useRun(root, '200px')
   const name = (i: number) => `${String(i).padStart(3, '0')}${ext}`
   const show = useRef<((n: number) => void) | null>(null)
+  const hold = useRef<((on: boolean) => void) | null>(null)
   const [near, setNear] = useState(false)
   useEffect(() => {
+    hold.current?.(!on)
     if (!on || seen.current) return
-    seen.current = true
-    setNear(true)
+    // the pictures on screen first, then its thirty-two
+    let off = false
+    void clearLine().then(() => {
+      if (off) return
+      seen.current = true
+      setNear(true)
+    })
+    return () => {
+      off = true
+    }
   }, [on])
 
   // the canvas and its worker, made when it is first near the screen and kept
@@ -81,12 +92,14 @@ export function Turntable({
       const off = cv.transferControlToOffscreen()
       send({ canvas: off, urls, ...size() }, [off])
       show.current = (n) => send({ show: n })
+      hold.current = (on) => send({ hold: on })
       resize = (s) => send(s)
       stop = () => w.terminate()
     } else {
       Object.assign(cv, { width: size().w, height: size().h })
       const t = turner(cv, urls, ready)
       show.current = (n) => t.show(n)
+      hold.current = (on) => t.hold(on)
       resize = (s) => t.size(s.w, s.h)
       stop = () => t.stop()
     }
@@ -102,6 +115,7 @@ export function Turntable({
       ro.disconnect()
       stop()
       show.current = null
+      hold.current = null
       cv.remove()
       el.removeAttribute('data-ready')
     }

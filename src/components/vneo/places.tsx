@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useRef, type CSSProperties } from 'react'
 
@@ -21,8 +22,8 @@ import './places.css'
  * title, one bold line, one short one), but no picture sits in a box beside
  * them any more: each job is a scene the width of the screen, set the way the
  * first screen is. A photograph runs off the edge and fades into the page; an
- * object (Lebanon's relief, the Ishara glove) stands on the page itself, to be
- * turned; INJAZ, two teams and two awards, is three pictures side by side. The
+ * object stands on the page itself (the equipment for CNRS-L; the Ishara
+ * glove, to be turned); INJAZ, two teams and two awards, is three pictures side by side. The
  * four are composed differently, so going down the page feels like walking
  * from one place to the next, not like reading four rows of a table.
  */
@@ -60,6 +61,28 @@ function Photo({ m }: { m: BoardMedia }) {
   )
 }
 
+/** A thing cut out of its background: it lies on the page itself, in either look, by its shadow alone. */
+function Stand({ m }: { m: BoardMedia }) {
+  const at = m.src!.replace(/\.webp$/, '')
+  const set = (ext: string) => `${at}-900.${ext} 900w, ${at}.${ext} 1587w`
+  const sizes = '(max-width: 960px) 100vw, min(56vw, 880px)'
+  return (
+    <picture className="vn-pl-stand">
+      <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
+      <img
+        src={`${at}-900.webp`}
+        srcSet={set('webp')}
+        sizes={sizes}
+        width={1587}
+        height={1124}
+        alt={m.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  )
+}
+
 /** The job's own pictures, by how its scene is set. */
 function Scene({ r }: { r: BoardRole }) {
   // only what is public: the page in development is the page that ships
@@ -84,6 +107,8 @@ function Scene({ r }: { r: BoardRole }) {
     <div className="vn-pl-scene">
       {hero.kind === 'turntable' && hero.frames ? (
         <Turntable {...hero.frames} alt={hero.alt} hint={c.scenes.turn} />
+      ) : hero.kind === 'stand' ? (
+        <Stand m={hero} />
       ) : (
         <Photo m={hero} />
       )}

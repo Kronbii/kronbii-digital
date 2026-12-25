@@ -215,6 +215,21 @@
   background: #121614;
   box-shadow: 0 0 0 1px var(--hair);
 }
+/* filmed on a phone held upright: its own shape, no plate beside it */
+[data-vneo] .vn-case-video[data-fit='tall'] {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+[data-vneo] .vn-case-video[data-fit='tall'] video {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+}
+[data-vneo] .vn-case-video[data-fit='tall'] figcaption {
+  width: 0;
+  min-width: 100%;
+}
 [data-vneo] .vn-case-video figcaption {
   margin-top: 10px;
   font-size: 0.85rem;

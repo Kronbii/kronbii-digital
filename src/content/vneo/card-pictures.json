@@ -1,0 +1,111 @@
+{
+  "landmine-detection-extraction-robot": {
+    "from": "/images/authority/landmine/rover-tile-poster.webp",
+    "lead": true,
+    "widths": [480, 880, 1280],
+    "size": [1280, 720],
+    "preview": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCsMoACRuIZReCmUfySJAAA/uNLYJYnCdCFtyo1WJ+Fi1j9mIoTItPerGqrQXfuR/AvPdLz+fir8cNNtpV5eSesjDZVseGAAA=="
+  },
+  "quadrotor-rotor-fault-recovery": {
+    "from": "/images/authority/quadrotor-rotor-fault-recovery/recovery-poster.webp",
+    "name": "rotor-recovery",
+    "widths": [480, 880],
+    "size": [960, 600],
+    "preview": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQAAQdDMyGkslToAAM3A/mNiXvpf6jFZgtinFws/+Kzpvt35h5teIu6BWFjgAAA="
+  },
+  "posture-aware-classroom-desk": {
+    "from": "/images/authority/smart-desk/demo-tile-poster.jpg",
+    "widths": [480, 640],
+    "size": [640, 362],
+    "preview": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JYgC7ACHFxXMScTdPMADyJ6Yr1yM7LrtCxq9hhOSPuuSpmpdigUt+q5wNAAAA"
+  },
+  "brainiacs-autonomous-race-car": {
+    "from": "/images/vneo/race-refined-crop.jpg",
+    "widths": [480, 880],
+    "size": [900, 900],
+    "preview": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoUABQAPu1urlIppiQiqAgBMB2JZQDA3A6+uRRP2kIavKpszvN0mgL2tvWwAM3rwqCkSnIiiDCj1JEOmNdd188jRb07aThu1UrcXoExqsrx3MBdt+wFVV86sXKc5khVA1eNVniyqa3ZWlaZEkoM41I9KuMUsdgNFBJdqc4K2vn8VntBAAA="
+  },
+  "thermal-super-resolution": {
+    "from": "/images/authority/thermal-super-resolution/night-drive-poster.webp",
+    "name": "thermal-night-drive",
+    "widths": [480, 880],
+    "size": [960, 600],
+    "preview": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JbACdMoR3JoADndukFNlJvtKigAAA/uk5RmRQZ/SU+WQqatxhJj7+s1cPJWpa9wa7hOb1j5QW6gj2giI4tFw+9NkMMKoCr7E1BYzE1BUyygOoxYAAAA=="
+  },
+  "five-inch-carbon-fiber-fpv-drone": {
+    "from": "/images/authority/fpv-drone/finished.jpg",
+    "name": "fpv-drone-finished",
+    "widths": [480, 880],
+    "size": [1600, 1200],
+    "preview": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOgAt2GRBI0xsa+QFwA/udtYAO0f9XIv8VmFYvYnY1yAOYuma4wxFuvgvKe352b1wtR3bpfP1mbh5fqxVkgoHeuMs6FkmILeuUAOZZvayrho2aXGHmmuKWHSg+OoZAoAAAA"
+  },
+  "omnisign-lebanese-sign-language": {
+    "from": "/images/authority/omnisign/omnisign-demo-poster.jpg",
+    "widths": [480, 880],
+    "size": [960, 544],
+    "preview": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZgCdABn26FzMbJMitAAA+jJJrpF9eFwraAkpFOF/8TnfiizK6wky2gbmSaly2C70U1yxvUIORc1UPszJMAAA"
+  },
+  "aerial-super-resolution": {
+    "from": "/images/authority/aerial-super-resolution/card.webp",
+    "widths": [480, 880],
+    "size": [1600, 1000],
+    "preview": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZwC+SArmPQcAeuWIAADbpKVi0tfSVIWER8DTjFkn6MFPW6Vqwrfo5KsuurFppGd8W2k98iBuNmAP0IgEAA=="
+  },
+  "360-spherical-panorama-stitching": {
+    "from": "/images/authority/spherical-panorama/goat-poster.jpg",
+    "widths": [480, 600],
+    "size": [600, 290],
+    "preview": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JZQAAP8dQ79dnW81+fdMwAP32GSQkYZcncd6aqMV2mvzgHwmnps/VbgNMTr8StC/OnBUgfJb2jPBgmlSuHegKUPKgFZrOSoLGAAAA"
+  },
+  "imu-bench": {
+    "from": "/images/authority/imu-bench/tile-poster.jpg",
+    "widths": [480, 672],
+    "size": [672, 600],
+    "preview": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASoUABIAPu1irVAppSQisBgIATAdiWkAAC51xI6rvNyXu/OKgAD+8pjSfmVzdDl+5e3UPSfFMVLbU4P0LGAz92jMAAA="
+  },
+  "bsheel-quest-app": {
+    "from": "/images/authority/bsheel/bsheel-quest-picker.jpg",
+    "widths": [480, 780],
+    "size": [780, 1688],
+    "preview": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABwBwCdASoUACwAPu1uslKppiSipWmZMB2JZgCdIRI/+qf4KZaE0V9TThtRev7mN+Ip+6JQt4ybu7+51PdgDf/mLOgzAAD+46IU2XHfKWJp/QOOzOfmQ+nNaF8fIvpYSiAJq9vmRuOJ+xeYQlpidjn57+nOUg/irLz9ek764SWPdN73RhAJFRk9A4ua5kBNQGhGUHaG2Ar1XMUSDHL8102K3U6+Me1pGoixTfW6K6lYEsBdPRcYJeZYEBngS1AKVoNnTjcImfFGqqBa1F6Uu9x/E0S5gTUEcY1wmB1kGAA="
+  },
+  "road-speed-audit": {
+    "from": "/images/authority/road-speed-audit/a40-tile-poster.jpg",
+    "widths": [480, 880],
+    "size": [960, 540],
+    "preview": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBOmUAA4gwSbxfc3EW+AAP4+O2aUo0CRMDSS26uGCrCxgaibbIl1Jk5JlLc+5MiiV8kfw8muIqswIuAAAA=="
+  },
+  "fine-crack-tracing-toolkit": {
+    "from": "/images/authority/fine-crack/hero.jpg",
+    "widths": [480, 880],
+    "size": [1600, 1075],
+    "preview": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUAA0APu1iqk4ppaQmMAgBMB2JaQAAKYIp6AAA9u06Vvr984dGoAK+8uhIMPIAAAA="
+  },
+  "pid-light-tracking-robot": {
+    "from": "/images/authority/pid-light-tracker/video-two-axis-final-poster.jpg",
+    "widths": [480, 720],
+    "size": [720, 1280],
+    "preview": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBgCdASoUACQAPuVaqE2pJSQiMBqtUSAciWcAzUgJN5EsPvwyQeCgP0N05+aPMDZW1zXR1Bh8JfDD+AAA9obSZ/UyiJMKIkjwopXr2+MLpec+kmx5Qr6Gkp+8ceyZtUB3X0r8TCsKBt40P4vXN2bOf0eRx8ucOdfmHt++5GeXRxxX3gYf/Y7is7wZpTAa1koS8E6SEgV8saWrZkIGUQCFLaHBKUAA"
+  },
+  "esp32-barn-door-star-tracker": {
+    "from": "/images/authority/esp32-barn-door-star-tracker/tracker-poster.webp",
+    "widths": [480, 880],
+    "size": [960, 600],
+    "preview": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwC7MoADTroXV8AlJ44AAP7yo9al6Y6JIv+NF3k4HRqA8tnHGLyTcam5uPKTFUAAAA==",
+    "name": "star-tracker"
+  },
+  "ice-engine-simulator": {
+    "from": "/images/authority/ice-engine/engine-cut-poster.webp",
+    "widths": [480, 880],
+    "size": [960, 600],
+    "preview": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZQAAXwuzMGWdH/0qQNAA+NFDuqZzRc/pAe2lkMXcUT6+reMr/cn5g3MxiOzmEW6ntAAA",
+    "name": "engine-cut"
+  },
+  "drone-control-bootcamp": {
+    "from": "/images/authority/drone-control-bootcamp/rig-poster.webp",
+    "name": "bootcamp-rig",
+    "widths": [480, 880],
+    "size": [960, 600],
+    "preview": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwDCgBtIJsMXBsGDGgAA291vLC8r+BmwrRJ4NmmOr+W0F39PXWkQTRYST9do23r5aCgA"
+  }
+}

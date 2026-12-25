@@ -11,6 +11,7 @@ export type TurnMessage =
   | { canvas: OffscreenCanvas; urls: string[]; w: number; h: number }
   | { w: number; h: number }
   | { show: number }
+  | { hold: boolean }
 
 export function turner(canvas: Canvas, urls: string[], ready: () => void) {
   const ctx = canvas.getContext('2d') as
@@ -49,10 +50,14 @@ export function turner(canvas: Canvas, urls: string[], ready: () => void) {
   }
 
   let next = 0
+  // off screen it stops asking for more, so it never takes the line from what is being looked at
+  let held: Promise<void> | null = null
+  let release = () => {}
   const fetchAll = async (): Promise<void> => {
     while (next < urls.length && !gone) {
+      if (held) await held
       const i = next++
-      files[i] = await (await fetch(urls[i])).blob()
+      if (i < urls.length) files[i] = await (await fetch(urls[i])).blob()
     }
   }
   Promise.all([fetchAll(), fetchAll(), fetchAll(), fetchAll()])
@@ -76,8 +81,17 @@ export function turner(canvas: Canvas, urls: string[], ready: () => void) {
       drawn = -1
       void paint()
     },
+    hold(on: boolean) {
+      if (on === !!held) return
+      if (on) held = new Promise((r) => (release = r))
+      else {
+        held = null
+        release()
+      }
+    },
     stop() {
       gone = true
+      release()
     },
   }
 }

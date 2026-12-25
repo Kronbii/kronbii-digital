@@ -159,6 +159,16 @@
   translate: -50% 0;
   font-size: 0.75rem;
 }
+/* a still object: always whole, never cropped; its shadow runs out inside the picture */
+[data-vneo] .vn-pl-stand {
+  position: absolute;
+  inset: 0;
+}
+[data-vneo] .vn-pl-stand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 [data-vneo] [data-look='object'] .vn-pl-scene::before {
   content: '';
   position: absolute;
@@ -333,10 +343,17 @@
     margin: 0;
   }
 
-  /* CNRS-L: the country itself, wide of centre, behind the name's tail */
+  /* CNRS-L: the equipment, wide of centre */
   [data-vneo] [data-look='object'] .vn-pl-scene {
     left: 26%;
     right: 0;
+  }
+  /* clear of the logo above it and the lens below */
+  [data-vneo] .vn-pl-stand {
+    inset: 9% 0 17% 20%;
+  }
+  [data-vneo] .vn-pl-stand img {
+    object-position: 100% 0;
   }
   [data-vneo] [data-look='object'] .vn-pl-aside {
     align-self: end;

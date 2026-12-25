@@ -11,56 +11,28 @@ import { Signature } from './signature'
 import './hero.css'
 
 /*
- * The first screen, "Cedar" (Rami's pick, 2026-12-24; the others are in
- * docs/design-ideas). My two photographs under Lebanon's cedars, joined into one
- * forest inside the trunk they share, with fog in the page's own colour between
- * the trees. My signature stands in the fog: its two long strokes pass behind the
- * big cedar and its boughs, and I look up at it.
+ * The first screen, "Tree left" (Rami's pick, 2026-12-25; the others are in
+ * docs/design-ideas). The cedar frames the page at its left edge, its boughs
+ * reach over the top, and my signature stands whole in the open fog between it
+ * and me. The trunk and I are two pictures, so each stands where the screen
+ * wants it.
  *
- * Four layers, all moved by the graphics chip: far trees, the signature, the fog
- * that gathers round what is near, and what is near. A mouse shifts them by
- * their depth; nothing else moves once they have arrived.
+ * Four layers, all moved by the graphics chip: far trees, the signature, me and
+ * the cedar. A mouse shifts them by their depth; nothing else moves once they
+ * have arrived.
  */
 
-const IMG = '/images/vneo/mist'
-/** a phone, or a tablet held upright, has its own picture (hero.css has the same line) */
-const TALL =
-  '(orientation: portrait) and (max-width: 1100px), (max-width: 700px)'
+const IMG = '/images/vneo'
 const ALT =
-  'Rami Kronbi seen from behind under the cedars in Lebanon, a tan backpack with a Lebanese flag patch and a drone pilot patch, the forest behind lost in fog.'
+  'Rami Kronbi seen from behind beside a cedar in Lebanon, a tan backpack with a Lebanese flag patch and a drone pilot patch, the forest behind lost in fog.'
+
+const set = (name: string, widths: number[], ext: string) =>
+  widths.map((w) => `${IMG}/cedar/${name}-${w}.${ext} ${w}w`).join(', ')
+const TREE = [560, 900, 1334]
+const ME = [320, 604]
 
 export function Hero({ copy: c }: { copy: typeof vneo.hero }) {
   const root = useRef<HTMLElement>(null)
-
-  // the fog round what is near: a soft outline of it, filled with the fog's own
-  // colour. A CSS mask would do it in a line, and costs a third of the frames.
-  useEffect(() => {
-    const el = root.current!.querySelector<HTMLCanvasElement>('.vn-cedar-halo')!
-    const g = el.getContext('2d')!
-    const tall = matchMedia(TALL)
-    const outline = new Image()
-    const fill = () => {
-      if (!outline.naturalWidth) return
-      g.globalCompositeOperation = 'copy'
-      g.drawImage(outline, 0, 0, el.width, el.height)
-      g.globalCompositeOperation = 'source-in'
-      g.fillStyle = getComputedStyle(el).color
-      g.fillRect(0, 0, el.width, el.height)
-    }
-    // upright, the signature is above the boughs and there is nothing to gather round
-    const load = () => {
-      if (!tall.matches && !outline.src) outline.src = `${IMG}/halo-wide.webp`
-    }
-    outline.addEventListener('load', fill)
-    tall.addEventListener('change', load)
-    window.addEventListener('v3-theme', fill)
-    load()
-    return () => {
-      outline.removeEventListener('load', fill)
-      tall.removeEventListener('change', load)
-      window.removeEventListener('v3-theme', fill)
-    }
-  }, [])
 
   useEffect(() => {
     const el = root.current!
@@ -68,10 +40,10 @@ export function Hero({ copy: c }: { copy: typeof vneo.hero }) {
     // each layer, and how far it goes across and down as the mouse crosses the screen
     const layers = (
       [
-        ['far', 7, 4],
-        ['sign', -5, -3],
-        ['halo', -20, -9],
-        ['near', -20, -9],
+        ['far', 8, 4],
+        ['sign', -4, -3],
+        ['me', -16, -7],
+        ['tree', -30, -11],
       ] as const
     ).map(
       ([n, w, h]) =>
@@ -114,30 +86,41 @@ export function Hero({ copy: c }: { copy: typeof vneo.hero }) {
       <div className="vn-cedar-scene">
         <div className="vn-cedar-fog" />
         <picture className="vn-cedar-far">
-          <source type="image/avif" srcSet={`${IMG}/far.avif`} />
+          <source type="image/avif" srcSet={`${IMG}/cedar/far.avif`} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${IMG}/far.webp`} alt="" width={970} height={1000} />
+          <img src={`${IMG}/cedar/far.webp`} alt="" width={700} height={722} />
         </picture>
         <Signature className="vn-cedar-sign" wait={700} />
-        <canvas className="vn-cedar-halo" width={242} height={249} />
-        <picture className="vn-cedar-near">
-          <source
-            media={TALL}
-            type="image/avif"
-            srcSet={`${IMG}/cedar-tall.avif`}
-          />
-          <source media={TALL} srcSet={`${IMG}/cedar-tall.webp`} />
+        <picture className="vn-cedar-tree">
           <source
             type="image/avif"
-            srcSet={`${IMG}/near-wide-970.avif 970w, ${IMG}/near-wide-1500.avif 1500w`}
-            sizes="76vw"
+            srcSet={set('tree', TREE, 'avif')}
+            sizes="(max-width: 700px) 95vw, 70vw"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${IMG}/near-wide.webp`}
+            src={`${IMG}/cedar/tree-1334.webp`}
+            srcSet={set('tree', TREE, 'webp')}
+            sizes="(max-width: 700px) 95vw, 70vw"
+            alt=""
+            width={1335}
+            height={1685}
+          />
+        </picture>
+        <picture className="vn-cedar-me">
+          <source
+            type="image/avif"
+            srcSet={set('me', ME, 'avif')}
+            sizes="(max-width: 700px) 45vw, 22vw"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${IMG}/cedar/me-604.webp`}
+            srcSet={set('me', ME, 'webp')}
+            sizes="(max-width: 700px) 45vw, 22vw"
             alt={ALT}
-            width={1940}
-            height={2000}
+            width={565}
+            height={965}
             fetchPriority="high"
           />
         </picture>
