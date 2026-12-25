@@ -8,7 +8,9 @@
 //   npm run content:dates -- --check say whether it is up to date (exit 1 if not)
 //
 // A record's date is the last commit that changed its lines (git log -L),
-// so editing one article doesn't date every other one.
+// so editing one article doesn't date every other one. Its published date is
+// the day it first stood on main as `ready`, or earlier where a write-up came
+// out somewhere else first.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -31,17 +33,56 @@ function recordDate(file, slug) {
   return out.split('\n')[0]
 }
 
+/** Write-ups that came out elsewhere before they were here. */
+const EARLIER = {
+  'ai-should-serve-society': '2026-01-09', // DEV and Medium
+}
+
+/** The day each record in a content file was first public: ready, on main. */
+function published(file) {
+  const first = {}
+  const log = git(
+    'log',
+    '--first-parent',
+    '--reverse',
+    '--format=%H %cs',
+    '--',
+    file
+  )
+  for (const line of log.split('\n')) {
+    const [commit, day] = line.split(' ')
+    const text = git('show', `${commit}:${file}`)
+    for (const [, slug] of text.matchAll(/slug: '([^']+)',\s*state: 'ready'/g))
+      first[slug] ??= EARLIER[slug] ?? day
+  }
+  return Object.fromEntries(
+    slugs(file)
+      .filter((slug) => first[slug])
+      .map((slug) => [slug, first[slug]])
+  )
+}
+
 /** The last commit date that changed any of these files. */
 const filesDate = (...files) => git('log', '-1', '--format=%cs', '--', ...files)
 
 export function dates() {
-  const records = (file) =>
+  const PROJECTS = 'src/content/authority/projects.ts'
+  const ARTICLES = 'src/content/authority/articles.ts'
+  const first = { projects: published(PROJECTS), articles: published(ARTICLES) }
+  // A record's last edit can be older than the day it went public (it waited
+  // on a branch): then the day it went public is when the page last changed.
+  const records = (file, out) =>
     Object.fromEntries(
-      slugs(file).map((slug) => [slug, recordDate(file, slug)])
+      slugs(file).map((slug) => {
+        const edited = recordDate(file, slug)
+        const day = out[slug]
+        return [slug, day && day > edited ? day : edited]
+      })
     )
   return {
-    projects: records('src/content/authority/projects.ts'),
-    articles: records('src/content/authority/articles.ts'),
+    projects: records(PROJECTS, first.projects),
+    articles: records(ARTICLES, first.articles),
+    published: first,
     about: filesDate(
       'src/content/vneo/about.ts',
       'src/app/(site)/about/page.tsx'

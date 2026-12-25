@@ -13,6 +13,13 @@ export const projectModified = (slug: string) => projects[slug]
 export const articleModified = (slug: string) => articles[slug]
 export const aboutModified = dates.about
 
+const publishedProjects: Record<string, string> = dates.published.projects
+const publishedArticles: Record<string, string> = dates.published.articles
+
+/** The day a page was first public. */
+export const projectPublished = (slug: string) => publishedProjects[slug]
+export const articlePublished = (slug: string) => publishedArticles[slug]
+
 /** The newest of these dates, or undefined if none is known. */
 export const newest = (list: (string | undefined)[]) =>
   list

@@ -5,10 +5,9 @@ export const projects: ProjectRecord[] = [
     slug: 'aerial-super-resolution',
     state: 'ready',
     title: 'Aerial super-resolution',
-    metaTitle:
-      'Aerial super-resolution: sharper drone and satellite imagery, tested on real aircraft photos',
+    metaTitle: 'Aerial super-resolution for drone video and GeoTIFF maps',
     metaDescription:
-      'A 0.7M-parameter network that enlarges drone and satellite imagery 1.25× to 4×. On real satellite images it loses 43% less real detail than bicubic at 20 cm, and invents little.',
+      'Open-source tool that enlarges drone and satellite imagery 1.25× to 4×: photos, live video, or a georeferenced GeoTIFF orthomosaic. Tested on real aircraft photos.',
     summary:
       'A small network that enlarges drone and satellite imagery by 1.25× to 4×, from 50 cm pixels to 40, 30 or 20 cm. One tool handles photos, georeferenced orthomosaics, video files and a live camera. I test it against real aircraft photos of the same ground, not only against images I blurred myself. On 65 real satellite tiles it loses 43% less real detail than bicubic at 20 cm while inventing little, with 29 times fewer parameters than HAT, and it keeps up with live video at about 18 frames a second on a 640 × 360 feed on an entry-level laptop GPU.',
     role: 'It began as an R&D project at CNRS-L, where I work, and grew into an open tool.',
@@ -180,8 +179,8 @@ export const projects: ProjectRecord[] = [
         note: 'The large transformer I compare against, pretrained and retrained.',
       },
     ],
-    articleSlug: '',
-    topics: ['computer-vision', 'applied-ai'],
+    articleSlug: 'upscale-a-drone-orthomosaic-geotiff',
+    topics: ['drones', 'computer-vision', 'applied-ai'],
     keywords: [
       'aerial super-resolution',
       'drone imagery',
@@ -200,8 +199,7 @@ export const projects: ProjectRecord[] = [
     slug: 'five-inch-carbon-fiber-fpv-drone',
     state: 'ready',
     title: '5-inch carbon-fiber FPV drone',
-    metaTitle:
-      '5-inch carbon-fiber FPV drone, built and tuned in Betaflight',
+    metaTitle: '5-inch carbon-fiber FPV drone: sizing, build and Betaflight tuning',
     metaDescription:
       'A 5-inch carbon-fiber FPV drone Rami Kronbi designed and built, sized from thrust, weight and current, with Betaflight PIDs, GPS and return-to-home tuned.',
     summary:
@@ -262,7 +260,7 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'engineering-a-five-inch-fpv-drone-from-first-principles',
-    topics: ['control-systems', 'embedded-systems', 'robotics-perception'],
+    topics: ['drones', 'control-systems', 'embedded-systems', 'robotics-perception'],
     keywords: [
       'FPV drone',
       'quadcopter',
@@ -278,7 +276,7 @@ export const projects: ProjectRecord[] = [
     slug: '360-spherical-panorama-stitching',
     state: 'ready',
     title: '360° spherical panorama stitching',
-    metaTitle: '360° Spherical Panorama Stitching — CPU-only OpenCV pipeline',
+    metaTitle: '360° panorama stitching from phone video, in Python and OpenCV',
     metaDescription:
       'A CPU-only Python and OpenCV pipeline that turns handheld phone video into an equirectangular panorama and a self-contained Three.js viewer.',
     summary:
@@ -507,7 +505,7 @@ export const projects: ProjectRecord[] = [
     slug: 'easypid-arduino-library',
     state: 'ready',
     title: 'easyPID',
-    metaTitle: 'easyPID — hardware-agnostic Arduino PID controller library',
+    metaTitle: 'easyPID: Arduino PID library with anti-windup and autotuning',
     metaDescription:
       'A hardware-agnostic Arduino PID library with independent instances, anti-windup, derivative filtering, state introspection, and an optional relay autotuner.',
     summary:
@@ -593,6 +591,12 @@ export const projects: ProjectRecord[] = [
     ],
     sources: [
       {
+        label: 'PID tuning simulator',
+        href: 'https://pid.ramikronbi.com/',
+        kind: 'demo',
+        note: 'Tune a loop in your browser, then copy an Arduino sketch with the same values.',
+      },
+      {
         label: 'easyPID tuning guide',
         href: 'https://github.com/Kronbii/easyPID/blob/main/docs/tuning_guide.md',
         kind: 'documentation',
@@ -635,7 +639,7 @@ export const projects: ProjectRecord[] = [
     title: 'IMU test bench: live 3D view, noise measurement and calibration',
     metaTitle: 'Universal IMU Control Dashboard: live 3D view, noise measurement and calibration',
     metaDescription:
-      'Connect an Inertial Sense IMX, a PX4 or ArduPilot flight controller, a microcontroller IMU or a ROS 2 topic and see it live in 3D within seconds, then measure it: vibration spectra, Allan-deviation noise, magnetometer calibration and camera–IMU alignment, with Kalibr-ready output. Open source.',
+      'Open-source IMU dashboard for Inertial Sense, PX4, ArduPilot, Arduino and ROS 2: live 3D view, Allan-deviation noise, vibration spectra and Kalibr-ready output.',
     summary:
       'A real-time workbench for inertial sensors. Connect an Inertial Sense IMX, a PX4 or ArduPilot flight controller, any microcontroller IMU or a ROS 2 topic, and within seconds the device is on screen as a live 3D model, with its raw signals at full rate, its health decoded bit by bit, and its magnetometer calibration laid bare. Then it measures what an integration needs: vibration spectra that expose motor tones and frame resonances, an Allan-deviation Noise Lab that writes the noise model Kalibr asks for, a magnetometer ellipsoid fit it applies to the stream, and a camera view that projects the IMU\'s horizon into the image and stabilises it by rotation alone. Sensors that only report gyro and accelerometer get attitude from a built-in fusion filter; every session can be recorded, replayed, or republished as standard ROS 2 topics. Developed against a real Inertial Sense RUG-3-IMX-5 for camera–IMU integration on an NVIDIA Jetson, and open source.',
     role: 'Sole author: architecture, sensor drivers, the C++ bridge on the vendor SDK, sensor fusion, the analysis maths, the ROS 2 bridge, the 3D and WebGL dashboard, tests and documentation.',
@@ -777,7 +781,7 @@ export const projects: ProjectRecord[] = [
         note: 'The full dashboard in your browser, no hardware needed, driven by its built-in simulator.',
       },
     ],
-    articleSlug: '',
+    articleSlug: 'read-an-allan-deviation-plot',
     topics: ['robotics-perception', 'embedded-systems', 'open-source-engineering'],
     keywords: [
       'IMU',
@@ -802,9 +806,9 @@ export const projects: ProjectRecord[] = [
     slug: 'brainiacs-autonomous-race-car',
     state: 'ready',
     title: 'Brainiacs autonomous race car',
-    metaTitle: 'Brainiacs autonomous race car — WRO Future Engineers 2023',
+    metaTitle: 'Brainiacs race car: WRO Future Engineers 2023, Lebanon',
     metaDescription:
-      'A WRO Future Engineers car that splits perception on a Jetson Nano from real-time control on an Arduino Mega, with OpenCV sign logic and PID steering.',
+      'The car that took second place at the World Robot Olympiad in Lebanon, Future Engineers 2023: vision on a Jetson Nano, PID steering on an Arduino Mega, and OpenCV.',
     summary:
       'A WRO Future Engineers vehicle dividing Jetson Nano perception from Arduino Mega real-time control, with OpenCV traffic-sign logic, PID steering, an MPU6050 IMU, and TCS34725 color sensing.',
     role: 'All the software, integration, sensors, and control; Wassim Ghaddar designed the hardware. Coached by Mohamad Al Kaderi.',
@@ -929,10 +933,9 @@ export const projects: ProjectRecord[] = [
     slug: 'thermal-super-resolution',
     state: 'ready',
     title: 'Thermal super-resolution',
-    metaTitle:
-      'Thermal super-resolution: IMDN adapted to thermal imagery',
+    metaTitle: 'Real-time thermal super-resolution on NVIDIA Jetson (IMDN)',
     metaDescription:
-      'An IMDN-derived thermal super-resolution pipeline trained with thermal-specific objectives and optimized for edge inference on NVIDIA Jetson hardware.',
+      'Open-source thermal image super-resolution for drones and robots: IMDN adapted to a single thermal channel, at 20 to 30 frames a second on an NVIDIA Jetson Orin.',
     summary:
       'An IMDN-derived single-channel thermal super-resolution pipeline trained with thermal-specific objectives and optimized for deployment on NVIDIA Jetson hardware.',
     role: 'Built it myself, for drones and ground robots: architecture adaptation, training, and edge inference.',
@@ -1033,7 +1036,7 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'adapting-super-resolution-to-thermal-imagery',
-    topics: ['computer-vision', 'edge-ai', 'robotics-perception', 'applied-ai'],
+    topics: ['drones', 'computer-vision', 'edge-ai', 'robotics-perception', 'applied-ai'],
     keywords: [
       'thermal super-resolution',
       'IMDN',
@@ -1046,8 +1049,7 @@ export const projects: ProjectRecord[] = [
     slug: 'pid-light-tracking-robot',
     state: 'ready',
     title: 'PID light tracker',
-    metaTitle:
-      'PID light tracker — a two-axis Arduino experiment in real control',
+    metaTitle: 'Two-axis Arduino light tracker with PID control',
     metaDescription:
       'An Arduino two-axis light-tracking robot that turns PID tuning, sensor noise, saturation, and settling into a visible control experiment.',
     summary:
@@ -1156,9 +1158,9 @@ export const projects: ProjectRecord[] = [
     slug: 'fine-crack-tracing-toolkit',
     state: 'ready',
     title: 'Fine crack tracing toolkit',
-    metaTitle: 'Fine crack tracing: from crack masks to measured centrelines',
+    metaTitle: 'Measure crack length and width from a mask, in Python',
     metaDescription:
-      'A Python package and CLI that turns crack segmentation masks into measured centrelines: length, width at every point, branches and bridged breaks, benchmarked against exact ground truth.',
+      'An open-source Python package and CLI that turns crack segmentation masks into measured centrelines: length, width at every point, branches and bridged breaks.',
     summary:
       'An installable Python package and CLI that turns a crack segmentation mask into measured centrelines: each crack’s length, its width at every point, its branches, and the breaks the mask left in it.',
     role: 'Built it from scratch and maintain it.',
@@ -2006,7 +2008,7 @@ export const projects: ProjectRecord[] = [
     metaTitle:
       'Smart Interactive Desk (BEMO), a posture-aware classroom desk',
     metaDescription:
-      'A posture-estimation prototype that closes a physical loop with a motorized desk.',
+      'BEMO, a posture-aware classroom desk: a camera reads how a student sits and an ESP32 moves the desk’s height and tilt. Best Graduating Project at RHU, 2025.',
     summary:
       'A prototype that combines computer vision, ESP32 control, motorized height and tilt, immediate LED feedback, and a dashboard for longer-term patterns.',
     role: 'Team lead on a senior graduation project at Rafik Hariri University, supervised by Prof. Ahmad Kubeissi, with Bassam Kousa, Ali Daaboul, Mohamad Berjawi, and Mohamad Hariri; I worked on everything except the hardware design.',
@@ -2390,8 +2392,7 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'what-small-upstream-fixes-teach-about-firmware',
-    topics: [
-      'open-source-engineering',
+    topics: ['drones', 'open-source-engineering',
       'embedded-systems',
       'robotics-perception',
     ],
@@ -3049,8 +3050,7 @@ export const projects: ProjectRecord[] = [
     slug: 'quadrotor-rotor-fault-recovery',
     state: 'ready',
     title: 'Rotor-fault detection and recovery for a quadrotor',
-    metaTitle:
-      'Rotor-fault detection and recovery for a quadrotor, in simulation',
+    metaTitle: 'Quadrotor rotor failure: detection and recovery, in simulation',
     metaDescription:
       'Detecting a weakened or lost rotor within tens of milliseconds and flying on: a Kalman estimator, a CUSUM detector, and a yaw-relaxed controller, in simulation.',
     summary:
@@ -3176,7 +3176,7 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'what-losing-a-rotor-teaches-about-estimation',
-    topics: ['control-systems', 'robotics-perception'],
+    topics: ['drones', 'control-systems', 'robotics-perception'],
     keywords: [
       'rotor fault detection',
       'fault-tolerant control',
@@ -3299,8 +3299,7 @@ export const projects: ProjectRecord[] = [
     slug: 'drone-control-bootcamp',
     state: 'ready',
     title: 'Teach it: a drone-control bootcamp',
-    metaTitle:
-      'A seven-evening drone-control bootcamp, from PID to rotor faults',
+    metaTitle: 'Drone control course: seven evenings, from PID to rotor faults',
     metaDescription:
       'A course from PID on an RC circuit to a quadrotor that survives losing a rotor, with auto-checked notebooks and Arduino labs. Designed; not yet taught.',
     summary:
@@ -3413,15 +3412,14 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'teaching-drone-control-from-an-rc-circuit-up',
-    topics: ['control-systems', 'embedded-systems'],
+    topics: ['drones', 'control-systems', 'embedded-systems'],
     keywords: ['drone control course', 'PID', 'easyPID', 'quadrotor', 'control education', 'Arduino'],
   },
   {
     slug: 'road-speed-audit',
     state: 'ready',
     title: 'Road-speed audit from one fixed camera',
-    metaTitle:
-      'Road-speed audit from one fixed camera, on simulated video',
+    metaTitle: 'Measuring vehicle speed from one fixed camera: a road audit',
     metaDescription:
       'Vehicle speeds from one fixed camera, with mean, V85 and share over the limit, each with its uncertainty. Tested on simulated video; not yet on a real road.',
     summary:

@@ -10,6 +10,7 @@ export const mediaSize: Record<string, [number, number]> = {
   '/images/authority/aerial-super-resolution/card.webp': [1600, 1000],
   '/images/authority/imu-bench/imx-live.png': [1600, 1000],
   '/images/authority/imu-bench/px4-sitl.png': [1600, 1000],
+  '/images/authority/imu-bench/noise-gyro.webp': [594, 390],
   '/images/authority/imu-bench/signals.png': [1600, 926],
   '/images/authority/imu-bench/vibration.png': [1600, 522],
   '/images/authority/imu-bench/camera.png': [1600, 534],

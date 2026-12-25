@@ -17,7 +17,7 @@ import '@/components/vneo/about.css'
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
-  title: 'About — Rami Kronbi',
+  title: 'About Rami Kronbi — robotics & computer vision engineer in Beirut',
   description: about.description,
 })
 

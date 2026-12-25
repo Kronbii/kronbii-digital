@@ -7,6 +7,8 @@ import { collectionJsonLd, liveCrumbs } from '@/components/v2/schema'
 import { BackButton } from '@/components/vneo/back'
 import { CardList } from '@/components/vneo/build-card'
 import { CalmShot } from '@/components/vneo/calm'
+import '@/components/vneo/figures.css'
+import { Inline } from '@/components/vneo/inline'
 import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
 import { RobotsShot } from '@/components/vneo/robots'
 import { TopicLinks } from '@/components/vneo/topics'
@@ -89,7 +91,9 @@ export default async function Topic({ params }: Props) {
         {t.intro ? (
           <div className="vn-topic-intro">
             {t.intro.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>
+                <Inline text={p} />
+              </p>
             ))}
           </div>
         ) : null}

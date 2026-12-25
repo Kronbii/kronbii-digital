@@ -81,6 +81,77 @@ test('every page has structured data, and all of it parses', () => {
   }
 })
 
+/** Every structured-data entry on a page. */
+const entries = (html) =>
+  [
+    ...html.matchAll(
+      /<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs
+    ),
+  ].flatMap((m) => JSON.parse(m[1]))
+
+test('every page says who Rami is, how to reach him, and who else names him', () => {
+  for (const url of urls) {
+    const person = entries(read(htmlFor(url))).find(
+      (e) => e['@type'] === 'Person' && e['@id'] === `${SITE}/#person`
+    )
+    assert.ok(person, `${url}: no Person`)
+    assert.equal(person.name, 'Rami Kronbi')
+    assert.match(person.contactPoint?.email ?? '', /@/, `${url}: no contact`)
+    assert.ok(person.sameAs.length >= 8, `${url}: profiles missing`)
+    assert.ok(person.subjectOf.length > 0, `${url}: no outside source`)
+  }
+})
+
+test('each project and write-up is signed in its title and dated', () => {
+  const works = urls.filter((u) => /\/(projects|writing)\/./.test(u))
+  assert.ok(works.length > 30, `only ${works.length} works`)
+  for (const url of works) {
+    const html = read(htmlFor(url))
+    assert.match(html.match(/<title>([^<]*)</)[1], /Rami Kronbi/, url)
+    const work = entries(html).find((e) => e.datePublished)
+    assert.ok(work, `${url}: no published date`)
+    assert.match(work.datePublished, /^20\d\d-\d\d-\d\d$/, url)
+    assert.ok(
+      work.datePublished <= work.dateModified,
+      `${url}: published ${work.datePublished}, changed ${work.dateModified}`
+    )
+  }
+})
+
+test('each field page answers in words and says how to write to him', () => {
+  const fields = urls.filter((u) => /\/topics\/./.test(u))
+  assert.ok(fields.length >= 8, `only ${fields.length} fields`)
+  for (const url of fields) {
+    const html = read(htmlFor(url))
+    const intro = html.match(/vn-topic-intro">([\s\S]*?)<\/div>/)?.[1] ?? ''
+    const words = intro.replace(/<[^>]+>/g, ' ').split(/\s+/).length
+    assert.ok(words > 60, `${url}: ${words} words`)
+    assert.match(intro, /href="mailto:/, `${url}: no way to write to him`)
+  }
+})
+
+test('every picture the sitemap names is on the site', () => {
+  const PUBLIC = path.resolve(import.meta.dirname, '../public')
+  const pictures = [
+    ...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g),
+  ].map((m) => decodeURI(m[1]))
+  assert.ok(pictures.length > 20, `only ${pictures.length} pictures`)
+  for (const p of pictures)
+    assert.ok(fs.existsSync(path.join(PUBLIC, p.slice(SITE.length))), p)
+})
+
+test('the IndexNow key file holds its own name', () => {
+  const PUBLIC = path.resolve(import.meta.dirname, '../public')
+  const keys = fs
+    .readdirSync(PUBLIC)
+    .filter((f) => /^[0-9a-f]{32}\.txt$/.test(f))
+  assert.equal(keys.length, 1)
+  assert.equal(
+    fs.readFileSync(path.join(PUBLIC, keys[0]), 'utf8').trim(),
+    keys[0].slice(0, 32)
+  )
+})
+
 test('robots.txt allows the site and names the sitemap', () => {
   const robots = read('robots.txt.body')
   assert.match(robots, new RegExp(`Sitemap: ${SITE}/sitemap\\.xml`))
@@ -111,8 +182,22 @@ test(
       .filter((u) => u.startsWith(SITE))
     assert.ok(own.length > 10, `only ${own.length} links to the site`)
     for (const u of own) {
-      const page = htmlFor(u)
-      if (!u.endsWith('.xml')) assert.ok(exists(page), `${u} has no built page`)
+      if (u.endsWith('.xml') || u.endsWith('.txt'))
+        assert.ok(exists(`${new URL(u).pathname.slice(1)}.body`), u)
+      else assert.ok(exists(htmlFor(u)), `${u} has no built page`)
     }
+    assert.match(text, /## Contact\n\n- Email: \S+@\S+/)
   }
 )
+
+test('llms-full.txt carries every project and write-up', () => {
+  const text = read('llms-full.txt.body')
+  for (const url of urls.filter((u) =>
+    /\/(projects|writing|topics)\/./.test(u)
+  ))
+    assert.ok(text.includes(`Page: ${url}\n`), `${url} is missing`)
+  assert.doesNotMatch(
+    text,
+    /\bundefined\b(?!-behaviour)|\[object Object\]|\]\(mailto:/
+  )
+})

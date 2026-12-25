@@ -16,7 +16,7 @@ import {
 const copy = {
   title: 'Topics',
   description:
-    'Topic hubs connecting the projects and essays Rami Kronbi has published across computer vision, robotics, embedded control, applied AI, and civic technology.',
+    'Topic hubs connecting the projects and essays Rami Kronbi has published across robotics, computer vision, drones, embedded control, edge AI, and civic technology.',
   lede: 'The fields the work sits in, each with the projects and the notes behind it.',
 }
 
@@ -25,7 +25,7 @@ const count = (n: number, one: string, many: string) =>
 
 export const metadata: Metadata = pageMeta({
   path: '/topics',
-  title: 'Topics — Rami Kronbi',
+  title: 'Robotics, vision, drones & embedded systems — Rami Kronbi',
   description: copy.description,
 })
 

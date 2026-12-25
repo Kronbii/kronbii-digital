@@ -37,6 +37,10 @@ function shareImage(image?: { src: string; alt: string }) {
   return size ? { ...image, width: size[0], height: size[1] } : image
 }
 
+/** A project's or write-up's title in search says whose it is; sharing cards show the site's name already. */
+const signed = (title: string) =>
+  title.includes(siteConfig.name) ? title : `${title} — ${siteConfig.name}`
+
 /**
  * A page's metadata: its own title and description, its canonical URL on
  * ramikronbi.com, and the same for sharing cards, whose image is the site's
@@ -61,7 +65,7 @@ export function pageMeta({
   const { src, ...card } = shareImage(image)
   const images = [{ url: `${siteConfig.url}${src}`, ...card }]
   return {
-    title: { absolute: title },
+    title: { absolute: type === 'article' ? signed(title) : title },
     description,
     alternates: {
       canonical: path,

@@ -20,6 +20,13 @@ What's left to do on the site and around it, from the 23–24 October 2026 audit
 - [ ] **Cross-posts point home:** on DEV and Hashnode set each post's canonical URL to its page on ramikronbi.com (Medium: Import or "originally published at"), and add a "Full write-up: <link>" line. This makes your site the original for search engines.
 - [ ] **Medium:** fix the display-name capitalisation in Settings ("Rami kronbi" → "Rami Kronbi").
 
+### Being found (24 December 2026), most useful first
+- [ ] **LinkedIn headline:** make it say what the site says, "Robotics, computer vision & embedded systems engineer", with the same degree name (Mechatronics Engineering, Rafik Hariri University). AI answers cross-check the two, and today they differ.
+- [ ] **A link from the people you work with:** ask RHU, INJAZ and GDG Tripoli to link your name to ramikronbi.com wherever they already mention you. One link from a university is worth more than any change to the site.
+- [ ] **Google Search Console:** request indexing of `/topics/robotics-perception`, `/topics/computer-vision`, `/topics/drones` and `/topics/embedded-systems`.
+- [ ] **Your surname in Arabic:** send Claude the spelling you use, so searches in Arabic can find you.
+- [ ] **One Substack address:** pick `kronbii.substack.com` or `substack.com/@kronbii` and use it everywhere.
+
 ### Add to the CV
 - [ ] **Award name:** "Nazik Rafik Hariri Graduate Studies Award", RHU's wording, instead of "Nazek Hariri Academic Excellence Award".
 - [ ] **WRO:** "World Robot Olympiad (WRO) Lebanon, Future Engineers, 2nd place, 2023" (the CV says 2024).
