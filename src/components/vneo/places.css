@@ -106,13 +106,6 @@
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
-[data-vneo] .vn-pl-statement em {
-  color: var(--sage);
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
 [data-vneo] .vn-pl-keep {
   white-space: nowrap;
 }

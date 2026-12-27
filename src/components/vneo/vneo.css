@@ -130,12 +130,8 @@
   margin-left: 0;
 }
 [data-vneo] .v6-scene em {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
   color: var(--accent);
-  font-size: 1.08em;
-  letter-spacing: -0.01em;
 }
 [data-vneo] .v6-scene .ln {
   display: block;

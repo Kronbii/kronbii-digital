@@ -18,7 +18,8 @@ import './hero.css'
  * wants it.
  *
  * Four layers, all moved by the graphics chip: far trees, the signature, me and
- * the cedar. A mouse shifts them by their depth; nothing else moves once they
+ * the cedar. The light of the clearing lies on my edges as a layer of its own,
+ * so it takes the colour of either look. A mouse shifts them by their depth; nothing else moves once they
  * have arrived.
  */
 
@@ -29,7 +30,7 @@ const ALT =
 const set = (name: string, widths: number[], ext: string) =>
   widths.map((w) => `${IMG}/cedar/${name}-${w}.${ext} ${w}w`).join(', ')
 const TREE = [560, 900, 1334]
-const ME = [320, 604]
+const ME = [320, 577]
 
 export function Hero({ copy: c }: { copy: typeof vneo.hero }) {
   const root = useRef<HTMLElement>(null)
@@ -110,17 +111,17 @@ export function Hero({ copy: c }: { copy: typeof vneo.hero }) {
         <picture className="vn-cedar-me">
           <source
             type="image/avif"
-            srcSet={set('me', ME, 'avif')}
+            srcSet={set('him', ME, 'avif')}
             sizes="(max-width: 700px) 45vw, 22vw"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${IMG}/cedar/me-604.webp`}
-            srcSet={set('me', ME, 'webp')}
+            src={`${IMG}/cedar/him-577.webp`}
+            srcSet={set('him', ME, 'webp')}
             sizes="(max-width: 700px) 45vw, 22vw"
             alt={ALT}
-            width={565}
-            height={965}
+            width={577}
+            height={971}
             fetchPriority="high"
           />
         </picture>

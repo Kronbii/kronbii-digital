@@ -38,7 +38,7 @@ const since = (r: BoardRole) =>
 
 const esc = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-/** A statement as fixed markup (arrive.ts re-wraps its words), its human word in the serif with the punctuation after it. */
+/** A statement as fixed markup (arrive.ts re-wraps its words), its human word in the accent with the punctuation after it. */
 function statementHtml(text: string, hot: string) {
   const i = text.indexOf(hot)
   if (i < 0) return esc(text)
