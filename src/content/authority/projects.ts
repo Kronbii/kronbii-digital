@@ -3084,6 +3084,13 @@ export const projects: ProjectRecord[] = [
     },
     videos: [
       {
+        src: '/images/authority/see-people-through-a-wall/film.mp4',
+        poster: '/images/authority/see-people-through-a-wall/film-poster.webp',
+        alt: 'A corridor with a closed door, a small glowing board and a tablet on the wall. The walls sink and the Wi-Fi waves of one board appear as green ripples around a walking figure. Then lines between four boards, and a circle of light that follows the person. The camera returns to the corridor, the door opens, and the person stands inside the circle.',
+        caption:
+          'Thirty seconds of one simulated walk. The waves, the steps and the circle all come out of my simulator, and Blender only draws them.',
+      },
+      {
         src: '/images/authority/see-people-through-a-wall/screen.mp4',
         poster: '/images/authority/see-people-through-a-wall/screen-poster.webp',
         step: 'Say only what it knows',
@@ -3134,7 +3141,7 @@ export const projects: ProjectRecord[] = [
         step: '06',
         title: 'Real boards',
         detail:
-          'Next. Four boards are ordered, the program is built for them, and the first day is planned step by step, starting with a test that can stop the project: whether a real wall and a real body behave as they do in the simulator.',
+          'Next. Four boards come first. The program is built for them, and the first day is planned step by step, starting with a test that can stop the project: whether a real wall and a real body behave as they do in the simulator.',
       },
     ],
     measurements: [
@@ -3163,7 +3170,7 @@ export const projects: ProjectRecord[] = [
       },
     ],
     limits: [
-      'All of this is simulation. Four boards are ordered, none has run yet, and nothing here has met a real wall.',
+      'All of this is simulation. No real board has run it yet, and nothing here has met a real wall.',
       'I rebuilt one published through-wall test in the simulator, and the real error was about twice the simulated one. I expect the real numbers to be worse than these.',
       'In rooms where the echoes come back as strongly as the direct wave it mostly says only that something moves: it named a place in 32% of all moments there, and 84% of those were right.',
       'It looks for one person, and it can’t sense somebody who stands still. It remembers the last place, says it more and more coarsely, and gives it up after 15 seconds.',

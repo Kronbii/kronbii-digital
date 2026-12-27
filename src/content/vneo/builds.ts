@@ -52,7 +52,10 @@ const entries: Entry[] = [
     slug: 'see-people-through-a-wall',
     line: 'A few 12-dollar Wi-Fi boards outside a room work out where somebody walks inside. In simulation so far.',
     groups: ['machines'],
-    cover: { position: '50% 55%' },
+    cover: {
+      clip: `${m}/see-people-through-a-wall/film-tile.mp4`,
+      position: '50% 55%',
+    },
   },
   {
     slug: 'quadrotor-rotor-fault-recovery',

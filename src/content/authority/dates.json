@@ -28,7 +28,6 @@
     "water-shooting-robot": "2026-11-03",
     "bsheel-quest-app": "2026-11-03",
     "moto-961-bikey": "2026-11-03",
-    "see-people-through-a-wall": "2026-12-28",
     "quadrotor-rotor-fault-recovery": "2026-12-25",
     "esp32-barn-door-star-tracker": "2026-12-25",
     "drone-control-bootcamp": "2026-12-25",
@@ -37,7 +36,6 @@
     "ice-engine-simulator": "2026-12-25"
   },
   "articles": {
-    "finding-a-person-through-a-wall-with-wifi": "2026-12-28",
     "upscale-a-drone-orthomosaic-geotiff": "2026-12-24",
     "read-an-allan-deviation-plot": "2026-12-24",
     "engineering-a-five-inch-fpv-drone-from-first-principles": "2026-12-25",
@@ -106,7 +104,6 @@
       "evoid-applied-vision-venture": "2026-09-20",
       "water-shooting-robot": "2026-09-20",
       "bsheel-quest-app": "2026-10-25",
-      "see-people-through-a-wall": "2026-12-28",
       "quadrotor-rotor-fault-recovery": "2026-10-25",
       "esp32-barn-door-star-tracker": "2026-10-25",
       "drone-control-bootcamp": "2026-10-25",
@@ -115,7 +112,6 @@
       "ice-engine-simulator": "2026-10-25"
     },
     "articles": {
-      "finding-a-person-through-a-wall-with-wifi": "2026-12-28",
       "upscale-a-drone-orthomosaic-geotiff": "2026-12-24",
       "read-an-allan-deviation-plot": "2026-12-24",
       "engineering-a-five-inch-fpv-drone-from-first-principles": "2026-10-07",
