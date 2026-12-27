@@ -57,7 +57,6 @@ export const mediaSize: Record<string, [number, number]> = {
   '/images/authority/ice-engine/engine-cut-poster.webp': [960, 600],
   '/images/authority/ice-engine/engine-simulation-poster.jpg': [1280, 720],
   '/images/authority/ice-engine/results/gas-exchange.webp': [1280, 800],
-  '/images/authority/see-people-through-a-wall/film-poster.webp': [1280, 720],
   '/images/authority/see-people-through-a-wall/screen-poster.webp': [1280, 720],
   '/images/authority/see-people-through-a-wall/field.webp': [1600, 900],
   '/images/authority/see-people-through-a-wall/claim.webp': [1600, 900],
