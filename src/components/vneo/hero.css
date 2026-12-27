@@ -8,6 +8,9 @@
   --fog: color-mix(in oklab, var(--sage) 23%, var(--bg));
   --far: 0.17;
   --written: var(--ink);
+  /* the light of the clearing: on my edges, and in the fog behind me */
+  --lit: color-mix(in oklab, var(--sage2) 52%, var(--fog));
+  --clear: color-mix(in oklab, #d6d6bd 30%, var(--bg));
   --all: min(100vw - 2 * var(--gutter), 172 * var(--svh, 1svh));
   --tree: calc(var(--all) * 0.77);
   --sign: calc(var(--all) * 0.8);
@@ -21,6 +24,8 @@
   --fog: color-mix(in oklab, var(--raised) 78%, var(--bg));
   --far: 0.2;
   --written: color-mix(in oklab, var(--sage) 90%, var(--fog));
+  --lit: color-mix(in oklab, var(--raised) 70%, var(--fog));
+  --clear: var(--raised);
 }
 [data-vneo] .vn-cedar-scene {
   position: absolute;
@@ -40,12 +45,20 @@
 }
 [data-vneo] .vn-cedar-fog {
   inset: -20% -20% 0;
-  background: radial-gradient(
-    60% 62% at 50% 56%,
-    var(--fog) 18%,
-    color-mix(in oklab, var(--fog) 60%, transparent) 60%,
-    transparent 100%
-  );
+  /* a clearing behind me, so that I stand against light, then the fog of the whole scene */
+  background:
+    radial-gradient(
+      19% 40% at 79% 60%,
+      color-mix(in oklab, var(--clear) 62%, transparent),
+      color-mix(in oklab, var(--clear) 34%, transparent) 45%,
+      transparent 100%
+    ),
+    radial-gradient(
+      60% 62% at 50% 56%,
+      var(--fog) 18%,
+      color-mix(in oklab, var(--fog) 60%, transparent) 60%,
+      transparent 100%
+    );
 }
 [data-vneo] .vn-cedar-far {
   left: -26%;
@@ -66,9 +79,19 @@
   width: var(--tree);
 }
 [data-vneo] .vn-cedar-me {
-  right: 0;
+  right: calc(var(--all) * -0.0026);
   bottom: calc(var(--all) * -0.055);
-  width: calc(var(--all) * 0.222);
+  width: calc(var(--all) * 0.2267);
+}
+/* the scene's own light on me: him-light.webp says how much of it reaches each point (tools/him), and the look gives it its colour */
+[data-vneo] .vn-cedar-me::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lit);
+  -webkit-mask: url('/images/vneo/cedar/him-light.webp') center / 100% 100%
+    no-repeat;
+  mask: url('/images/vneo/cedar/him-light.webp') center / 100% 100% no-repeat;
 }
 [data-vneo] .vn-cedar::after {
   content: '';
@@ -136,12 +159,19 @@
   }
   [data-vneo] .vn-cedar-fog {
     inset: -30% -20% -34%;
-    background: radial-gradient(
-      64% 48% at 56% 48%,
-      var(--fog) 20%,
-      color-mix(in oklab, var(--fog) 60%, transparent) 60%,
-      transparent 100%
-    );
+    background:
+      radial-gradient(
+        30% 24% at 67% 56%,
+        color-mix(in oklab, var(--clear) 62%, transparent),
+        color-mix(in oklab, var(--clear) 34%, transparent) 45%,
+        transparent 100%
+      ),
+      radial-gradient(
+        64% 48% at 56% 48%,
+        var(--fog) 20%,
+        color-mix(in oklab, var(--fog) 60%, transparent) 60%,
+        transparent 100%
+      );
   }
   [data-vneo] .vn-cedar-far {
     left: -20%;
@@ -157,9 +187,9 @@
     bottom: calc(var(--q) * -8);
   }
   [data-vneo] .vn-cedar-me {
-    right: calc(var(--gutter) * 0.6);
+    right: calc(var(--gutter) * 0.6 - var(--q) * 0.5);
     bottom: calc(var(--q) * -9);
-    width: calc(var(--q) * 44);
+    width: calc(var(--q) * 44.9);
   }
   [data-vneo] .vn-cedar-words {
     position: relative;
@@ -188,7 +218,7 @@
   [data-vneo] .vn-cedar-sign {
     animation: vn-cedar-in 1.4s 0.35s ease-out both;
   }
-  [data-vneo] :is(.vn-cedar-tree, .vn-cedar-me) img {
+  [data-vneo] :is(.vn-cedar-tree img, .vn-cedar-me img, .vn-cedar-me::after) {
     animation: vn-cedar-near 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   [data-vneo] .vn-cedar-words {

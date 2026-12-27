@@ -17,7 +17,7 @@ const TITLE: Arrival[] = [
 /*
  * A section opens like a shot (v4's slate): its scene number comes up, a
  * rule draws across, and the title rises word by word out of a mask, its one
- * human word in the serif. Once, on first sight; under reduced motion the
+ * human word in the accent. Once, on first sight; under reduced motion the
  * slate is simply there.
  */
 export function Slate({

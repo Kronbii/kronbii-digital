@@ -112,7 +112,7 @@ export interface Role {
   pictureSide?: 'left'
   /** the organization's wordmark, drawn in one colour (a mask): its file, width over height, and a size factor to balance it beside the others */
   logo?: { src: string; ratio: number; size: number }
-  /** the impact, as one bold statement (its human word in the serif): the statements take */
+  /** the impact, as one bold statement (its human word in the accent): the statements take */
   statement?: { text: string; hot: string }
   /** one short line under the statement */
   support?: string
