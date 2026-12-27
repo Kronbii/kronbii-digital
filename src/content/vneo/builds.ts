@@ -49,6 +49,15 @@ const entries: Entry[] = [
     cover: { clip: `${m}/landmine/rover-tile.mp4`, position: '50% 70%' },
   },
   {
+    slug: 'see-people-through-a-wall',
+    line: 'A few 12-dollar Wi-Fi boards outside a room work out where somebody walks inside. In simulation so far.',
+    groups: ['machines'],
+    cover: {
+      clip: `${m}/see-people-through-a-wall/film-tile.mp4`,
+      position: '50% 55%',
+    },
+  },
+  {
     slug: 'quadrotor-rotor-fault-recovery',
     line: 'Notices a damaged or lost rotor in a fraction of a second, and keeps flying. In simulation.',
     groups: ['machines'],

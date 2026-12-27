@@ -6,6 +6,12 @@
     "size": [1280, 720],
     "preview": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCsMoACRuIZReCmUfySJAAA/uNLYJYnCdCFtyo1WJ+Fi1j9mIoTItPerGqrQXfuR/AvPdLz+fir8cNNtpV5eSesjDZVseGAAA=="
   },
+  "see-people-through-a-wall": {
+    "from": "/images/authority/see-people-through-a-wall/card.webp",
+    "widths": [480, 880],
+    "size": [1600, 900],
+    "preview": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoUAAsAPu1kqk4ppaQiMAgBMB2JYwCsAB6R6AwH5ZwwO1LUMAD+8rR78otFyrnLZjN4GKlCOfJ7zTymrkizVw/QRXTT+UAA"
+  },
   "quadrotor-rotor-fault-recovery": {
     "from": "/images/authority/quadrotor-rotor-fault-recovery/recovery-poster.webp",
     "name": "rotor-recovery",
