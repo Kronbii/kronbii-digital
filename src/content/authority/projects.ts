@@ -3062,6 +3062,169 @@ export const projects: ProjectRecord[] = [
     keywords: ['Flutter', 'motorcycle', 'Lebanon', 'maintenance', 'Mapbox'],
   },
   {
+    slug: 'see-people-through-a-wall',
+    state: 'ready',
+    title: 'See people through a wall',
+    metaTitle: 'Locating a person through a wall with Wi-Fi and ESP32 boards',
+    metaDescription:
+      'Four ESP32 boards around a room work out where somebody walks inside, from the way a body disturbs their Wi-Fi. No camera and no training. In simulation so far.',
+    summary:
+      'Wi-Fi goes through walls and bounces off people. I am building a small set of 12-dollar Wi-Fi boards that stand outside a room and work out where somebody walks inside, without a camera and without training on that room. They say only as much as they can stand behind: a half of the room, a quarter, or a circle at most 2.4 m across. Everything runs in a simulator today, from the program on the boards to the live screen. The real boards come next.',
+    role: 'My own project, still going: the idea, the direction and the decisions are mine, and the code was written with Claude.',
+    form: 'artifact',
+    schemaType: 'SoftwareSourceCode',
+    hero: {
+      kind: 'image',
+      media: {
+        src: '/images/authority/see-people-through-a-wall/field.webp',
+        alt: 'A simulated room seen from above with its walls cut low. Green ripples spread from a small board beside the door, through the walls and around a walking figure, who leaves a dark wake behind.',
+        caption:
+          'The Wi-Fi of one board in the simulated room, worked out every 2 cm, with a person walking through it.',
+      },
+    },
+    videos: [
+      {
+        src: '/images/authority/see-people-through-a-wall/screen.mp4',
+        poster: '/images/authority/see-people-through-a-wall/screen-poster.webp',
+        step: 'Say only what it knows',
+        alt: 'The simulation in a browser: a room in 3D with its boards, a sentence saying which part of the room somebody is in, and a door that opens to show whether that is right.',
+        caption:
+          'The simulation in a browser. It names a place, and then the door opens and shows where the person really is.',
+      },
+    ],
+    answer: {
+      what: 'Four small Wi-Fi boards, or three and a Raspberry Pi, around the outside of a room, and a program on a laptop that works out where somebody walks inside.',
+      problem:
+        'A camera sees too much, a motion sensor needs a clear view, and neither works through a wall. Wi-Fi does, and the boards cost 12 dollars. The systems I found that place a person behind a full wall use more radios, up to 34, and the cheap ones work in the open or were trained in the room they were tested in.',
+      how: 'The boards take turns to send, 25 rounds a second, so every pair is a line through the room. A body sends part of each wave on a detour, and the detour and the direct wave add up and cancel once every 12 cm. From each line come three things: how fast the detour changes, which way and roughly how long it is, and how near the body is. A particle filter with 16,000 guesses keeps the ones that fit every line at once. Two more filters argue over whether the person is inside at all or just passing by outside. The set-up is one minute with the room empty, two minutes of somebody walking about, eight known spots that decide how fine the answers may be, and one walk past the walls outside, so that the program learns what that looks like in this room. The board program is plain C++ that builds for five kinds of ESP32, and the simulated boards run that same file.',
+      role: 'The idea, the direction and the decisions are mine: few boards, no training on the room, and a program that says when it can’t tell. The code was written with Claude.',
+    },
+    stages: [
+      {
+        step: '01',
+        title: 'Send through the room',
+        detail:
+          'Each board sends a short frame in its turn and the others listen. Four boards make six lines through the room, and with one more board there are ten. The boards talk only to each other, encrypted, with no router and no internet. In simulation they carry on when one dies, and start again by themselves after a power cut.',
+      },
+      {
+        step: '02',
+        title: 'Read the disturbance',
+        detail:
+          'A walking body reflects part of the wave and shades another part. One frame holds 114 frequencies that don’t rise and fall together, and the order in which they do tells whether the detour gets longer or shorter.',
+      },
+      {
+        step: '03',
+        title: 'Find the place',
+        detail:
+          'One line alone allows many places. Thousands of guesses walk about in the program, and five times a second only those that fit all the lines survive.',
+      },
+      {
+        step: '04',
+        title: 'Say only what it knows',
+        detail:
+          'A dot on a map always looks sure. So the program names a half of the room, a quarter or a circle, whichever it can stand behind, and otherwise says that something moves and nothing more.',
+      },
+      {
+        step: '05',
+        title: 'Test it blind',
+        detail:
+          'I froze the code, wrote down the marks to reach, and ran it in simulated rooms it had never met. Somebody walks and stops on a random spot, somebody else sometimes passes outside, and the answers are stored before the spots are opened.',
+      },
+      {
+        step: '06',
+        title: 'Real boards',
+        detail:
+          'Next. Four boards are ordered, the program is built for them, and the first day is planned step by step, starting with a test that can stop the project: whether a real wall and a real body behave as they do in the simulator.',
+      },
+    ],
+    measurements: [
+      {
+        label: 'Off while the person walks',
+        value: '0.42 m',
+        context:
+          'its inner best guess, in the typical one of 20 simulated rooms with four boards. Always guessing the middle would be off by 1.1 m. A real test I rebuilt was about twice as hard as my simulator',
+      },
+      {
+        label: 'Named places that were right',
+        value: '92%',
+        context:
+          'the person was in the half, quarter or circle it named, which it did in 84% of all moments. In 39% of those it was only a half',
+      },
+      {
+        label: 'Right one second after a stop',
+        value: '178 / 181',
+        context: 'when the person stops and the program names a place',
+      },
+      {
+        label: 'False “somebody is in there”',
+        value: '0 / 100',
+        context:
+          'empty spells, counted from 15 seconds after the last person left. In 47 of them somebody walked past outside',
+      },
+    ],
+    limits: [
+      'All of this is simulation. Four boards are ordered, none has run yet, and nothing here has met a real wall.',
+      'I rebuilt one published through-wall test in the simulator, and the real error was about twice the simulated one. I expect the real numbers to be worse than these.',
+      'In rooms where the echoes come back as strongly as the direct wave it mostly says only that something moves: it named a place in 32% of all moments there, and 84% of those were right.',
+      'It looks for one person, and it can’t sense somebody who stands still. It remembers the last place, says it more and more coarsely, and gives it up after 15 seconds.',
+      'It needs boards on three or four sides of the room, their exact positions, and somebody walking inside for the set-up. It is meant for people who agreed to it.',
+    ],
+    media: [
+      {
+        src: '/images/authority/see-people-through-a-wall/field.webp',
+        step: 'Read the disturbance',
+        alt: 'Green ripples spreading from one board through a simulated room, with a dark wake behind a walking figure.',
+        caption:
+          'One board’s waves in the simulated room. Walls take part of them, and a body leaves a shadow and an echo.',
+      },
+      {
+        src: '/images/authority/see-people-through-a-wall/claim.webp',
+        step: 'Find the place',
+        alt: 'The same room without the waves: bright lines between four boards, a cloud of small points around a walking figure, and a circle of light on the floor beneath.',
+        caption:
+          'Six lines between four boards, the guesses that survived, and the circle the program answers with.',
+      },
+      {
+        src: '/images/authority/see-people-through-a-wall/door.webp',
+        step: 'Say only what it knows',
+        alt: 'A corridor with an open door. A figure stands inside a circle of light in the room, and the tablet beside the door shows the same circle on a plan.',
+        caption:
+          'The end of the same walk, through the open door. The plan beside it shows the place the program named.',
+      },
+      {
+        src: '/images/authority/see-people-through-a-wall/boards.webp',
+        step: 'Test it blind',
+        alt: 'Chart of the typical error in simulated rooms against the number of boards.',
+        caption:
+          'How far off it is while somebody walks, for each set of boards. Each dot is the typical room, and each bar is how much that number could move.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Walk around in the simulation',
+        href: 'https://wall.ramikronbi.com',
+        kind: 'demo',
+        note: 'The whole simulation runs in your browser: open the door, or walk in there yourself.',
+      },
+      {
+        label: 'McCracken and others, 2013',
+        href: 'https://arxiv.org/abs/1303.1418',
+        kind: 'article',
+        note: 'The through-wall measurement I compared the simulator with.',
+      },
+    ],
+    articleSlug: 'finding-a-person-through-a-wall-with-wifi',
+    topics: ['embedded-systems', 'robotics-perception'],
+    keywords: [
+      'Wi-Fi sensing',
+      'channel state information',
+      'ESP32',
+      'through-wall localization',
+      'particle filter',
+      'simulation',
+    ],
+  },
+  {
     slug: 'quadrotor-rotor-fault-recovery',
     state: 'ready',
     title: 'Rotor-fault detection and recovery for a quadrotor',
