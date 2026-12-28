@@ -286,6 +286,6 @@ Added 25 December 2026
 - esp32-barn-door-star-tracker/tracker.mp4, tracker-tile.mp4, tracker-poster.webp, tracker-og.jpg: rendered in Blender for this site from the public repository's own CAD (Kronbii/star-tracker, cad), with a generic camera on it. The board opens from 7 to 31 degrees, inside the design's travel, and the stars (random points, not a star map) turn by the same angle about the hinge.
 
 Added 27 December 2026
-- see-people-through-a-wall/film.mp4, film-tile.mp4, film-poster.webp, field.webp, claim.webp, door.webp, card.webp, og.jpg: rendered in Blender for this site. The walk, the waves of one board (worked out every 2 cm), the lines, the points and the circle are the output of the project's own simulator and tracker; the camera, the door, the furniture's shapes and the figure are drawn for the picture, and the boards are twice their size.
-- see-people-through-a-wall/screen.mp4, screen-poster.webp: the project's own simulation page, recorded in a browser.
+- see-people-through-a-wall/walk.mp4, wall-tile.mp4, walk-poster.webp, wall.webp, field.webp, claim.webp, door.webp, wall-og.jpg: rendered in Blender for this site. The walk, the waves of one board (worked out every 2 cm), the lines, the points and the circle are the output of the project's own simulator and tracker; the camera, the door, the opening in the wall, the furniture's shapes and the figure are drawn for the picture, and the boards are twice their size.
+- see-people-through-a-wall/live.mp4, live-poster.webp: the project's own simulation page, recorded in a browser.
 - see-people-through-a-wall/boards.webp: drawn from the results of the project's blind test in simulated rooms.

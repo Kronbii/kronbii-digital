@@ -16,7 +16,7 @@ const CARD_PHOTO: Record<string, string> = {
     '/images/authority/quadrotor-rotor-fault-recovery/recovery-og.jpg',
   'ice-engine-simulator': '/images/authority/ice-engine/engine-cut-og.jpg',
   'see-people-through-a-wall':
-    '/images/authority/see-people-through-a-wall/og.jpg',
+    '/images/authority/see-people-through-a-wall/wall-og.jpg',
   'drone-control-bootcamp':
     '/images/authority/drone-control-bootcamp/rig-og.jpg',
   'esp32-barn-door-star-tracker':

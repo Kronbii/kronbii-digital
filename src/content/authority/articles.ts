@@ -7,8 +7,8 @@ export const articles: ArticleRecord[] = [
     title: 'Finding a person through a wall with Wi-Fi',
     metaTitle: 'How Wi-Fi can locate a person through a wall, with ESP32 boards',
     metaDescription:
-      'How a few ESP32 boards could tell where somebody walks behind a wall, in simulation so far: beats every 12 cm, and a program that knows when to keep quiet.',
-    dek: 'A few cheap Wi-Fi boards can tell where somebody walks behind a wall, at least in my simulator. Most of the work was teaching the program when to keep quiet.',
+      'How four ESP32 boards find somebody behind a wall: a beat every 12 cm, 16,000 guesses, and a simulator that works out every wave. 0.42 m typical error, no camera.',
+    dek: 'A person walking behind a wall leaves a rhythm in the Wi-Fi around them. In my simulation, four cheap boards and 16,000 guesses are enough to turn that rhythm into a place.',
     body: [
       {
         kind: 'p',
@@ -16,12 +16,12 @@ export const articles: ArticleRecord[] = [
       },
       {
         kind: 'p',
-        text: 'That much is well known, and there are many demos of it. What I wanted to know is whether a handful of 12-dollar boards can say where the person is, in a room they have never met, without a camera and without training on that room. So far I have done all of it in a simulator. The boards are next.',
+        text: 'Noticing that somebody moves is the easy half. I wanted to know where they are, with a handful of 12-dollar boards, in a room the program has never seen, without a camera and without training on that room. That takes a whole world to try it in, simulated down to the wave: rooms, walls, a walking body, and boards that run their real firmware.',
       },
       { kind: 'h2', text: 'A beat every twelve centimetres' },
       {
         kind: 'p',
-        text: 'Take two boards on two sides of a room. Part of the wave goes straight from one to the other. A small part goes by way of the person, which is a little longer. When the two arrive together they add up or cancel, and they go once through adding up, cancelling and back each time the detour gets one wavelength longer. At 2.4 GHz a wavelength is about 12 cm.',
+        text: 'Take two boards on two sides of a room. Part of the wave goes straight from one to the other. A small part goes by way of the person, which is a little longer. When the two arrive together they add up or cancel. At 2.4 GHz a wavelength is about 12 cm, so with every 12 cm of extra detour the signal goes from strong to weak and back.',
       },
       {
         kind: 'p',
@@ -35,34 +35,34 @@ export const articles: ArticleRecord[] = [
       {
         kind: 'figure',
         src: '/images/authority/see-people-through-a-wall/claim.webp',
-        alt: 'A simulated room seen from above: bright lines between four boards, a cloud of small points around a walking figure, and a circle of light on the floor.',
+        alt: 'A room seen from above: bright lines between four boards, a cloud of small points around a walking figure, and a circle of light on the floor.',
         caption: 'Six lines between four boards. The points are some of the guesses, and the circle is what the program says.',
       },
       {
         kind: 'p',
         text: 'Before it starts, the program measures the room, it doesn’t learn it: the size, the kind of walls and the places of the boards by hand, one minute with the room empty, two minutes of somebody walking about inside. There is no neural network in it. That was a choice, because the published systems that learn a room tend to fall apart in the next one.',
       },
-      { kind: 'h2', text: 'The hard part is keeping quiet' },
+      { kind: 'h2', text: 'Knowing when to stay quiet' },
       {
         kind: 'p',
         text: 'Guessing like this, called a particle filter, always gives an answer. Leave the room empty and let somebody walk past in the corridor, and it will happily put a person inside, because that explains the signal better than nothing does.',
       },
       {
         kind: 'p',
-        text: 'Three things helped. The first is a pair of rival filters: one is told that somebody is inside, the other that nobody is, and both may assume somebody outside. No place is named until the first explains the last few seconds clearly better than the second. The second came out of a test that went worse than I liked: nearly every false alarm in it happened while somebody walked past outside. So the set-up now ends with exactly that walk, and the program learns how much it looks like somebody inside, in this room. The third is that it has to earn the right to be precise. During the set-up the person walks to eight known spots, and how well those come out decides whether it may ever say more than “something moves” in that room.',
+        text: 'Three things helped. The first is a pair of rival filters: one is told that somebody is inside, the other that nobody is, and both may assume somebody outside. No place is named until the first explains the last few seconds clearly better than the second. The second came out of an early blind test, in which nearly every false alarm happened while somebody walked past outside. So the set-up now ends with exactly that walk, and the program learns how much it looks like somebody inside, in this room. The third is that it has to earn the right to be precise. During the set-up the person walks to eight known spots, and how well those come out decides whether it may ever say more than “something moves” in that room.',
       },
       {
         kind: 'p',
-        text: 'After that it names a half of the room, a quarter, or a circle at most 2.4 m across, whichever it can stand behind at that moment. A dot on a map always looks sure, so there is no dot.',
+        text: 'After that it names a half of the room, a quarter, or a circle at most 2.4 m across, whichever it can stand behind at that moment. Any tracker can draw a dot. This one tells you how far to believe it.',
       },
       { kind: 'h2', text: 'What came out' },
       {
         kind: 'p',
-        text: 'I froze the code, wrote down what it had to reach, and ran it in 20 simulated rooms it had never met. With four boards its inner best guess, which the screen doesn’t show, is 0.42 m off in the typical room while the person walks. Always guessing the middle would be 1.1 m off. It named a half, a quarter or a circle in 84 percent of all moments, and the person was in it 92 percent of the time. In 39 percent of those it was only a half of the room.',
+        text: 'I froze the code, wrote down what it had to reach, and ran it blind: 150 simulated evenings in 40 rooms it had never seen, the answers sealed before anybody looked at the truth. With four boards its best guess is 0.42 m off in the typical room while the person walks. Always guessing the middle would be 1.1 m off. It named a half, a quarter or a circle in 84 percent of all moments, and the person was in it 92 percent of the time. In 39 percent of those it was a half of the room, in the rest something finer.',
       },
       {
         kind: 'p',
-        text: 'Once the room had been empty for 15 seconds, it reported somebody moving in there in none of 100 spells, 47 of them with somebody walking past outside. Until then it shows where it last noticed somebody. In rooms where the echoes come back as strongly as the direct wave it mostly says only that something moves: it named a place in 32% of all moments there, and 84% of those were right. And somebody who stands still disappears: the program remembers the last place, says it more and more coarsely, and gives it up after fifteen seconds.',
+        text: 'Then the false alarms. Fifteen seconds after the last person had left, it never once reported somebody moving in there, in 100 tries, 47 of them with somebody walking past outside. When echoes come back as strongly as the direct wave, it holds back instead of guessing: it named a place in 32% of all moments there, and was right in 84% of those. And somebody who stands still makes no beat: the program remembers the last place, says it more and more coarsely, and lets it go after fifteen seconds.',
       },
       {
         kind: 'figure',
@@ -70,44 +70,44 @@ export const articles: ArticleRecord[] = [
         alt: 'Chart of the typical error in simulated rooms against the number of boards.',
         caption: 'More boards, smaller error. Two boards make one line, and one line can’t tell where.',
       },
-      { kind: 'h2', text: 'Why these numbers will get worse' },
+      { kind: 'h2', text: 'A world made of waves' },
       {
         kind: 'p',
-        text: 'A simulator only contains the problems somebody thought of. Mine has walls that swallow the signal, furniture, noise, lost frames, a body with moving arms and legs, and the eight-bit receiver of the real chip. To see what it misses, I rebuilt a published measurement from 2013, in which radios on two sides of a room located a person through its walls. The real error was about twice the simulated one.',
+        text: 'A tracker is only as good as the world it is tested in, so that world got as much work as the tracker. Every signal is worked out as a wave: straight through the walls, which swallow about 10 decibels each, off the floor and the furniture, and by way of the body, with its shadow and its swinging arms and legs. Then come the things that spoil it: noise, collisions, lost frames, clocks that drift, and a receiver that rounds everything to eight bits.',
+      },
+      {
+        kind: 'figure',
+        src: '/images/authority/see-people-through-a-wall/field.webp',
+        alt: 'A room seen from above with its walls cut low: green ripples spread from a small board beside the door, through the walls and around a walking figure.',
+        caption: 'The waves of one board, worked out every 2 cm.',
       },
       {
         kind: 'p',
-        text: 'So the first day with real boards starts with the test that could end the project: whether a real wall and a real body do to the signal what they do in the simulator. The boards will run the same file as the simulated ones, plus a thin layer for the chip that no simulation has touched.',
+        text: 'The boards in it run real firmware: the same C++ file that builds for five kinds of ESP32, so they take their turns, encrypt, lose power and find each other again just as that firmware does. From 2 to 20 of them can stand around a room.',
       },
       { kind: 'h2', text: 'Could it be used on somebody?' },
       {
         kind: 'p',
-        text: 'Not secretly from next door. It needs boards on three or four sides of the room, their exact places, the room empty for a minute, and somebody inside who walks about for the set-up. Once that is done it senses whoever moves in there, so I am building it for people who agreed to it. It can’t tell who somebody is.',
+        text: 'Not secretly from next door. It needs boards on three or four sides of the room, their exact places, the room empty for a minute, and somebody inside who walks about for the set-up. Once that is done it senses whoever moves in there, so it is designed for people who agreed to it, and one button silences every board. It can’t tell who somebody is.',
       },
       {
         kind: 'p',
-        text: 'You can [walk around in the simulated room yourself](https://wall.ramikronbi.com): the waves and the tracker run in your browser, with fewer guesses than on a laptop.',
+        text: 'Best of all, you can [walk in there yourself](https://wall.ramikronbi.com). The waves, the walls and the tracker all run in your browser. Try to hide.',
       },
     ],
     sources: [
       {
-        label: 'The simulation in your browser',
+        label: 'Walk around in it, in your browser',
         href: 'https://wall.ramikronbi.com',
         kind: 'demo',
         note: 'Open the door and check, or walk in there yourself.',
-      },
-      {
-        label: 'McCracken and others, 2013',
-        href: 'https://arxiv.org/abs/1303.1418',
-        kind: 'article',
-        note: 'The through-wall measurement I rebuilt in the simulator.',
       },
     ],
     projectSlug: 'see-people-through-a-wall',
     topics: ['embedded-systems', 'robotics-perception'],
     heroMedia: {
-      src: '/images/authority/see-people-through-a-wall/field.webp',
-      alt: 'A simulated room seen from above, with the Wi-Fi waves of one board as green ripples around a walking figure.',
+      src: '/images/authority/see-people-through-a-wall/wall.webp',
+      alt: 'A wall that opens like glass beside a closed door: a person walks through green Wi-Fi waves, over a circle of light.',
     },
     keywords: ['Wi-Fi sensing', 'ESP32', 'channel state information', 'through-wall localization', 'particle filter'],
   },

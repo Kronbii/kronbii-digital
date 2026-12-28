@@ -50,11 +50,11 @@ const entries: Entry[] = [
   },
   {
     slug: 'see-people-through-a-wall',
-    line: 'A few 12-dollar Wi-Fi boards outside a room work out where somebody walks inside. In simulation so far.',
+    line: 'Radar made from four Wi-Fi boards: it finds a person behind a wall. A simulation, worked out wave by wave.',
     groups: ['machines'],
     cover: {
-      clip: `${m}/see-people-through-a-wall/film-tile.mp4`,
-      position: '50% 55%',
+      clip: `${m}/see-people-through-a-wall/wall-tile.mp4`,
+      position: '64% 60%',
     },
   },
   {
