@@ -54,7 +54,7 @@ const entries: Entry[] = [
     groups: ['machines'],
     cover: {
       clip: `${m}/see-people-through-a-wall/wall-tile.mp4`,
-      position: '44% 60%',
+      position: '64% 60%',
     },
   },
   {
