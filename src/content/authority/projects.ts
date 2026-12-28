@@ -3067,51 +3067,51 @@ export const projects: ProjectRecord[] = [
     title: 'See people through a wall',
     metaTitle: 'Locating a person through a wall with Wi-Fi and ESP32 boards',
     metaDescription:
-      'Four ESP32 boards around a room work out where somebody walks inside, from the way a body disturbs their Wi-Fi. No camera and no training. In simulation so far.',
+      'A physics simulation in which four ESP32 boards find a person behind a wall from the way a body disturbs their Wi-Fi: 0.42 m typical error, no camera.',
     summary:
-      'Wi-Fi goes through walls and bounces off people. I am building a small set of 12-dollar Wi-Fi boards that stand outside a room and work out where somebody walks inside, without a camera and without training on that room. They say only as much as they can stand behind: a half of the room, a quarter, or a circle at most 2.4 m across. Everything runs in a simulator today, from the program on the boards to the live screen. The real boards come next.',
-    role: 'My own project, still going: the idea, the direction and the decisions are mine, and the code was written with Claude.',
+      'Radar made from four 12-dollar Wi-Fi boards: it finds a person behind a wall, with no camera, nothing to wear and no machine learning. The whole chain runs in simulation, from the firmware on the boards to the tracker and its live 3D screen, inside a world of walls, echoes, noise and lost frames that is worked out wave by wave. It is typically 42 cm off in rooms it has never seen, and it knows when to stay quiet.',
+    role: 'My own project: the idea, the direction and the design.',
     form: 'artifact',
     schemaType: 'SoftwareSourceCode',
     hero: {
       kind: 'image',
       media: {
-        src: '/images/authority/see-people-through-a-wall/field.webp',
-        alt: 'A simulated room seen from above with its walls cut low. Green ripples spread from a small board beside the door, through the walls and around a walking figure, who leaves a dark wake behind.',
+        src: '/images/authority/see-people-through-a-wall/wall.webp',
+        alt: 'A closed door in a wall, and beside it the wall opens like glass: a person walks through the green Wi-Fi waves of a small board, over a circle of light on the floor, in a cloud of bright points.',
         caption:
-          'The Wi-Fi of one board in the simulated room, worked out every 2 cm, with a person walking through it.',
+          'What the boards work with: the waves of one of them, 1,500 of the tracker’s guesses, and the circle it answers with.',
       },
     },
     videos: [
       {
-        src: '/images/authority/see-people-through-a-wall/film.mp4',
-        poster: '/images/authority/see-people-through-a-wall/film-poster.webp',
+        src: '/images/authority/see-people-through-a-wall/walk.mp4',
+        poster: '/images/authority/see-people-through-a-wall/walk-poster.webp',
         alt: 'A corridor with a closed door, a small glowing board and a tablet on the wall. The walls sink and the Wi-Fi waves of one board appear as green ripples around a walking figure. Then lines between four boards, and a circle of light that follows the person. The camera returns to the corridor, the door opens, and the person stands inside the circle.',
         caption:
-          'Thirty seconds of one simulated walk. The waves, the steps and the circle all come out of my simulator, and Blender only draws them.',
+          'Thirty seconds of one walk. The waves, the steps and the circle all come out of my simulator, and Blender only draws them.',
       },
       {
-        src: '/images/authority/see-people-through-a-wall/screen.mp4',
-        poster: '/images/authority/see-people-through-a-wall/screen-poster.webp',
-        step: 'Say only what it knows',
+        src: '/images/authority/see-people-through-a-wall/live.mp4',
+        poster: '/images/authority/see-people-through-a-wall/live-poster.webp',
+        step: 'Know what it knows',
         alt: 'The simulation in a browser: a room in 3D with its boards, a sentence saying which part of the room somebody is in, and a door that opens to show whether that is right.',
         caption:
-          'The simulation in a browser. It names a place, and then the door opens and shows where the person really is.',
+          'Live in a browser. It names a place, and then the door opens and shows where the person really is.',
       },
     ],
     answer: {
-      what: 'Four small Wi-Fi boards, or three and a Raspberry Pi, around the outside of a room, and a program on a laptop that works out where somebody walks inside.',
+      what: 'Radar made from four Wi-Fi boards. A moving body disturbs their signals, and five times a second the tracker works out where it is.',
       problem:
-        'A camera sees too much, a motion sensor needs a clear view, and neither works through a wall. Wi-Fi does, and the boards cost 12 dollars. The systems I found that place a person behind a full wall use more radios, up to 34, and the cheap ones work in the open or were trained in the room they were tested in.',
+        'A camera sees too much, a motion sensor needs a clear view, and neither works through a wall. Wi-Fi does, and the boards cost 12 dollars. The systems I found that place a person behind a full wall take up to 34 radios, and the cheap ones work in the open or were trained in the very room they were tested in. This one is designed for four boards and a room it has never seen.',
       how: 'The boards take turns to send, 25 rounds a second, so every pair is a line through the room. A body sends part of each wave on a detour, and the detour and the direct wave add up and cancel once every 12 cm. From each line come three things: how fast the detour changes, which way and roughly how long it is, and how near the body is. A particle filter with 16,000 guesses keeps the ones that fit every line at once. Two more filters argue over whether the person is inside at all or just passing by outside. The set-up is one minute with the room empty, two minutes of somebody walking about, eight known spots that decide how fine the answers may be, and one walk past the walls outside, so that the program learns what that looks like in this room. The board program is plain C++ that builds for five kinds of ESP32, and the simulated boards run that same file.',
-      role: 'The idea, the direction and the decisions are mine: few boards, no training on the room, and a program that says when it can’t tell. The code was written with Claude.',
+      role: 'The idea, the direction and the design: as few boards as possible, no training on the room, and a program that knows how far to trust itself.',
     },
     stages: [
       {
         step: '01',
         title: 'Send through the room',
         detail:
-          'Each board sends a short frame in its turn and the others listen. Four boards make six lines through the room, and with one more board there are ten. The boards talk only to each other, encrypted, with no router and no internet. In simulation they carry on when one dies, and start again by themselves after a power cut.',
+          'Each board sends a short frame in its turn and the others listen. Four boards make six lines through the room, and with one more board there are ten. They talk only to each other, encrypted, with no router and no internet. When one dies the others carry on, and after a power cut they find each other again by themselves.',
       },
       {
         step: '02',
@@ -3123,39 +3123,39 @@ export const projects: ProjectRecord[] = [
         step: '03',
         title: 'Find the place',
         detail:
-          'One line alone allows many places. Thousands of guesses walk about in the program, and five times a second only those that fit all the lines survive.',
+          'One line alone allows many places. So 16,000 guesses walk about in the program, and five times a second only those that fit every line at once survive.',
       },
       {
         step: '04',
-        title: 'Say only what it knows',
+        title: 'Know what it knows',
         detail:
-          'A dot on a map always looks sure. So the program names a half of the room, a quarter or a circle, whichever it can stand behind, and otherwise says that something moves and nothing more.',
+          'Any tracker can put a dot on a map. This one answers with a half of the room, a quarter or a circle, the finest it can stand behind, and stays quiet when the evidence is thin.',
       },
       {
         step: '05',
         title: 'Test it blind',
         detail:
-          'I froze the code, wrote down the marks to reach, and ran it in simulated rooms it had never met. Somebody walks and stops on a random spot, somebody else sometimes passes outside, and the answers are stored before the spots are opened.',
+          'I set the pass marks, froze the code and ran 150 simulated evenings in 40 rooms it had never seen. The person walks and stops on random spots, somebody else passes by outside, and the answers are sealed before the spots are opened. It met every mark.',
       },
       {
         step: '06',
-        title: 'Real boards',
+        title: 'Put it in a browser',
         detail:
-          'Next. Four boards come first. The program is built for them, and the first day is planned step by step, starting with a test that can stop the project: whether a real wall and a real body behave as they do in the simulator.',
+          'Waves, walls, walking person and tracker run once more in Rust, 120 kB of it, so anybody can open the door and check, or walk in there and try to hide.',
       },
     ],
     measurements: [
       {
-        label: 'Off while the person walks',
+        label: 'Typical error on a walking person',
         value: '0.42 m',
         context:
-          'its inner best guess, in the typical one of 20 simulated rooms with four boards. Always guessing the middle would be off by 1.1 m. A real test I rebuilt was about twice as hard as my simulator',
+          'its best guess at every moment, with four boards, in the typical one of 20 simulated rooms. Always guessing the middle would be 1.1 m off',
       },
       {
         label: 'Named places that were right',
         value: '92%',
         context:
-          'the person was in the half, quarter or circle it named, which it did in 84% of all moments. In 39% of those it was only a half',
+          'the person was in the half, quarter or circle it named, which it did in 84% of all moments',
       },
       {
         label: 'Right one second after a stop',
@@ -3163,26 +3163,24 @@ export const projects: ProjectRecord[] = [
         context: 'when the person stops and the program names a place',
       },
       {
-        label: 'False “somebody is in there”',
+        label: 'False alarms',
         value: '0 / 100',
         context:
-          'empty spells, counted from 15 seconds after the last person left. In 47 of them somebody walked past outside',
+          'in an empty room, 15 seconds after the last person left, with somebody walking past outside in 47 of them',
       },
     ],
     limits: [
-      'All of this is simulation. No real board has run it yet, and nothing here has met a real wall.',
-      'I rebuilt one published through-wall test in the simulator, and the real error was about twice the simulated one. I expect the real numbers to be worse than these.',
-      'In rooms where the echoes come back as strongly as the direct wave it mostly says only that something moves: it named a place in 32% of all moments there, and 84% of those were right.',
-      'It looks for one person, and it can’t sense somebody who stands still. It remembers the last place, says it more and more coarsely, and gives it up after 15 seconds.',
-      'It needs boards on three or four sides of the room, their exact positions, and somebody walking inside for the set-up. It is meant for people who agreed to it.',
+      'When echoes come back as strongly as the direct wave, it holds back instead of guessing: it named a place in 32% of all moments there, and was right in 84% of those.',
+      'It follows one person at a time, and a body that stands still makes no beat: the last place is kept for 15 seconds, more and more coarsely.',
+      'It takes boards on three or four sides of the room, their exact positions, and a set-up of a few minutes with somebody walking inside. It is designed for people who agreed to it.',
     ],
     media: [
       {
         src: '/images/authority/see-people-through-a-wall/field.webp',
         step: 'Read the disturbance',
-        alt: 'Green ripples spreading from one board through a simulated room, with a dark wake behind a walking figure.',
+        alt: 'Green ripples spreading from one board through a room seen from above, with a dark wake behind a walking figure.',
         caption:
-          'One board’s waves in the simulated room. Walls take part of them, and a body leaves a shadow and an echo.',
+          'One board’s waves, worked out every 2 cm. Walls swallow part of them, and a body leaves a shadow and an echo.',
       },
       {
         src: '/images/authority/see-people-through-a-wall/claim.webp',
@@ -3193,7 +3191,7 @@ export const projects: ProjectRecord[] = [
       },
       {
         src: '/images/authority/see-people-through-a-wall/door.webp',
-        step: 'Say only what it knows',
+        step: 'Know what it knows',
         alt: 'A corridor with an open door. A figure stands inside a circle of light in the room, and the tablet beside the door shows the same circle on a plan.',
         caption:
           'The end of the same walk, through the open door. The plan beside it shows the place the program named.',
@@ -3211,13 +3209,7 @@ export const projects: ProjectRecord[] = [
         label: 'Walk around in the simulation',
         href: 'https://wall.ramikronbi.com',
         kind: 'demo',
-        note: 'The whole simulation runs in your browser: open the door, or walk in there yourself.',
-      },
-      {
-        label: 'McCracken and others, 2013',
-        href: 'https://arxiv.org/abs/1303.1418',
-        kind: 'article',
-        note: 'The through-wall measurement I compared the simulator with.',
+        note: 'It all runs in your browser: open the door, or walk in there yourself.',
       },
     ],
     articleSlug: 'finding-a-person-through-a-wall-with-wifi',

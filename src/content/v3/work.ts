@@ -284,14 +284,14 @@ export const plain: Record<string, PlainWork> = {
     },
   },
   'see-people-through-a-wall': {
-    kind: 'Embedded · Wi-Fi sensing',
-    line: 'A few 12-dollar Wi-Fi boards outside a room work out where somebody walks inside. No camera, no training. In simulation so far.',
-    proof: 'In simulated rooms it had never met, the half, quarter or circle it named held the person 92% of the time',
-    part: 'My own project, ongoing; the code was written with Claude',
+    kind: 'Wi-Fi sensing · physics simulation',
+    line: 'A simulated world in which four 12-dollar Wi-Fi boards find a person through a wall, typically to 42 cm. No camera, nothing to wear, no machine learning.',
+    proof: 'Right 92% of the time it named a place, in 20 simulated rooms it had never seen',
+    part: 'My own project',
     field: 'machines',
     image: {
-      src: '/images/authority/see-people-through-a-wall/field.webp',
-      alt: 'A simulated room seen from above, with the Wi-Fi waves of one board as green ripples around a walking figure.',
+      src: '/images/authority/see-people-through-a-wall/wall.webp',
+      alt: 'A wall that opens like glass beside a closed door: a person walks through green Wi-Fi waves, over a circle of light.',
     },
   },
   'quadrotor-rotor-fault-recovery': {

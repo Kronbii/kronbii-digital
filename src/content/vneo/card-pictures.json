@@ -7,10 +7,11 @@
     "preview": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCsMoACRuIZReCmUfySJAAA/uNLYJYnCdCFtyo1WJ+Fi1j9mIoTItPerGqrQXfuR/AvPdLz+fir8cNNtpV5eSesjDZVseGAAA=="
   },
   "see-people-through-a-wall": {
-    "from": "/images/authority/see-people-through-a-wall/card.webp",
+    "from": "/images/authority/see-people-through-a-wall/wall.webp",
     "widths": [480, 880],
     "size": [1600, 900],
-    "preview": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoUAAsAPu1kqk4ppaQiMAgBMB2JYwCsAB6R6AwH5ZwwO1LUMAD+8rR78otFyrnLZjN4GKlCOfJ7zTymrkizVw/QRXTT+UAA"
+    "name": "see-people-through-a-wall-walk",
+    "preview": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwAwCdASoUAAsAPu1kqU2ppaOiMAgBMB2JQAAHzfW4SiJnVgAA/uy/DPtqKsjZ9svh5HbHOKanMbnxbkH1g30NF8+NmTtPBrSPI6EAM0W9Ii0EJeaAAA=="
   },
   "quadrotor-rotor-fault-recovery": {
     "from": "/images/authority/quadrotor-rotor-fault-recovery/recovery-poster.webp",
