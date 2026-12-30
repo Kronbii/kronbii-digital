@@ -1,0 +1,63 @@
+/*
+ * No chromatic aberration (fringe.ts). It stays written where it was; here it is
+ * taken off, so that one word brings it back. Loaded last.
+ */
+[data-vneo][data-fringe='off'] {
+  --ca: 0;
+  --lx: 0;
+  --ly: 0;
+  --fr-k: 0;
+
+  /* type */
+  :is(#v7-main h1, #v7-main h2, [data-lens], .fx),
+  .vn-phrase {
+    text-shadow: none;
+  }
+  @media (hover: hover) {
+    .vn-phrase:hover {
+      text-shadow: 0 0 0.45em rgba(var(--sage-rgb), 0.45);
+    }
+  }
+  .vn-phrase[data-lit] {
+    text-shadow: 0 0 0.45em rgba(var(--sage-rgb), 0.45);
+  }
+
+  /* the emblem in the bar, and the arrow under the mouse */
+  .vn-brand svg,
+  .vn-brand:hover svg {
+    filter: none;
+  }
+  :is(.vn-ptr-g, .vn-ptr-m) {
+    display: none;
+  }
+
+  /* lines and rings */
+  .v7-nav > a:not(.vn-go)::after,
+  .vn-tabs > :is(a, button)::after,
+  .v7-brand i,
+  .v7-label i,
+  .vn-cut,
+  .v7-stage .dm-find {
+    box-shadow: none;
+  }
+  .vn-gal-thumbs button[aria-current] {
+    box-shadow: inset 0 0 0 1.5px var(--sage);
+  }
+  .vn-lens-ring {
+    box-shadow:
+      0 0 0 1.5px var(--sage),
+      0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  @media (hover: hover) {
+    :is(.vn-tile, .vn-ctile, .vn-bd):hover {
+      box-shadow: 0 0 0 1px rgba(var(--sage-rgb), 0.55);
+    }
+  }
+}
+/* the films (v6's shot.tsx writes the split on the whole picture), and the mark in About's */
+[data-vneo][data-fringe='off'] .v6-rig {
+  filter: none !important;
+}
+[data-vneo][data-fringe='off'] .vn-aim :is(.la-em-m, .la-em-g) {
+  display: none;
+}

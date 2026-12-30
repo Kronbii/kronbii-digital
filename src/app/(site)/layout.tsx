@@ -11,6 +11,7 @@ import '@/components/v7/v7.css'
 import { NavTrail } from '@/components/vneo/back'
 import { Cursor } from '@/components/vneo/cursor'
 import { RaMark } from '@/components/vneo/emblem'
+import { FRINGE } from '@/components/vneo/fringe'
 import { Lens } from '@/components/vneo/lens'
 import { Menu } from '@/components/vneo/menu'
 import { Sound } from '@/components/vneo/sound'
@@ -21,6 +22,7 @@ import '@/components/vneo/go.css'
 import '@/components/vneo/cursor.css'
 import '@/components/vneo/vneo.css'
 import '@/components/vneo/theme.css'
+import '@/components/vneo/fringe.css'
 import { HOME, vneoChrome } from '@/content/vneo/site'
 
 const display = Bricolage_Grotesque({
@@ -66,6 +68,7 @@ export default function VneoLayout({
     <div
       data-v7=""
       data-vneo=""
+      data-fringe={FRINGE ? undefined : 'off'}
       data-lenis-prevent=""
       className={`${display.variable} ${serif.variable} ${mono.variable} ${ui.variable}`}
     >
@@ -102,7 +105,7 @@ export default function VneoLayout({
       </footer>
       <NavTrail />
       <Retry />
-      <Lens />
+      {FRINGE ? <Lens /> : null}
       <Cursor />
     </div>
   )
