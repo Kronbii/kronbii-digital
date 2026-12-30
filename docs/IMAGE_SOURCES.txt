@@ -293,3 +293,4 @@ Added 27 December 2026
 Added 30 December 2026
 - vneo/posters/*: drawn for this site by docs/design-ideas/code/posters (shaders, rendered once). beirut: after the Raouche rocks, with an invented range and skyline; night: invented; medals: after the trophies in awards/trophies-shelf.jpg; workshop: a model of the landmine rover, after landmine/arm.mp4 and rover-tile.mp4; ahla: the word is lettered with Thmanyah Serif Display (thmanyah, its licence allows websites and design work, not passing the font on).
 - vneo/rami-kronbi-share-map.jpg: the first screen as a card, drawn by docs/design-ideas/tools/share-card/card-map.js.
+- vneo/projects/*: the project cards' posters and their loops, drawn for this site by docs/design-ideas/code/posters (shaders, rendered once), each after its project's own pictures and code. Illustrations: the real photograph or clip is under each one.

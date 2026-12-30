@@ -1,6 +1,6 @@
 #version 300 es
 precision highp float;precision highp int;
-out vec4 O;uniform vec2 R,off;uniform float AA;uniform vec4 view;/* how much more of the scene, moved by, grains down the height */uniform sampler2D word;
+out vec4 O;uniform vec2 R,off;uniform float AA;uniform vec4 view;/* how much more of the scene, moved by, grains down the height */uniform sampler2D word;uniform float T;/* where in its loop, 0 to 1 */
 #define PI 3.14159265
 float h1(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}

@@ -51,7 +51,19 @@
   overflow: hidden;
   background: var(--ground);
 }
-/* the card's framing, handed on to the picture inside */
+/* the real thing, and the poster over it until it is pointed at (build-card.tsx) */
+[data-vneo] :is(.vn-bd-real, .vn-bd-poster) {
+  position: absolute;
+  inset: 0;
+}
+[data-vneo] .vn-bd-poster {
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.35s var(--ease);
+}
+[data-vneo] .vn-bd[data-live][data-real] .vn-bd-poster {
+  opacity: 0;
+}
 [data-vneo] .vn-bd-pic picture {
   object-position: inherit;
 }
@@ -62,50 +74,16 @@
   height: 100%;
   object-fit: cover;
   object-position: inherit;
-  filter: grayscale(1) contrast(1.06) brightness(1.06);
-  transition: filter 0.6s var(--ease);
 }
-/* the preview in the page itself, until the picture is in; footage shows once it moves */
-[data-vneo] .vn-bd-pre {
-  position: absolute;
-  inset: -8%;
-  background-size: cover;
-  filter: grayscale(1) blur(12px);
-}
+/* what moves shows only once it does */
 [data-vneo] .vn-bd-pic video {
   opacity: 0;
-  transition:
-    filter 0.6s var(--ease),
-    opacity 0.35s linear;
 }
 [data-vneo] .vn-bd-pic video[data-on] {
   opacity: 1;
 }
-[data-vneo] .vn-bd-pic:has(img)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--duo);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transition: opacity 0.6s var(--ease);
-}
-[data-vneo]
-  .vn-bd:is(:hover, :focus-within, [data-live], [data-lead])
-  .vn-bd-pic
-  :is(img, video) {
-  filter: none;
-}
-[data-vneo]
-  .vn-bd:is(:hover, :focus-within, [data-live], [data-lead])
-  .vn-bd-pic::after {
-  opacity: 0;
-}
-[data-vneo]
-  .vn-bd:is(:hover, :focus-within, [data-live], [data-lead])
-  .vn-bd-pre {
-  filter: blur(12px);
+[data-vneo] .vn-bd-real video {
+  transition: opacity 0.35s linear;
 }
 /* no picture tells it: the fact itself */
 [data-vneo] .vn-bd-fig {
@@ -239,6 +217,10 @@
     aspect-ratio: auto;
     min-height: 132px;
   }
+  /* the picture is small here, and the whole row opens the project: no arrow over it */
+  [data-vneo] .vn-bd:not([data-lead]) .vn-bd-pic .is-corner {
+    display: none;
+  }
   [data-vneo] .vn-bd:not([data-lead]) .vn-bd-cap {
     flex: 1;
     min-width: 0;
@@ -294,8 +276,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-vneo] .vn-bd-pic :is(img, video),
-  [data-vneo] .vn-bd-pic::after {
+  [data-vneo] .vn-bd-poster,
+  [data-vneo] .vn-bd-real video {
     transition: none;
   }
 }
