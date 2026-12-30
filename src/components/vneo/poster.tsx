@@ -1,3 +1,6 @@
+import type { CSSProperties } from 'react'
+
+import { FIRST_LIGHT } from './poster-light'
 import './poster.css'
 
 /*
@@ -19,9 +22,19 @@ const ALT = {
 }
 export type Art = keyof typeof ALT
 
+const light = (v: string) => `url(data:image/webp;base64,${v})`
+
 export function Poster({ art }: { art: Art }) {
   return (
-    <picture className="vn-poster-print">
+    <picture
+      className="vn-poster-print"
+      style={
+        {
+          '--wide': light(FIRST_LIGHT[art].wide),
+          '--tall': light(FIRST_LIGHT[art].tall),
+        } as CSSProperties
+      }
+    >
       {/* an upright screen has a print of its own */}
       <source
         media="(max-aspect-ratio: 9/10)"
@@ -32,7 +45,8 @@ export function Poster({ art }: { art: Art }) {
         srcSet={`${AT}/${art}-1600.webp 1600w, ${AT}/${art}-2400.webp 2400w`}
         sizes="100vw"
         alt={ALT[art]}
-        loading="lazy"
+        // the page is made of them: they come right after the first screen, not when they are reached
+        fetchPriority="low"
         decoding="async"
       />
     </picture>

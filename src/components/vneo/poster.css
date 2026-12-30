@@ -7,6 +7,16 @@
   overflow: hidden;
   background: #1f2218;
 }
+[data-vneo] .vn-poster-print {
+  position: absolute;
+  inset: 0;
+  background: var(--wide) center / cover;
+}
+@media (max-aspect-ratio: 9/10) {
+  [data-vneo] .vn-poster-print {
+    background-image: var(--tall);
+  }
+}
 [data-vneo] .vn-poster-print img {
   position: absolute;
   inset: 0;
