@@ -1,0 +1,1124 @@
+/*
+ * Calm first screens (calm.tsx). Everything stands on the page's own margins, in
+ * two sizes of type; what moves, moves once, and then stands still.
+ */
+[data-vneo] .cs {
+  position: relative;
+  height: calc(100 * var(--svh, 1svh));
+  min-height: 460px;
+  overflow: clip;
+  background: var(--bg);
+  isolation: isolate;
+  --hair: color-mix(in srgb, var(--ink) 30%, transparent);
+  --foot: clamp(30px, 5.6vh, 60px);
+}
+[data-vneo] .cs-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .cs h1 {
+  font-size: clamp(1.45rem, 1.75vw, 1.95rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+[data-vneo] .cs :is(.cs-title p, .cs-clock) {
+  margin-top: 0.3em;
+  color: var(--ink2);
+  font-size: clamp(1.02rem, 1.18vw, 1.3rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+[data-vneo] .cs-title {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--foot);
+}
+[data-vneo] .cs-go {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--foot);
+}
+[data-vneo] .cs-sign {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .cs :is(.cs-title, .cs-go, .cs-clock) {
+    animation: cs-in 0.9s var(--late, 0.5s) ease backwards;
+  }
+}
+@keyframes cs-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- paper: the words are pressed into it too ---------- */
+[data-vneo] .cs[data-kind='paper'] {
+  --late: 1.9s;
+  --press: 0 1px 0 rgb(0 0 0 / 0.55), 0 -1px 0 rgb(255 255 255 / 0.05);
+}
+:root[data-theme='light'] [data-vneo] .cs[data-kind='paper'] {
+  --press: 0 1px 0 rgb(255 255 255 / 0.85);
+}
+[data-vneo] .cs[data-kind='paper'] :is(h1, p, .cs-go) {
+  text-shadow: var(--press);
+}
+[data-vneo] .cs[data-kind='paper'] .cs-title {
+  left: 0;
+  right: 0;
+  bottom: clamp(104px, 20vh, 200px);
+  text-align: center;
+}
+[data-vneo] .cs[data-kind='paper'] .cs-go {
+  right: 50%;
+  bottom: clamp(48px, 9.4vh, 96px);
+  translate: 50% 0;
+}
+
+/* ---------- one line ---------- */
+[data-vneo] .cs[data-kind='line'] {
+  --late: 3.1s;
+  --w: min(60vw, 106vh);
+  --top: 24vh;
+  /* the line keeps to the middle of the margin, clear of every word below */
+  --run: calc(var(--gutter) * 0.5);
+}
+[data-vneo] .cs[data-kind='line'] .cs-sign {
+  position: absolute;
+  right: var(--gutter);
+  top: var(--top);
+  width: var(--w);
+}
+/* from the thin end of the last long stroke, to the margin, and down */
+[data-vneo] .cs-on {
+  position: absolute;
+  left: var(--run);
+  right: calc(var(--gutter) + var(--w) * 0.6262);
+  top: calc(var(--top) + var(--w) * 0.18735);
+  bottom: 0;
+  border: solid var(--ink);
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 34px;
+}
+/* said once, standing on the line */
+[data-vneo] .cs-rides {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--top) + var(--w) * 0.18735);
+  translate: 0 calc(-100% - 9px);
+  font-size: clamp(1.02rem, 1.18vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+[data-vneo] .cs-thread {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--gutter) * 0.5);
+  width: calc(var(--gutter) * 0.5);
+  border: solid #fff;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 34px;
+  clip-path: inset(0 0 calc((1 - var(--on, 0)) * 100%) 0);
+  /* light on the dark ground, dark on the light parts of a poster */
+  mix-blend-mode: difference;
+  opacity: 0.92;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .cs-on {
+    animation: cs-on 1.9s 1.85s cubic-bezier(0.45, 0.05, 0.25, 1) backwards;
+  }
+  [data-vneo] .cs-rides {
+    animation: cs-in 0.9s 2.7s ease backwards;
+  }
+}
+@keyframes cs-on {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 40px, 100% 40px, 100% 40px);
+  }
+  48% {
+    clip-path: polygon(0 0, 100% 0, 100% 40px, 0 40px, 0 40px);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 40px, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- the drawing ---------- */
+[data-vneo] .cs[data-kind='sheet'] {
+  --edge: color-mix(in srgb, var(--ink) 50%, transparent);
+  --late: 2.6s;
+}
+[data-vneo] .cs-sheet {
+  position: absolute;
+  inset: 0;
+}
+[data-vneo] .cs-frame {
+  position: absolute;
+  inset: 84px var(--gutter) var(--foot);
+  border: 1.5px solid var(--edge);
+}
+/* the sheet's own letters and numbers, as on a map */
+[data-vneo] .cs-frame :is(b, u) {
+  position: absolute;
+  color: color-mix(in srgb, var(--ink) 46%, transparent);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+[data-vneo] .cs-frame b {
+  left: -21px;
+  width: 12px;
+  text-align: center;
+}
+[data-vneo] .cs-frame u {
+  top: -19px;
+  translate: -50% 0;
+}
+[data-vneo] .cs-frame b::after,
+[data-vneo] .cs-frame u::after {
+  content: '';
+  position: absolute;
+  background: var(--edge);
+}
+[data-vneo] .cs-frame b:not(:nth-of-type(4))::after {
+  left: 14px;
+  top: calc(12.5cqh + 100%);
+}
+[data-vneo] .cs-frame b:nth-of-type(1) {
+  top: 12.5%;
+}
+[data-vneo] .cs-frame b:nth-of-type(2) {
+  top: 37.5%;
+}
+[data-vneo] .cs-frame b:nth-of-type(3) {
+  top: 62.5%;
+}
+[data-vneo] .cs-frame b:nth-of-type(4) {
+  top: 87.5%;
+}
+[data-vneo] .cs-frame u:nth-of-type(1) {
+  left: 8.33%;
+}
+[data-vneo] .cs-frame u:nth-of-type(2) {
+  left: 25%;
+}
+[data-vneo] .cs-frame u:nth-of-type(3) {
+  left: 41.67%;
+}
+[data-vneo] .cs-frame u:nth-of-type(4) {
+  left: 58.33%;
+}
+[data-vneo] .cs-frame u:nth-of-type(5) {
+  left: 75%;
+}
+[data-vneo] .cs-frame u:nth-of-type(6) {
+  left: 91.67%;
+}
+[data-vneo] .cs-drawing {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + (100% - 84px - var(--foot)) * 0.385);
+  width: min(76vw, 142vh);
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+}
+[data-vneo] .cs-drawing path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+[data-vneo] .cs-drawing .cs-hatch {
+  stroke: color-mix(in srgb, var(--ink) 34%, transparent);
+  stroke-width: 0.8px;
+}
+[data-vneo] .cs-drawing .cs-fill {
+  fill: url(#cs-h);
+}
+[data-vneo] .cs-drawing .cs-outline {
+  stroke: var(--ink);
+  stroke-width: 1.7px;
+  stroke-linejoin: round;
+}
+[data-vneo] .cs-drawing .cs-centre {
+  stroke: var(--sage);
+  stroke-width: 1px;
+  stroke-dasharray: 20 4 3 4;
+}
+[data-vneo] .cs-drawing .cs-dim {
+  stroke: color-mix(in srgb, var(--ink) 56%, transparent);
+  stroke-width: 1px;
+}
+[data-vneo] .cs-arrow path {
+  fill: color-mix(in srgb, var(--ink) 74%, transparent);
+  stroke: none;
+}
+/* where a piece balances */
+[data-vneo] .cs-mass circle {
+  fill: var(--bg);
+  stroke: var(--sage);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+[data-vneo] .cs-drawing .cs-mass path {
+  fill: var(--sage);
+}
+[data-vneo] .cs-figures {
+  fill: var(--ink);
+  font-family: var(--font-v7-display), sans-serif;
+  font-size: 80px;
+  font-weight: 500;
+}
+[data-vneo] .cs-figures [data-gap] {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 70px;
+}
+/* the mouse reads off a point */
+[data-vneo] .cs-cross {
+  position: absolute;
+  inset: 84px var(--gutter) var(--foot);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+[data-vneo] [data-read] .cs-cross {
+  opacity: 1;
+}
+[data-vneo] .cs-cross::before,
+[data-vneo] .cs-cross::after {
+  content: '';
+  position: absolute;
+  background: color-mix(in srgb, var(--sage) 62%, transparent);
+}
+[data-vneo] .cs-cross::before {
+  inset: 0 auto 0 calc(var(--x, 0px) - var(--gutter));
+  width: 1px;
+}
+[data-vneo] .cs-cross::after {
+  inset: calc(var(--y, 0px) - 84px) 0 auto;
+  height: 1px;
+}
+[data-vneo] .cs-block {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: var(--foot);
+  display: grid;
+  grid-template-columns: 1.35fr 1.2fr 0.85fr;
+  width: min(52vw, 760px);
+  margin: 0;
+  border: 1.5px solid var(--edge);
+  background: var(--bg);
+}
+[data-vneo] .cs-block > div {
+  padding: 10px 16px 13px;
+  border-left: 1px solid var(--hair);
+}
+[data-vneo] .cs-block > div:nth-child(1) {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 0;
+}
+[data-vneo] .cs-block > div:nth-child(n + 4) {
+  border-top: 1px solid var(--hair);
+}
+[data-vneo] .cs-block dt {
+  color: var(--ink2);
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+[data-vneo] .cs-block dd {
+  margin: 2px 0 0;
+  font-size: clamp(0.98rem, 1.08vw, 1.12rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-vneo] .cs-block > div:nth-child(2) dd {
+  white-space: normal;
+}
+[data-vneo] .cs-block h1 {
+  font-size: clamp(1.7rem, 2.5vw, 2.7rem);
+}
+[data-vneo] .cs-if-touch {
+  display: none;
+}
+@media (hover: none) {
+  [data-vneo] .cs-if-mouse {
+    display: none;
+  }
+  [data-vneo] .cs-if-touch {
+    display: inline;
+  }
+}
+[data-vneo] .cs[data-kind='sheet'] .cs-go {
+  right: auto;
+  left: calc(var(--gutter) + 22px);
+  bottom: calc(var(--foot) + 20px);
+}
+/* drawn in the order one draws: the axes, the edges, the measures, the cut */
+@media (prefers-reduced-motion: no-preference) {
+  [data-vneo] .cs-axes {
+    animation: cs-wipe 1.5s 0.2s cubic-bezier(0.5, 0.1, 0.3, 1) backwards;
+  }
+  [data-vneo] .cs-outline {
+    stroke-dasharray: 1;
+    animation: cs-draw 1.7s calc(0.75s + var(--i) * 0.14s)
+      cubic-bezier(0.45, 0.05, 0.25, 1) backwards;
+  }
+  [data-vneo] .cs-dim {
+    animation: cs-draw-dim 0.8s calc(1.7s + var(--i) * 0.13s) ease backwards;
+  }
+  [data-vneo] :is(.cs-figures, .cs-mass, .cs-body) {
+    animation: cs-in 0.8s 2.7s ease backwards;
+  }
+}
+@keyframes cs-wipe {
+  from {
+    clip-path: inset(-20% 0 -20% 100%);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+@keyframes cs-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cs-draw-dim {
+  from {
+    opacity: 0;
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+
+/* ---------- the sun over Beirut ---------- */
+[data-vneo] .cs-clock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--foot);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+[data-vneo] .cs-clock i {
+  font-style: normal;
+}
+[data-vneo] .cs-clock span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- in balance ---------- */
+[data-vneo] .cs[data-kind='mobile'] {
+  --late: 1.6s;
+}
+[data-vneo] .cs-mobile {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(64vw, 114vh);
+  aspect-ratio: 4579/992;
+  translate: -50% -50%;
+}
+[data-vneo] .cs-mobile > svg,
+[data-vneo] .cs-mobile > div,
+[data-vneo] .cs-mobile > div > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-vneo] .cs-mobile > div {
+  will-change: transform;
+}
+[data-vneo] .cs-mobile line {
+  stroke: color-mix(in srgb, var(--ink) 58%, transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+[data-vneo] .cs-mobile path {
+  fill: var(--ink);
+}
+/* what it throws on the wall behind */
+[data-vneo] .cs-mobile .cs-behind {
+  translate: 2.6vh 4.6vh;
+  filter: blur(9px);
+  opacity: 0.55;
+}
+[data-vneo] .cs-mobile .cs-behind path {
+  fill: #000;
+}
+:root[data-theme='light'] [data-vneo] .cs-mobile .cs-behind {
+  opacity: 0.2;
+}
+[data-vneo] .cs[data-kind='mobile'],
+[data-vneo] .cs[data-kind='wire'] {
+  background: radial-gradient(
+      120% 90% at 50% 34%,
+      color-mix(in oklab, var(--bg) 93%, var(--ink)),
+      var(--bg) 72%
+    )
+    var(--bg);
+}
+
+/* ---------- from one side ---------- */
+[data-vneo] .cs[data-kind='wire'] {
+  --late: 3.2s;
+}
+
+/* what an upright sheet has instead (below) */
+[data-vneo] :is(.cs-spot, .cs-near, .cs-near-name) {
+  display: none;
+}
+
+/* ---------- flat and still: two scripts, contours, a print sheet ---------- */
+[data-vneo]
+  .cs:is([data-kind*='both'], [data-kind='rings'], [data-kind='proof']) {
+  --late: 0s;
+}
+[data-vneo]
+  .cs:is([data-kind*='both'], [data-kind='rings'], [data-kind='proof'])
+  :is(.cs-title, .cs-go) {
+  animation: none;
+}
+[data-vneo] .cs-still {
+  display: block;
+  height: auto;
+  overflow: visible;
+  fill: var(--ink);
+}
+
+/* both names stand on one line, each from its own side */
+[data-vneo] .cs-pair {
+  --one: calc((100vw - 2 * var(--gutter)) * 0.455);
+  position: absolute;
+  inset: auto var(--gutter) 43%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+}
+[data-vneo] .cs .cs-pair h1 {
+  /* as long as the signature, and in one cut at every size */
+  font-variation-settings: 'opsz' 96;
+  font-size: calc(var(--one) * 0.2165);
+  font-weight: 560;
+  line-height: 0.655;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  /* the letters' feet touch the line */
+  margin: 0 0 0 -0.045em;
+}
+[data-vneo] .cs-pair .cs-still {
+  width: var(--one);
+}
+/* what I stand for, once on every one of them */
+[data-vneo] .cs-for {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.72vw, 1.95rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+}
+[data-vneo] .cs-does {
+  margin: 0;
+  color: var(--ink2);
+  font-size: clamp(1.02rem, 1.18vw, 1.3rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+[data-vneo] .cs-under {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(57% + 24px);
+}
+[data-vneo] .cs-under .cs-does {
+  margin-top: 0.4em;
+}
+[data-vneo] .cs[data-kind='both'] .cs-go {
+  bottom: auto;
+  top: calc(57% + 13px);
+}
+
+/* level lines */
+[data-vneo] .cs-rings {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: min(50vw, 88vh);
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+}
+[data-vneo] .cs[data-kind='bothrings'] .cs-rings {
+  top: 44%;
+  width: min(74vw, 150vh);
+}
+[data-vneo] .cs-rings.cs-tall {
+  display: none;
+}
+[data-vneo] .cs-rings :is(.cs-level, .cs-inside) {
+  stroke-linejoin: round;
+}
+[data-vneo] .cs-level {
+  fill: none;
+  stroke: color-mix(
+    in srgb,
+    var(--ink) calc(56% * (1 - var(--part))),
+    var(--bg)
+  );
+}
+[data-vneo] .cs-inside {
+  fill: var(--bg);
+  stroke: var(--bg);
+}
+[data-vneo] .cs-land {
+  fill: var(--ink);
+}
+[data-vneo] :is(.cs-name, .cs-height, .cs-gap) {
+  font-family: var(--font-v7-display), sans-serif;
+  font-weight: 560;
+}
+[data-vneo] .cs-name {
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.05em;
+}
+/* the line stops for the words */
+[data-vneo] :is(.cs-height, .cs-gap) {
+  letter-spacing: -0.012em;
+}
+[data-vneo] .cs-height {
+  fill: var(--ink);
+}
+[data-vneo] .cs-gap {
+  fill: var(--bg);
+  stroke: var(--bg);
+  stroke-linejoin: round;
+}
+[data-vneo] .cs[data-kind='bothrings'] .cs-does {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--foot);
+}
+
+/* the sheet before it is cut */
+[data-vneo] .cs[data-kind$='proof'] {
+  --out: 26px;
+  --mark: 20px;
+  --cut: 104px calc(var(--gutter) + var(--out)) calc(var(--foot) + var(--out));
+  --rule: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+[data-vneo] .cs-trim {
+  position: absolute;
+  inset: var(--cut);
+}
+/* two short cuts at each corner, clear of the sheet itself */
+[data-vneo] .cs-trim > i {
+  position: absolute;
+  width: calc(var(--mark) + 7px);
+  height: calc(var(--mark) + 7px);
+  background:
+    linear-gradient(var(--rule) 0 0) 100% 0 / 1px var(--mark) no-repeat,
+    linear-gradient(var(--rule) 0 0) 0 100% / var(--mark) 1px no-repeat;
+}
+[data-vneo] .cs-trim > i:nth-of-type(1) {
+  right: 100%;
+  bottom: 100%;
+  translate: 1px 1px;
+}
+[data-vneo] .cs-trim > i:nth-of-type(2) {
+  left: 100%;
+  bottom: 100%;
+  scale: -1 1;
+  translate: -1px 1px;
+}
+[data-vneo] .cs-trim > i:nth-of-type(3) {
+  right: 100%;
+  top: 100%;
+  scale: 1 -1;
+  translate: 1px -1px;
+}
+[data-vneo] .cs-trim > i:nth-of-type(4) {
+  left: 100%;
+  top: 100%;
+  scale: -1 -1;
+  translate: -1px -1px;
+}
+[data-vneo] .cs-target {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.1px;
+}
+[data-vneo] .cs-target:nth-of-type(1) {
+  right: calc(100% + 5px);
+  top: 50%;
+  translate: 0 -50%;
+}
+[data-vneo] .cs-target:nth-of-type(2) {
+  left: calc(100% + 5px);
+  top: 50%;
+  translate: 0 -50%;
+}
+[data-vneo] .cs-target:nth-of-type(3) {
+  left: 50%;
+  top: calc(100% + 5px);
+  translate: -50% 0;
+}
+/* the colours the posters below are printed in */
+[data-vneo] .cs-inks {
+  position: absolute;
+  left: calc(50% + 44px);
+  top: calc(100% + 9px);
+  display: flex;
+}
+[data-vneo] .cs-inks b {
+  width: 26px;
+  height: 13px;
+}
+[data-vneo] .cs-inks b:nth-child(1) {
+  background: var(--ink);
+}
+[data-vneo] .cs-inks b:nth-child(2) {
+  background: #c9cc90;
+}
+[data-vneo] .cs-inks b:nth-child(3) {
+  background: #7f886a;
+}
+[data-vneo] .cs-inks b:nth-child(4) {
+  background: #c08336;
+}
+[data-vneo] .cs-inks b:nth-child(5) {
+  background: #3b4030;
+}
+[data-vneo] .cs-print {
+  position: absolute;
+  left: 50%;
+  top: calc(104px + (100% - 104px - var(--foot) - var(--out)) * 0.46);
+  width: min(50vw, 92vh);
+  translate: -50% -50%;
+}
+[data-vneo] .cs-print .cs-for {
+  margin-top: clamp(30px, 6vh, 64px);
+  text-align: center;
+}
+/* two scripts on the sheet: the line goes from mark to mark */
+[data-vneo] .cs[data-kind='bothproof'] {
+  --in: calc(var(--gutter) + var(--out) + 26px);
+}
+[data-vneo] .cs[data-kind='bothproof'] .cs-pair {
+  --one: calc((100vw - 2 * var(--in)) * 0.455);
+  inset-inline: var(--in);
+  border: 0;
+}
+[data-vneo] .cs[data-kind='bothproof'] .cs-pair::after {
+  content: '';
+  position: absolute;
+  inset: 100% -26px auto;
+  height: 1.5px;
+  background: var(--ink);
+}
+[data-vneo] .cs[data-kind='bothproof'] .cs-for {
+  position: absolute;
+  left: var(--in);
+  top: calc(57% + 24px);
+}
+[data-vneo] .cs[data-kind='bothproof'] .cs-does {
+  position: absolute;
+  left: var(--in);
+  bottom: calc(var(--foot) + var(--out) + 24px);
+}
+[data-vneo] .cs[data-kind='bothproof'] .cs-target:not(:nth-of-type(3)) {
+  top: calc(57 * var(--svh, 1svh) - 104px + 0.75px);
+}
+[data-vneo] .cs[data-kind$='proof'] .cs-title {
+  left: calc(var(--gutter) + var(--out) + 26px);
+  bottom: calc(var(--foot) + var(--out) + 24px);
+}
+[data-vneo] .cs[data-kind$='proof'] .cs-go {
+  right: calc(var(--gutter) + var(--out) + 26px);
+  bottom: calc(var(--foot) + var(--out) + 24px);
+}
+
+/* on one line with what I do, across the page */
+@media (min-aspect-ratio: 9/10) {
+  [data-vneo] .cs:is([data-kind='bothrings'], [data-kind='bothproof']) .cs-go {
+    margin-bottom: -11px;
+  }
+}
+
+/* ==================== a phone, or a tablet held upright ==================== */
+@media (max-aspect-ratio: 9/10) {
+  [data-vneo] .cs {
+    --foot: clamp(20px, 3.6svh, 34px);
+  }
+  [data-vneo] .cs-title {
+    right: var(--gutter);
+    bottom: calc(var(--foot) + 58px);
+  }
+  [data-vneo] .cs-go {
+    right: auto;
+    left: var(--gutter);
+  }
+  [data-vneo] .cs[data-kind='paper'] .cs-title {
+    bottom: 164px;
+    padding-inline: 56px;
+  }
+  [data-vneo] .cs[data-kind='paper'] .cs-go {
+    left: auto;
+    right: 50%;
+    bottom: 78px;
+  }
+  [data-vneo] .cs-clock {
+    left: var(--gutter);
+    bottom: auto;
+    top: 64%;
+  }
+  [data-vneo] .cs-mobile {
+    top: 41%;
+    width: 84vw;
+  }
+
+  /*
+   * One line: the signature as wide as the screen; its line goes down the margin,
+   * and what I stand for is said large beside it.
+   */
+  [data-vneo] .cs[data-kind='line'] {
+    --w: calc(100vw - 2 * var(--gutter));
+    --top: calc(100 * var(--svh, 1svh) * 0.215);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0 var(--gutter) var(--foot);
+  }
+  [data-vneo] .cs[data-kind='line'] :is(.cs-rides, .cs-title, .cs-go) {
+    position: static;
+    translate: none;
+  }
+  [data-vneo] .cs-on {
+    border-top-left-radius: 28px;
+  }
+  [data-vneo] .cs-rides {
+    margin: 0;
+    max-width: 5.6em;
+    font-size: clamp(2.6rem, 14vw, 6.4rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  [data-vneo] .cs[data-kind='line'] .cs-title {
+    margin: clamp(22px, 4svh, 36px) 0 clamp(18px, 3svh, 28px);
+  }
+
+  /*
+   * The drawing on an upright sheet: the whole of it across the top, and under it
+   * the loop once more, large, as a workshop's sheet shows its smallest part.
+   */
+  [data-vneo] .cs[data-kind='sheet'] {
+    --side: 14px;
+    --block: 194px;
+    --head: 74px;
+    --room: calc(
+      100 * var(--svh, 1svh) - var(--head) - var(--side) - var(--block)
+    );
+    --lens: min(66vw, var(--room) * 0.56);
+  }
+  [data-vneo] .cs-frame {
+    inset: var(--head) var(--side) var(--side);
+  }
+  [data-vneo] .cs-frame :is(b, u),
+  [data-vneo] .cs-round,
+  [data-vneo] .cs-cross {
+    display: none;
+  }
+  [data-vneo] .cs-drawing {
+    top: calc(var(--head) + var(--room) * 0.215);
+    width: calc(100vw - 2 * var(--side) - 24px);
+  }
+  [data-vneo] .cs-drawing .cs-outline {
+    stroke-width: 1.35px;
+  }
+  [data-vneo] .cs-figures {
+    font-size: 186px;
+  }
+  [data-vneo] .cs-figures [data-gap] {
+    stroke-width: 130px;
+  }
+  [data-vneo] .cs-mass > * {
+    scale: 1.7;
+  }
+  [data-vneo] :is(.cs-spot, .cs-near, .cs-near-name) {
+    display: block;
+  }
+  [data-vneo] :is(.cs-spot circle, .cs-near .cs-rim) {
+    fill: none;
+    stroke: var(--sage);
+    stroke-width: 1.2px;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-vneo] text.cs-spot {
+    fill: var(--sage);
+  }
+  [data-vneo] .cs-near {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--head) + var(--room) * 0.685);
+    width: var(--lens);
+    height: var(--lens);
+    translate: -50% -50%;
+    overflow: visible;
+  }
+  [data-vneo] .cs-near path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-vneo] .cs-near .cs-fill {
+    fill: url(#cs-h);
+  }
+  [data-vneo] .cs-near .cs-outline {
+    stroke: var(--ink);
+    stroke-width: 1.7px;
+  }
+  [data-vneo] .cs-near .cs-centre {
+    stroke: var(--sage);
+    stroke-width: 1px;
+    stroke-dasharray: 20 4 3 4;
+  }
+  [data-vneo] .cs-near .cs-dim {
+    stroke: color-mix(in srgb, var(--ink) 56%, transparent);
+    stroke-width: 1px;
+  }
+  [data-vneo] .cs-near text {
+    fill: var(--ink);
+    font-family: var(--font-v7-display), sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+  }
+  [data-vneo] .cs-near-name {
+    position: absolute;
+    left: calc(50% - var(--lens) / 2 - 6px);
+    top: calc(var(--head) + var(--room) * 0.685 - var(--lens) / 2);
+    margin: 0;
+    color: var(--sage);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  [data-vneo] .cs-near-name span {
+    color: var(--ink2);
+    font-size: 0.8rem;
+  }
+  [data-vneo] .cs-block {
+    right: var(--side);
+    left: var(--side);
+    bottom: var(--side);
+    width: auto;
+    height: var(--block);
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: 62px 1fr 50px;
+  }
+  [data-vneo] .cs-block > div,
+  [data-vneo] .cs-block > div:nth-child(1) {
+    display: block;
+    grid-area: auto;
+    padding: 9px 14px;
+    border: 0;
+  }
+  [data-vneo] .cs-block h1 {
+    font-size: 1.55rem;
+  }
+  [data-vneo] .cs-block dt {
+    font-size: 0.8rem;
+  }
+  [data-vneo] .cs-block > div:nth-child(1) {
+    order: 1;
+  }
+  /* who it is for, beside the name; the scale beside the work */
+  [data-vneo] .cs-block > div:nth-child(3) {
+    order: 2;
+    border-left: 1px solid var(--hair);
+  }
+  [data-vneo] .cs-block > div:nth-child(2) {
+    order: 3;
+    border-top: 1px solid var(--hair);
+  }
+  [data-vneo] .cs-block > div:nth-child(4) {
+    order: 4;
+    border-top: 1px solid var(--hair);
+    border-left: 1px solid var(--hair);
+  }
+  [data-vneo] .cs-block > div:nth-child(5) {
+    display: none;
+  }
+  /* the last line of the block is the way on */
+  [data-vneo] .cs-block::after {
+    content: '';
+    order: 5;
+    grid-column: 1/-1;
+    border-top: 1px solid var(--hair);
+  }
+  [data-vneo] .cs[data-kind='sheet'] .cs-go {
+    z-index: 2;
+    left: calc(var(--side) + 15px);
+    bottom: calc(var(--side) + 1px);
+    display: inline-flex;
+    align-items: center;
+    height: 50px;
+    margin: 0;
+    padding-block: 0;
+  }
+
+  /* two scripts: a line for each */
+  [data-vneo] .cs-pair {
+    --one: calc(100vw - 2 * var(--gutter));
+    inset: calc(100 * var(--svh, 1svh) * 0.27) var(--gutter) auto;
+    display: block;
+    border: 0;
+  }
+  [data-vneo] .cs-pair .cs-still {
+    width: 100%;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  [data-vneo] .cs-pair {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: clamp(54px, 10.5svh, 96px);
+  }
+  [data-vneo] .cs .cs-pair h1 {
+    margin: 0;
+    padding-left: 0;
+    text-indent: -0.045em;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  /* the motto under my name, what I do at the foot */
+  [data-vneo] .cs-under {
+    display: contents;
+  }
+  [data-vneo] .cs-for {
+    font-size: clamp(1.55rem, 7.1vw, 2.9rem);
+    letter-spacing: -0.035em;
+  }
+  [data-vneo] .cs[data-kind='both'] .cs-for {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(27 * var(--svh, 1svh) + var(--pair) + 20px);
+  }
+  [data-vneo] .cs[data-kind='both'] {
+    /* how high the two names stand */
+    --pair: calc(
+      (100vw - 2 * var(--gutter)) * 0.3297 + clamp(54px, 10.5svh, 96px)
+    );
+  }
+  [data-vneo] .cs-does,
+  [data-vneo] .cs-under .cs-does {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--foot) + 58px);
+    margin: 0;
+  }
+  [data-vneo] .cs[data-kind='bothrings'] .cs-does {
+    bottom: calc(var(--foot) + 58px);
+  }
+  [data-vneo] .cs[data-kind='both'] .cs-go {
+    top: auto;
+    bottom: var(--foot);
+  }
+
+  [data-vneo] .cs-rings.cs-wide {
+    display: none;
+  }
+  [data-vneo] .cs-rings.cs-tall {
+    display: block;
+    top: 38%;
+    width: 78vw;
+  }
+  [data-vneo] .cs[data-kind='bothrings'] .cs-rings.cs-tall {
+    top: 39%;
+    width: 78vw;
+  }
+
+  [data-vneo] .cs[data-kind$='proof'] {
+    --out: 16px;
+    --mark: 14px;
+    --cut: 92px calc(var(--gutter) + 8px) calc(var(--foot) + var(--out));
+  }
+  [data-vneo] .cs-print {
+    top: 42%;
+    width: 74vw;
+  }
+  [data-vneo] .cs[data-kind='bothproof'] {
+    --in: calc(var(--gutter) + 26px);
+    --pair: calc((100vw - 2 * var(--in)) * 0.3297 + clamp(54px, 10.5svh, 96px));
+  }
+  [data-vneo] .cs[data-kind='bothproof'] .cs-pair {
+    --one: calc(100vw - 2 * var(--in));
+  }
+  [data-vneo] .cs[data-kind='bothproof'] .cs-pair::after {
+    display: none;
+  }
+  [data-vneo] .cs[data-kind='bothproof'] .cs-for {
+    top: calc(27 * var(--svh, 1svh) + var(--pair) + 18px);
+    font-size: clamp(1.4rem, 6.4vw, 2.6rem);
+  }
+  [data-vneo] .cs[data-kind='bothproof'] .cs-does {
+    right: var(--in);
+    bottom: calc(var(--foot) + var(--out) + 72px);
+  }
+  [data-vneo] .cs[data-kind='bothproof'] .cs-target:not(:nth-of-type(3)) {
+    top: 50%;
+  }
+  [data-vneo] .cs-target {
+    width: 16px;
+    height: 16px;
+  }
+  [data-vneo] .cs[data-kind$='proof'] .cs-title {
+    left: calc(var(--gutter) + 26px);
+    right: calc(var(--gutter) + 26px);
+    bottom: calc(var(--foot) + var(--out) + 72px);
+  }
+  [data-vneo] .cs[data-kind$='proof'] .cs-go {
+    right: auto;
+    left: calc(var(--gutter) + 26px);
+    bottom: calc(var(--foot) + var(--out) + 18px);
+  }
+  [data-vneo] .cs-inks {
+    left: auto;
+    right: 26px;
+    top: calc(100% + 6px);
+  }
+  [data-vneo] .cs-inks b {
+    width: 16px;
+    height: 10px;
+  }
+}
+@media (max-aspect-ratio: 9/10) and (prefers-reduced-motion: no-preference) {
+  [data-vneo] :is(.cs-near, .cs-near-name) {
+    animation: cs-in 0.9s 2.7s ease backwards;
+  }
+}

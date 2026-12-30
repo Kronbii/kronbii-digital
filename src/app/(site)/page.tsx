@@ -5,10 +5,11 @@ import { SignOff } from '@/components/v2/home/sign-off'
 import { JsonLd } from '@/components/v2/json-ld'
 import { Awards } from '@/components/vneo/awards'
 import { Builds } from '@/components/vneo/builds'
-import { Hero } from '@/components/vneo/hero'
+import { First } from '@/components/vneo/first'
 import { Near } from '@/components/vneo/near'
 import { pageMeta } from '@/components/vneo/meta'
 import { Places } from '@/components/vneo/places'
+import { Poster } from '@/components/vneo/poster'
 import { Rooms } from '@/components/vneo/rooms'
 import { Say } from '@/components/vneo/say'
 import { awards } from '@/content/vneo/awards'
@@ -18,6 +19,7 @@ import { rooms } from '@/content/vneo/rooms'
 import { whatIBuild } from '@/content/vneo/say'
 import { vneo } from '@/content/vneo/site'
 import { siteConfig } from '@/lib/site'
+import '@/components/vneo/home.css'
 
 export const metadata: Metadata = pageMeta({
   path: '/',
@@ -57,10 +59,10 @@ export default function Vneo() {
   const c = vneo
   const roles = experienceBoard()
   return (
-    <>
+    <div className="vn-home">
       <JsonLd data={[homeJsonLd]} />
-      <Hero copy={c.hero} />
-      {/* each section hydrates as its own unit, so the hero's entrance keeps the main thread between them */}
+      <First copy={c.hero} />
+      {/* each section hydrates as its own unit, so that the page answers between them */}
       <Suspense>
         <Say id="build" sentence={whatIBuild} title={c.build.title} />
       </Suspense>
@@ -77,9 +79,15 @@ export default function Vneo() {
         <Builds copy={builds} />
       </Suspense>
 
+      {/* hello, before the way to write to me */}
+      <div className="vn-hello">
+        <div className="vn-poster">
+          <Poster art="ahla" />
+        </div>
+      </div>
       <Near className="vn-signoff">
         <SignOff copy={c.signOff} warm />
       </Near>
-    </>
+    </div>
   )
 }

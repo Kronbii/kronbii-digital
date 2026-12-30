@@ -10,7 +10,7 @@ import { experience as c } from '@/content/vneo/experience'
 
 import { arrive, type Arrival } from './arrive'
 import { copies } from './pictures'
-import { Slate } from './slate'
+import { Opening } from './poster'
 import { Lens } from './work/lens'
 import { Turntable } from './work/turntable'
 import { Go } from './go'
@@ -250,7 +250,7 @@ export function Places({ roles }: { roles: BoardRole[] }) {
       className="vn-pl"
       aria-labelledby="exp-h"
     >
-      <Slate no={c.no} label={c.label} title={c.title} hot={c.hot} id="exp-h" />
+      <Opening art="beirut" title={c.title} hot={c.hot} id="exp-h" />
       <ol className="vn-pl-list">
         {lead.map((r) => (
           <Place key={r.id} r={r} />

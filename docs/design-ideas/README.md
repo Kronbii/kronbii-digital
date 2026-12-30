@@ -6,10 +6,13 @@ Each idea says what it is, why it works, how it is put together, how it moves, w
 
 - **House style** — the rules every idea follows
 - **Kept for later** — finished designs that were not picked, with their code, ready for the next thing that needs one
+- **Printed posters** (December 2026) — real things under one light, printed in nine tones with a fine spray; live, one opens each part of the home page: [code/posters](code/posters/README.md)
+- **Flat posters, and shadows that turn into them** (December 2026) — both loved, neither live: [code/posters-flat-and-shadows](code/posters-flat-and-shadows/README.md)
+- **First screens around a signature** (December 2026) — the seventeen on the way to the live one, his two names as land on a map: [code/first-screens/still](code/first-screens/still/README.md); before it, the cedar at the left: [tree-left](code/first-screens/tree-left)
 - **Experience section, five takes** (November 2026) — v1 strips, v2 radar, v3 index, v4 passes, v5 departures; v3 is the live one, the other four are kept for other sections
 - **Real equipment in 3D** (December 2026) — an engine, a quad and a field kit modelled to be filmed, what was turned down on the way, and the scripts that make them
 - **Buttons, a light look, colour and cursor** (December 2026) — ten buttons on one set of markup, soft middle corners, a light look that does not blind, a softer dark and six measured colours; Olive and Kashida are live
-- **The first screen, new takes** (December 2026) — his Arabic signature in the fog beside a cedar (**Tree left**, live), Cedar, Written, Carved, Mist, Glass, Archer and Spelled; and the sentence with a picture behind each phrase (**Stroke**, live), with Focus, Line and the Marker
+- **The first screen, new takes** (December 2026) — his Arabic signature in the fog beside a cedar (**Tree left**, live until 30 December), Cedar, Written, Carved, Mist, Glass, Archer and Spelled; and the sentence with a picture behind each phrase (**Stroke**, live), with Focus, Line and the Marker
 - **The picture people see when the site is shared** (December 2026) — the first screen without anybody in it, drawn by a script
 - **The first screen, eight takes** (November 2026) — v1 drone, v2 cedars, v3 contact sheet, v4 sentence, v5 specimen; then v6 cedars open, v7 cedars matched, v8 cedars specimen, each paired with the section under it; v6 was the hero until Cedar
 - **GitHub profile header, six rounds** (December 2026) — 44 still headers for the profile README: portraits, type, optics, diagrams, maps and constellations; the emblem island is live

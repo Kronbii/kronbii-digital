@@ -518,6 +518,8 @@ export const vneo = {
     first: 'Rami',
     last: 'Kronbi',
     sub: 'Robotics, vision & embedded systems engineer',
+    /** what I stand for, on the first screen */
+    motto: 'Engineering for society',
     /** the one way on; the top bar has the rest */
     go: { label: 'See my work', href: '#experience' },
 

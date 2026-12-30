@@ -5,8 +5,8 @@ import { siteConfig } from '@/lib/site'
 
 /** The site's sharing card: the first screen without anybody in it (docs/design-ideas/tools/share-card draws it). */
 export const CARD = {
-  src: '/images/vneo/rami-kronbi-share.jpg',
-  alt: 'Rami Kronbi’s signature in Arabic, behind a cedar in the fog, and his name: robotics, vision & embedded systems engineer.',
+  src: '/images/vneo/rami-kronbi-share-map.jpg',
+  alt: 'Rami Kronbi’s name and his signature in Arabic, drawn as land on a map with level lines round them: engineering for society.',
 }
 
 /**

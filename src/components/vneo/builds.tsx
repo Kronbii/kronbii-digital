@@ -10,7 +10,7 @@ import { arrive } from './arrive'
 import { BuildCard } from './build-card'
 import { ahead } from './line'
 import { useTouchPlay } from './touch-play'
-import { Slate } from './slate'
+import { Opening } from './poster'
 import { Go } from './go'
 
 /*
@@ -37,9 +37,7 @@ export function Builds({ copy: c }: { copy: typeof builds }) {
 
   return (
     <section ref={root} id="work" className="vn-bds" aria-labelledby="work-h">
-      <Slate no={c.no} label={c.label} title={c.title} hot={c.hot} id="work-h">
-        <p className="vn-bds-lede">{c.lede}</p>
-      </Slate>
+      <Opening art="workshop" title={c.title} hot={c.hot} id="work-h" />
       <ul ref={list} className="vn-bds-home">
         {c.home.map((item, i) => (
           <BuildCard key={item.slug} item={item} lead={i === 0} />
