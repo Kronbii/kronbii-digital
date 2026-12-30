@@ -8,6 +8,7 @@
 import { works } from '@/content/v3/work'
 
 import cardPictures from './card-pictures.json'
+import projectPosters from './project-posters.json'
 
 import { VN, workHref } from './site'
 
@@ -30,6 +31,9 @@ export interface Cover {
 
 interface Entry {
   slug: string
+  /** its poster (project-posters.json; drawn by docs/design-ideas/code/posters), and the part of it to keep where the card is narrow */
+  poster?: keyof typeof projectPosters
+  at?: string
   /** the name on the card, where the record's own is too long for one */
   title?: string
   line: string
@@ -44,12 +48,16 @@ const m = '/images/authority'
 const entries: Entry[] = [
   {
     slug: 'landmine-detection-extraction-robot',
+    poster: 'field',
+    at: '38% 50%',
     line: 'A rover that finds landmines and clears its own path, for a Lebanese Army initiative. I led all its software.',
     groups: ['machines'],
     cover: { clip: `${m}/landmine/rover-tile.mp4`, position: '50% 70%' },
   },
   {
     slug: 'see-people-through-a-wall',
+    poster: 'wall',
+    at: '46% 50%',
     line: 'Radar made from four Wi-Fi boards: it finds a person behind a wall. A simulation, worked out wave by wave.',
     groups: ['machines'],
     cover: {
@@ -59,6 +67,8 @@ const entries: Entry[] = [
   },
   {
     slug: 'quadrotor-rotor-fault-recovery',
+    poster: 'quad',
+    at: '58% 50%',
     line: 'Notices a damaged or lost rotor in a fraction of a second, and keeps flying. In simulation.',
     groups: ['machines'],
     cover: {
@@ -68,48 +78,61 @@ const entries: Entry[] = [
   },
   {
     slug: 'posture-aware-classroom-desk',
+    poster: 'desk',
+    at: '54% 50%',
     line: 'Sees how you sit, and adjusts its own height and tilt.',
     groups: ['machines', 'people'],
     cover: { clip: `${m}/smart-desk/demo-tile.mp4` },
   },
   {
     slug: 'brainiacs-autonomous-race-car',
+    poster: 'car',
     line: 'Reads the course’s traffic signs and steers itself. Built from scratch in 20 days.',
     groups: ['machines', 'vision'],
     cover: { position: '50% 58%' },
   },
   {
     slug: 'thermal-super-resolution',
+    poster: 'thermal',
+    at: '40% 50%',
     line: 'Makes low-resolution thermal images sharper, fast enough to run beside the sensor.',
     groups: ['vision'],
     cover: { clip: `${m}/thermal-super-resolution/night-drive-tile.mp4` },
   },
   {
     slug: 'five-inch-carbon-fiber-fpv-drone',
+    poster: 'home',
+    at: '46% 50%',
     line: 'Designed and built from thrust, weight and current calculations, down to GPS return-to-home.',
     groups: ['machines'],
     cover: { position: '50% 42%' },
   },
   {
     slug: 'omnisign-lebanese-sign-language',
+    poster: 'hand',
+    at: '56% 50%',
     line: 'Turns Lebanese Sign Language into text from a camera, in real time.',
     groups: ['vision', 'people'],
     cover: {},
   },
   {
     slug: 'aerial-super-resolution',
+    poster: 'aerial',
+    at: '51% 50%',
     line: 'Sharpens drone and satellite imagery, live on video or across a whole map.',
     groups: ['vision'],
     cover: {},
   },
   {
     slug: '360-spherical-panorama-stitching',
+    poster: 'pano',
     line: 'Turns one phone sweep into a 360° panorama you can walk around in a browser.',
     groups: ['vision'],
     cover: { clip: `${m}/spherical-panorama/goat-card.mp4` },
   },
   {
     slug: 'imu-bench',
+    poster: 'imu',
     title: 'IMU test bench',
     line: 'See any motion sensor live in 3D, then measure its vibration, noise and alignment.',
     groups: ['open', 'machines'],
@@ -117,12 +140,16 @@ const entries: Entry[] = [
   },
   {
     slug: 'bsheel-quest-app',
+    poster: 'quest',
+    at: '48% 50%',
     line: 'Pick a quest in the real world, do it, prove it with a photo, earn XP.',
     groups: ['people'],
     cover: { position: '50% 62%' },
   },
   {
     slug: 'emotion-recognition-autism-support',
+    poster: 'blocks',
+    at: '62% 50%',
     title: 'Emotion recognition for autism support',
     line: 'Reads facial expressions in real time, as a support tool for children with autism.',
     groups: ['vision', 'people'],
@@ -130,36 +157,48 @@ const entries: Entry[] = [
   },
   {
     slug: 'road-speed-audit',
+    poster: 'road',
+    at: '40% 50%',
     line: 'Measures how fast cars drive from one camera, and how far to trust each number.',
     groups: ['vision'],
     cover: { clip: `${m}/road-speed-audit/a40-card.mp4`, position: '40% 100%' },
   },
   {
     slug: 'fine-crack-tracing-toolkit',
+    poster: 'crack',
+    at: '55% 50%',
     line: 'Turns a crack mask into measured lines: length, width and branches.',
     groups: ['vision', 'open'],
     cover: {},
   },
   {
     slug: 'upstream-open-source-contributions',
+    poster: 'river',
+    at: '66% 50%',
     line: 'Bug fixes merged into Betaflight, the firmware that flies FPV drones, and OpenFront.',
     groups: ['open'],
     figure: { big: '3 fixes', small: 'merged by the maintainers' },
   },
   {
     slug: 'easypid-arduino-library',
+    poster: 'gauge',
+    at: '48% 50%',
     line: 'An Arduino library that keeps a motor, an arm or a reading on target.',
     groups: ['open'],
     figure: { big: '2 releases', small: 'on the Arduino Library Manager' },
   },
   {
     slug: 'pid-light-tracking-robot',
+    poster: 'tracker',
+    at: '62% 50%',
     line: 'A two-axis robot that turns to follow a light.',
     groups: ['machines'],
     cover: { position: '50% 72%' },
   },
   {
     slug: 'drone-control-bootcamp',
+    poster: 'rig',
+    at: '46% 50%',
     line: 'Seven evenings, from a simple circuit to a drone that survives losing a propeller. Not yet taught.',
     groups: ['people', 'machines'],
     cover: {
@@ -169,6 +208,8 @@ const entries: Entry[] = [
   },
   {
     slug: 'esp32-barn-door-star-tracker',
+    poster: 'star',
+    at: '48% 50%',
     line: 'A camera mount that turns with the sky for sharp night photos. Designed, not yet built.',
     groups: ['machines'],
     cover: {
@@ -178,6 +219,8 @@ const entries: Entry[] = [
   },
   {
     slug: 'ice-engine-simulator',
+    poster: 'engine',
+    at: '44% 50%',
     line: 'A MATLAB model of a four-cylinder engine, from its pistons to the car’s gears.',
     groups: ['machines'],
     cover: {
