@@ -1,10 +1,12 @@
 # ramikronbi.com
 
+[![Rami Kronbi's name and his signature in Arabic, drawn as land on a map, with the words Engineering for society](public/images/vneo/rami-kronbi-share-map.jpg)](https://ramikronbi.com)
+
 The source of [ramikronbi.com](https://ramikronbi.com), Rami Kronbi's personal site: the projects, the write-ups behind them, and his background in robotics, embedded systems and computer vision.
 
 ## What's on it
 
-- **Home:** what Rami builds, an experience timeline, and the selected projects.
+- **Home:** Rami's name in English and his signature in Arabic, drawn as land on a map; then what he builds, where he works, the community, the awards and the projects, each part opened by a printed poster (drawn by the shaders in [`docs/design-ideas/code/posters`](docs/design-ideas/code/posters)).
 - **[/projects](https://ramikronbi.com/projects):** one page per project, laid out as the steps of the build, with its media, repository and write-up.
 - **[/writing](https://ramikronbi.com/writing):** long-form write-ups, also as a full-text [RSS feed](https://ramikronbi.com/feed.xml).
 - **[/topics](https://ramikronbi.com/topics):** projects and writing grouped by field.
