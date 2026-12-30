@@ -7,10 +7,6 @@
   padding: clamp(80px, calc(14 * var(--vh, 1vh)), 140px) 0
     clamp(56px, calc(10 * var(--vh, 1vh)), 96px);
 }
-[data-vneo] .vn-bds-lede {
-  color: var(--ink2);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-}
 [data-vneo] .vn-bds-home {
   display: grid;
   gap: 14px;

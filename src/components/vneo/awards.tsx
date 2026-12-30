@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
@@ -8,7 +9,7 @@ import type { Award, awards } from '@/content/vneo/awards'
 
 import { arrive } from './arrive'
 import { copies } from './pictures'
-import { Slate } from './slate'
+import { Opening } from './poster'
 import { Eye } from './go'
 import './awards.css'
 
@@ -68,7 +69,7 @@ export function Awards({ copy: c }: { copy: typeof awards }) {
           { who: '.vn-aw-place', at: 0.3, every: 0.18, y: 12, blur: 8 },
           { who: '.vn-aw-what', at: 0.5, every: 0.18, y: 8 },
         ],
-        { mark: '.vn-aw-list', margin: '-25%' }
+        { mark: '.vn-aw-body', margin: '-25%' }
       ),
     []
   )
@@ -80,13 +81,7 @@ export function Awards({ copy: c }: { copy: typeof awards }) {
       className="vn-aw"
       aria-labelledby="awards-h"
     >
-      <Slate
-        no={c.no}
-        label={c.label}
-        title={c.title}
-        hot={c.hot}
-        id="awards-h"
-      />
+      <Opening art="medals" title={c.title} hot={c.hot} id="awards-h" />
       <div className="vn-aw-body">
         <figure className="vn-aw-fig">
           <div className="vn-aw-pic">
@@ -106,6 +101,16 @@ export function Awards({ copy: c }: { copy: typeof awards }) {
           ))}
         </ul>
       </div>
+      <figure className="vn-aw-shelf">
+        <Image
+          src={c.shelf.src}
+          alt={c.shelf.alt}
+          width={c.shelf.width}
+          height={c.shelf.height}
+          sizes="100vw"
+        />
+        <figcaption>{c.shelf.caption}</figcaption>
+      </figure>
     </section>
   )
 }

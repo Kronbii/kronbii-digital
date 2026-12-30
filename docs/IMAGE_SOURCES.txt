@@ -289,3 +289,7 @@ Added 27 December 2026
 - see-people-through-a-wall/walk.mp4, wall-tile.mp4, walk-poster.webp, wall.webp, field.webp, claim.webp, door.webp, wall-og.jpg: rendered in Blender for this site. The walk, the waves of one board (worked out every 2 cm), the lines, the points and the circle are the output of the project's own simulator and tracker; the camera, the door, the opening in the wall, the furniture's shapes and the figure are drawn for the picture, and the boards are twice their size.
 - see-people-through-a-wall/live.mp4, live-poster.webp: the project's own simulation page, recorded in a browser.
 - see-people-through-a-wall/boards.webp: drawn from the results of the project's blind test in simulated rooms.
+
+Added 30 December 2026
+- vneo/posters/*: drawn for this site by docs/design-ideas/code/posters (shaders, rendered once). beirut: after the Raouche rocks, with an invented range and skyline; night: invented; medals: after the trophies in awards/trophies-shelf.jpg; workshop: a model of the landmine rover, after landmine/arm.mp4 and rover-tile.mp4; ahla: the word is lettered with Thmanyah Serif Display (thmanyah, its licence allows websites and design work, not passing the font on).
+- vneo/rami-kronbi-share-map.jpg: the first screen as a card, drawn by docs/design-ideas/tools/share-card/card-map.js.

@@ -1,0 +1,90 @@
+/* The first screen: my two names as land on a map (first.tsx). */
+[data-vneo] .vn-first {
+  --foot: clamp(30px, 5.6vh, 60px);
+  position: relative;
+  height: calc(100 * var(--svh, 1svh));
+  min-height: 460px;
+  overflow: clip;
+  background: var(--bg);
+  isolation: isolate;
+}
+[data-vneo] .vn-first-map {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(74vw, 150vh);
+  height: auto;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+[data-vneo] .vn-first-map.is-tall {
+  display: none;
+}
+[data-vneo] :is(.vn-first-line, .vn-first-inside, .vn-first-gap) {
+  stroke-linejoin: round;
+}
+[data-vneo] .vn-first-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) var(--much), var(--bg));
+}
+[data-vneo] .vn-first-inside {
+  fill: var(--bg);
+  stroke: var(--bg);
+}
+[data-vneo] :is(.vn-first-land, .vn-first-motto) {
+  fill: var(--ink);
+}
+[data-vneo] .vn-first-map text {
+  font-family: var(--font-v7-display), sans-serif;
+  font-weight: 560;
+}
+[data-vneo] .vn-first-name {
+  /* one cut of the letters at every size */
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.05em;
+}
+[data-vneo] :is(.vn-first-motto, .vn-first-gap) {
+  letter-spacing: -0.012em;
+}
+[data-vneo] .vn-first-gap {
+  fill: var(--bg);
+  stroke: var(--bg);
+}
+[data-vneo] .vn-first-does {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--foot);
+  margin: 0;
+  color: var(--ink2);
+  font-size: clamp(1.02rem, 1.18vw, 1.3rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+[data-vneo] .vn-first-go {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--foot) - 11px);
+}
+@media (max-aspect-ratio: 9/10) {
+  [data-vneo] .vn-first {
+    --foot: clamp(20px, 3.6svh, 34px);
+  }
+  [data-vneo] .vn-first-map {
+    display: none;
+  }
+  [data-vneo] .vn-first-map.is-tall {
+    display: block;
+    top: 39%;
+    width: 78vw;
+  }
+  [data-vneo] .vn-first-does {
+    right: var(--gutter);
+    bottom: calc(var(--foot) + 58px);
+  }
+  [data-vneo] .vn-first-go {
+    right: auto;
+    left: var(--gutter);
+    bottom: var(--foot);
+  }
+}

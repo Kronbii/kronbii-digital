@@ -1,0 +1,152 @@
+/*
+ * Sunlight on the page (window.tsx), in the brand's own colours: the shade is
+ * the page's ground, the light an olive lit from the side.
+ */
+[data-vneo] .bp {
+  --sun-lit: #67683f;
+  --sun-shade: #1b1b15;
+  --sun-leaf: #94e282;
+  --sun-amber: #f3ae5f;
+}
+:root[data-theme='light'] [data-vneo] .bp {
+  --sun-lit: #f0eee1;
+  --sun-shade: #a9a98f;
+  --sun-leaf: #8fc65e;
+  --sun-amber: #e08a35;
+}
+/* over the wall and what hangs on it, under every word */
+[data-vneo] .sun-light {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+[data-vneo] .sun-wall {
+  position: relative;
+  background: var(--sun-lit);
+}
+[data-vneo] .bp-open .ps-shade {
+  display: none;
+}
+
+/* ---------- 1. a poster is its own shadow first ---------- */
+[data-vneo] .bp[data-sun~='first'] .bp-stage {
+  display: grid;
+  height: calc(178 * var(--svh, 1svh));
+  margin-top: clamp(70px, 9vw, 140px);
+}
+[data-vneo] .bp[data-sun~='first'] :is(.bp-open, .bp-over) {
+  position: sticky;
+  top: 0;
+  grid-area: 1/1;
+  align-self: start;
+  width: 100%;
+  height: calc(100 * var(--svh, 1svh));
+  margin-top: 0;
+}
+[data-vneo] .bp[data-sun~='first'] .bp-over {
+  z-index: 3;
+  pointer-events: none;
+}
+/* upright, a little lower than the screen: the drawing keeps its whole width */
+@media (max-aspect-ratio: 9/10) {
+  [data-vneo] .bp[data-sun~='first'] .bp-stage {
+    height: calc(152 * var(--svh, 1svh));
+  }
+  [data-vneo] .bp[data-sun~='first'] :is(.bp-open, .bp-over) {
+    height: calc(80 * var(--svh, 1svh));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vneo] .bp[data-sun~='first'] .bp-stage {
+    height: auto;
+  }
+}
+
+/* ---------- 2. one sun over the whole page ---------- */
+[data-vneo] .bp[data-sun~='all'] .bp-open {
+  height: min(calc(88 * var(--svh, 1svh)), 56vw);
+  margin: 0 var(--gutter);
+  border-radius: var(--corner);
+}
+[data-vneo] .bp[data-sun~='all'] .bp-part {
+  padding-top: clamp(90px, 10vw, 160px);
+}
+[data-vneo] .bp[data-sun~='all'] .bp-open h2 {
+  z-index: 3;
+  inset-inline: clamp(16px, 2.4vw, 40px);
+}
+[data-vneo] .bp[data-sun~='all'] .bp-open::after {
+  inset: 46% 0 0;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, #191914 84%, transparent)
+  );
+}
+[data-vneo] .bp[data-sun~='all'] .bp-open h2 {
+  color: #f0f0ec;
+}
+[data-vneo] .bp[data-sun~='all'] .bp-open h2 em {
+  color: #cbcf97;
+}
+
+/* ---------- 3. each job's shadow behind it ---------- */
+[data-vneo] .bp[data-sun~='inside'] :is(.bp-open, .bp-stage) {
+  margin-top: 0;
+}
+
+/* ---------- words over the light, pictures under it ---------- */
+:root:not([data-theme='light'])
+  [data-vneo]
+  .bp:is([data-sun~='all'], [data-sun~='inside']) {
+  --sun-lit: #595a36;
+}
+:root:not([data-theme='light'])
+  [data-vneo]
+  .bp:is([data-sun~='all'], [data-sun~='inside'])
+  .sun-wall {
+  --ink2: rgb(240 240 236 / 0.88);
+  --sage: #dfe3ad;
+}
+[data-vneo] .bp:is([data-sun~='all'], [data-sun~='inside']) {
+  .vn-pl-job {
+    isolation: auto;
+  }
+  :is(.vn-pl-scene, .vn-pl-trio) {
+    z-index: 1;
+  }
+  :is(
+    .vn-pl-head,
+    .vn-pl-say,
+    .vn-pl-aside,
+    .vn-pl-credit,
+    .vn-rm-text,
+    .vn-rm-rest,
+    .vn-aw-list,
+    .vn-bds,
+    .bp-cups figcaption
+  ) {
+    z-index: 3;
+  }
+  :is(.vn-rm-rest, .vn-aw-list, .vn-bds, .bp-cups figcaption) {
+    position: relative;
+  }
+  .vn-pl-logo {
+    z-index: 4;
+  }
+}
+[data-vneo] .bp[data-sun~='inside'] {
+  :is(.vn-pl-scene, .vn-pl-trio, .vn-rm-hall, .vn-aw-pic) {
+    z-index: 3;
+  }
+}
+/* a thing without a box stands before the light, with its own shadow */
+[data-vneo]
+  .bp[data-sun~='all']
+  .vn-pl-job:not([data-look='photo'])
+  .vn-pl-scene {
+  z-index: 3;
+}

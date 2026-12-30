@@ -1,0 +1,426 @@
+/*
+ * The travel posters inside the site (posters/ways.tsx). They keep the site's
+ * lettering, its gutters, its corners and its buttons; what they bring is the
+ * drawing, and a ground of its own for each part.
+ */
+[data-vneo] .ps {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-vneo] .ps-way {
+  --round-ps: 18px;
+}
+
+/* ---------- one thing moves in a poster, only while it is seen ---------- */
+.ps :is(.bob, .sw, .spin) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ps .rise {
+  transform: translateY(190px);
+  transition: transform 2.4s cubic-bezier(0.16, 0.8, 0.3, 1);
+}
+.ps .fly {
+  transform: translate(-420px, 150px) scale(0.72);
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  transition: transform 3.2s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.ps .drive {
+  transform: translateX(-300px);
+  transition: transform 2.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ps .orbit {
+  transform: translate(-520px, 210px);
+  transition: transform 5s cubic-bezier(0.3, 0.5, 0.3, 1);
+}
+.ps .lit {
+  opacity: 0;
+  transition: opacity 0.12s 0.7s;
+}
+.ps .sw {
+  transform-origin: 50% 0;
+}
+.ps .run {
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  transition: offset-distance 4.6s cubic-bezier(0.45, 0.1, 0.35, 1) 0.3s;
+}
+.ps .trail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 4.6s cubic-bezier(0.45, 0.1, 0.35, 1) 0.3s;
+}
+.ps.on :is(.rise, .fly, .drive, .orbit) {
+  transform: none;
+}
+.ps.on .lit {
+  opacity: 1;
+}
+.ps.on .run {
+  offset-distance: 100%;
+}
+.ps.on .trail {
+  stroke-dashoffset: 0;
+}
+.ps.on .bob {
+  animation: ps-bob 5s ease-in-out infinite alternate;
+}
+.ps.on .sw {
+  animation: ps-sw 3.4s ease-in-out infinite alternate;
+}
+.ps.on .sw.two {
+  animation-delay: -1.9s;
+}
+@keyframes ps-bob {
+  from {
+    transform: translateY(-5px) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(6px) rotate(0.8deg);
+  }
+}
+@keyframes ps-sw {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+
+/* ---------- the first screen, drawn ---------- */
+[data-vneo] .ps-first {
+  position: relative;
+  height: calc(100 * var(--svh, 1svh));
+  min-height: 460px;
+  overflow: clip;
+  isolation: isolate;
+}
+[data-vneo] .ps-first > .ps {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+[data-vneo] .ps-first-words {
+  position: absolute;
+  left: max(24vw, var(--gutter));
+  bottom: clamp(28px, 6vh, 64px);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  gap: 6px clamp(24px, 5vw, 90px);
+  color: #fff6dd;
+}
+[data-vneo] .ps-first h1 {
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+[data-vneo] .ps-first p {
+  grid-row: 2;
+  max-width: 17em;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.3;
+}
+[data-vneo] .ps-first .vn-go {
+  grid-row: 2;
+}
+
+/* ---------- 1: one drawing opens a part, and fades into the page like a photograph ---------- */
+[data-vneo] .ps-open {
+  height: min(74vh, 52vw);
+  min-height: 300px;
+  margin-block: clamp(60px, 9vw, 130px) clamp(-120px, -7vw, -40px);
+  -webkit-mask: linear-gradient(#0000, #000 24%, #000 62%, #0000);
+  mask: linear-gradient(#0000, #000 24%, #000 62%, #0000);
+}
+[data-vneo] .ps-last {
+  margin-bottom: 0;
+}
+
+/* ---------- 2: the drawing is the scene; the words begin on it ---------- */
+[data-vneo] .ps-slate {
+  padding-inline: var(--gutter);
+  margin-top: clamp(80px, 11vw, 170px);
+}
+[data-way='2'] .ps-band {
+  position: relative;
+  padding-bottom: clamp(70px, 10vw, 150px);
+}
+[data-way='2'] .ps-band > .ps {
+  height: min(80vh, 56vw);
+  min-height: 380px;
+  -webkit-mask: linear-gradient(#000 58%, #0000 99%);
+  mask: linear-gradient(#000 58%, #0000 99%);
+}
+[data-way='2'] .ps-words {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) auto;
+  gap: 22px clamp(24px, 4vw, 70px);
+  align-items: end;
+  margin-top: clamp(-150px, -9vw, -70px);
+  padding-inline: var(--gutter);
+}
+[data-vneo] .ps-name h3 {
+  margin-left: -0.04em;
+  font-size: clamp(3rem, 7.6vw, 7.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+[data-way='2'] .ps-name h3 {
+  font-size: clamp(3rem, 6.4vw, 7.2rem);
+  text-shadow: 0 0 60px var(--bg);
+}
+[data-vneo] .ps-name p {
+  margin-top: 0.9em;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  color: var(--ink2);
+}
+[data-vneo] .ps-name p span {
+  display: block;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+[data-vneo] .ps-line {
+  font-family: var(--font-v7-display), sans-serif;
+  font-size: clamp(1.6rem, 2.7vw, 2.7rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+[data-vneo] .ps-line em {
+  font-style: normal;
+  color: var(--sage);
+}
+[data-vneo] .ps-say {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+[data-vneo] .ps-say > p:not(.ps-line) {
+  max-width: 34em;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+[data-vneo] .ps-print {
+  width: clamp(150px, 17vw, 270px);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--round-ps);
+  background: var(--surface);
+}
+[data-vneo] .ps-figs {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+[data-vneo] .ps-figs div {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  gap: 0.6em;
+  align-items: baseline;
+}
+[data-vneo] .ps-figs dt {
+  font:
+    700 1.5rem/1.1 var(--font-v7-display),
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--sage);
+}
+
+/* ---------- 3: the posters lead, each on a band of its own ---------- */
+[data-way='3'] :is(#experience, #community) {
+  display: grid;
+  gap: var(--ps-gap, clamp(10px, 1.2vw, 20px));
+  padding-inline: var(--ps-gap, clamp(10px, 1.2vw, 20px));
+  margin-top: clamp(60px, 8vw, 120px);
+}
+[data-way='3'] #community {
+  margin-top: clamp(10px, 1.2vw, 20px);
+}
+[data-way='3'] .ps-band {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100 * var(--svh, 1svh) - 90px);
+  overflow: clip;
+  border-radius: var(--round-ps);
+  background: var(--band);
+  color: var(--on);
+}
+[data-way='3'] > .ps-band {
+  margin: clamp(70px, 9vw, 140px) clamp(10px, 1.2vw, 20px)
+    clamp(10px, 1.2vw, 20px);
+}
+[data-way='3'] .ps-band > .ps {
+  flex: 1 1 0px;
+  min-height: 46vh;
+  height: 0;
+}
+[data-way='3'] .ps-words {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30em);
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 5vw;
+  padding: clamp(18px, 2vw, 34px) clamp(20px, 2.8vw, 48px)
+    clamp(22px, 2.4vw, 40px);
+}
+[data-way='3'] .ps-words :is(p, dd, .ps-name p, .ps-say > p:not(.ps-line)) {
+  color: inherit;
+}
+[data-way='3'] .ps-line em,
+[data-way='3'] .ps-figs dt {
+  color: var(--hot);
+}
+[data-way='3'] .ps-words .vn-go {
+  color: inherit;
+}
+[data-way='3'] .ps-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  font-weight: 600;
+  font-size: 1.15em;
+}
+[data-way='3'] .ps-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.2vw, 20px);
+  padding: clamp(10px, 1.2vw, 20px) clamp(10px, 1.2vw, 20px) 0;
+}
+[data-way='3'] .ps-three a {
+  display: flex;
+  flex-direction: column;
+  height: min(96vh, 60vw);
+  min-height: 460px;
+  overflow: clip;
+  border-radius: var(--round-ps);
+  background: var(--band);
+  color: var(--on);
+  text-decoration: none;
+}
+[data-way='3'] .ps-three .ps {
+  flex: 1 1 0px;
+  min-height: 0;
+  height: 0;
+}
+[data-way='3'] .ps-three span {
+  padding: clamp(16px, 1.7vw, 28px);
+}
+[data-way='3'] .ps-three b {
+  display: block;
+  margin-bottom: 0.3em;
+  font:
+    700 clamp(1.4rem, 2.3vw, 2.4rem)/1 var(--font-v7-display),
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+[data-way='3'] .ps-three a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.1em;
+}
+
+/* ---------- tall screens: the same drawing, smaller ---------- */
+@media (max-aspect-ratio: 9/10) {
+  .ps:not(.ps-first) .ps-art {
+    transform: translate(var(--tx), var(--ty)) scale(var(--k));
+  }
+  /* a drawing that opens a part keeps its wide shape on a phone */
+  .ps-open .ps:not(.ps-first) .ps-art {
+    transform: none;
+  }
+  .ps .ps-tree {
+    transform: translate(447px, 60px) scale(0.62);
+  }
+  .ps .ps-sign {
+    transform: translate(536px, 252px) scale(0.325);
+  }
+  .ps .ps-me {
+    transform: translate(98px, 150px) scale(0.62);
+  }
+  [data-vneo] .ps-first-words {
+    left: var(--gutter);
+    grid-template-columns: auto;
+    gap: 8px;
+  }
+  [data-vneo] .ps-first .vn-go {
+    grid-row: 3;
+    justify-self: start;
+    margin-top: 10px;
+  }
+  [data-way='2'] .ps-band > .ps {
+    height: 74vh;
+  }
+  [data-way='2'] .ps-words,
+  [data-way='3'] .ps-words {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  [data-way='3'] .ps-three {
+    grid-template-columns: 1fr;
+  }
+  [data-way='3'] .ps-three a {
+    height: 118vw;
+  }
+  [data-vneo] .ps-way .ps-name h3 {
+    font-size: clamp(2.9rem, 14.5vw, 6rem);
+  }
+}
+
+/* the switch between the ways: development only, not part of the design */
+.ps-bar {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 6px 24px #0006;
+  font:
+    600 14px/1 system-ui,
+    sans-serif;
+}
+.ps-bar a {
+  padding: 12px 15px;
+  color: #111;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ps-bar a:hover {
+  background: #eee;
+}
+.ps-bar [aria-current] {
+  background: #111 !important;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ps :is(.rise, .fly, .drive, .orbit) {
+    transform: none;
+  }
+  .ps .lit {
+    opacity: 1;
+  }
+  .ps .run {
+    offset-distance: 100%;
+  }
+  .ps .trail {
+    stroke-dashoffset: 0;
+  }
+}

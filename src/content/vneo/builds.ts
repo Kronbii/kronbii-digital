@@ -243,7 +243,6 @@ export const builds = {
   label: 'Projects',
   title: 'Things I build.',
   hot: 'build',
-  lede: 'At university, and on my own time.',
   home: allBuilds.slice(0, 6),
   total: allBuilds.length,
   viewAll: 'View all projects',

@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/images/vneo/rami-kronbi-share.jpg',
+        url: '/images/vneo/rami-kronbi-share-map.jpg',
         width: 1200,
         height: 630,
-        alt: 'Rami Kronbi’s signature in Arabic, behind a cedar in the fog, and his name: robotics, vision & embedded systems engineer.',
+        alt: 'Rami Kronbi’s name and his signature in Arabic, drawn as land on a map with level lines round them: engineering for society.',
       },
     ],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ['/images/vneo/rami-kronbi-share.jpg'],
+    images: ['/images/vneo/rami-kronbi-share-map.jpg'],
   },
   icons: {
     icon: [

@@ -1,0 +1,109 @@
+/*
+ * The home page's rhythm: a poster opens a part (poster.css), then the part's
+ * photographs hang inside the page, whole and framed (Rami, 2026-12-30: "for the
+ * images [...] framed"; no edge of theirs fades).
+ */
+[data-vneo] .vn-home {
+  --corner: 14px;
+}
+[data-vneo] .vn-home :is(.vn-pl, .vn-rm, .vn-aw, .vn-bds, .vn-hello) {
+  margin-top: clamp(70px, 9vw, 140px);
+  padding-top: 0;
+}
+[data-vneo] .vn-hello .vn-poster {
+  margin-bottom: 0;
+}
+
+/* ==================== photographs, no edge faded ==================== */
+[data-vneo] .vn-home :is(.vn-pl-scene, .vn-rm-hall, .vn-aw-pic) {
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+@media (max-width: 1020px) {
+  /* stacked: the picture whole, then the words, with room between */
+  [data-vneo] .vn-home :is(.vn-rm-text, .vn-aw-list) {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 1021px) {
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-org {
+    font-size: clamp(3rem, 7.6vw, 8.6rem);
+  }
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-role {
+    max-width: 12em;
+  }
+  [data-vneo] .vn-home [data-look='photo'] :is(.vn-pl-head, .vn-pl-say) {
+    max-width: calc(40vw - var(--gutter) - 24px);
+  }
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-statement {
+    font-size: clamp(1.9rem, 3vw, 3.2rem);
+  }
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-logo {
+    display: none;
+  }
+
+  /* inside the page, with the site's own corners */
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-scene {
+    right: var(--gutter);
+    width: calc(60vw - var(--gutter));
+    overflow: hidden;
+    border-radius: var(--corner);
+  }
+  [data-vneo] .vn-home .vn-rm-hall {
+    left: var(--gutter);
+    right: auto;
+    width: calc(57vw - var(--gutter));
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--corner);
+  }
+  [data-vneo] .vn-home .vn-aw-pic {
+    right: var(--gutter);
+    width: calc(51vw - var(--gutter));
+    overflow: hidden;
+    border-radius: var(--corner);
+  }
+  [data-vneo] .vn-home .vn-rm-lead {
+    align-items: center;
+  }
+  [data-vneo] .vn-home .vn-rm-text {
+    max-width: calc(39vw - var(--gutter));
+  }
+  [data-vneo] .vn-home .vn-rm-name {
+    font-size: clamp(2.3rem, 4.2vw, 4.6rem);
+  }
+  [data-vneo] .vn-home .vn-aw-list {
+    width: calc(45vw - var(--gutter) - 2.4vw);
+    max-width: none;
+  }
+  [data-vneo] .vn-home .vn-aw-fig figcaption {
+    display: none;
+  }
+}
+/* the shelf of trophies, under the list */
+[data-vneo] .vn-aw-shelf {
+  margin: clamp(40px, 5vw, 80px) 0 0;
+  padding: 0 var(--gutter);
+}
+[data-vneo] .vn-aw-shelf img {
+  display: block;
+  width: 100%;
+  height: min(78vh, 46vw);
+  min-height: 260px;
+  object-fit: cover;
+  object-position: 50% 26%;
+  border-radius: 14px;
+}
+[data-vneo] .vn-aw-shelf figcaption {
+  margin-top: 12px;
+  color: var(--ink2);
+  font-size: 0.95rem;
+}
+@media (max-width: 1020px) {
+  [data-vneo] .vn-home :is(.vn-rm-hall, .vn-aw-pic),
+  [data-vneo] .vn-home [data-look='photo'] .vn-pl-scene {
+    margin-inline: 0;
+    overflow: hidden;
+    border-radius: var(--corner);
+  }
+}

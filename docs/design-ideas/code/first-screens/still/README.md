@@ -1,0 +1,3 @@
+# First screens around a signature
+
+Seventeen that were tried on the way to the one that is live (`src/components/vneo/first.tsx`), December 2026. `calm.tsx`: paper (pressed into the page, no ink), line (the pen goes on down the margin of the whole page), sheet (a workshop drawing with its true measures), both, rings, proof (a print sheet with crop marks), sun (its shadow follows the real sun in Beirut), mobile, wire, and two mixtures. `firsts.tsx` with `brand.css`: six louder ones (written by a light, a signature out of lines, metal, things laid out, film, a sentence). Asked for something "neat, elegant", Rami turned down whatever moved or stood in space, and whatever turned the signature upright.

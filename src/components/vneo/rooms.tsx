@@ -8,7 +8,7 @@ import type { rooms } from '@/content/vneo/rooms'
 
 import { arrive } from './arrive'
 import { copies } from './pictures'
-import { Slate } from './slate'
+import { Opening } from './poster'
 import { Eye, Go } from './go'
 import './rooms.css'
 
@@ -60,13 +60,7 @@ export function Rooms({ copy: c }: { copy: typeof rooms }) {
       className="vn-rm"
       aria-labelledby="community-h"
     >
-      <Slate
-        no={c.no}
-        label={c.label}
-        title={c.title}
-        hot={c.hot}
-        id="community-h"
-      />
+      <Opening art="night" title={c.title} hot={c.hot} id="community-h" />
 
       <article className="vn-rm-lead">
         <div className="vn-rm-hall">

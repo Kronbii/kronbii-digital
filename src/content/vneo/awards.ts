@@ -70,6 +70,14 @@ export const awards = {
       href: 'https://rhu.edu.lb/media-room/news/rhu-achieves-a-glorious-win-in-the-2023-asme-efx-competition',
     },
   ] satisfies Award[] as Award[],
+  /** the shelf under them */
+  shelf: {
+    src: '/images/authority/awards/trophies-shelf.jpg',
+    alt: 'A shelf of six trophies in the university’s robotics lab.',
+    width: 1396,
+    height: 1047,
+    caption: 'From the competitions I won at university.',
+  },
   all: {
     label: 'Everything on the About page',
     href: `${VN}/about#about-awards`,
