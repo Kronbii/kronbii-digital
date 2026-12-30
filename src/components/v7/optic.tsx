@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
+import { FRINGE } from '@/components/vneo/fringe'
+
 /*
  * A photograph that comes into focus out of the page's own fringe, without
  * filters: over the plain picture it is drawn twice more, once in amber and once
@@ -36,6 +38,7 @@ export function Optic({
   useEffect(() => {
     const el = root.current
     if (
+      !FRINGE ||
       !el ||
       !matchMedia('(pointer: fine)').matches ||
       matchMedia('(prefers-reduced-motion: reduce)').matches
