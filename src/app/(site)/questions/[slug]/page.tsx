@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/v2/json-ld'
 import { answerJsonLd, liveCrumbs } from '@/components/v2/schema'
+import { AnswerBody } from '@/components/vneo/answer-body'
 import { BackButton } from '@/components/vneo/back'
-import '@/components/vneo/figures.css'
 import { Eye } from '@/components/vneo/go'
 import { Inline } from '@/components/vneo/inline'
 import { notFoundMeta, pageMeta } from '@/components/vneo/meta'
@@ -85,54 +85,7 @@ export default async function Answer({ params }: Props) {
           </p>
         </header>
         <div className="vn-article-body">
-          {a.body.map((b, i) =>
-            b.kind === 'h2' ? (
-              <h2 key={i}>{b.text}</h2>
-            ) : b.kind === 'h3' ? (
-              <h3 key={i}>{b.text}</h3>
-            ) : b.kind === 'list' ? (
-              <ul key={i} className="vn-answer-list">
-                {b.items.map((t) => (
-                  <li key={t}>
-                    <Inline text={t} />
-                  </li>
-                ))}
-              </ul>
-            ) : b.kind === 'table' ? (
-              <table key={i} className="vn-answer-table">
-                <thead>
-                  <tr>
-                    {b.head.map((h) => (
-                      <th key={h} scope="col">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {b.rows.map((r) => (
-                    <tr key={r[0]}>
-                      {r.map((c, k) =>
-                        k === 0 ? (
-                          <th key={k} scope="row">
-                            <Inline text={c} />
-                          </th>
-                        ) : (
-                          <td key={k} data-k={b.head[k]}>
-                            <Inline text={c} />
-                          </td>
-                        )
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <p key={i}>
-                <Inline text={b.text} />
-              </p>
-            )
-          )}
+          <AnswerBody body={a.body} />
         </div>
         <section className="vn-article-evidence" aria-label="Links and topics">
           {a.sources.length ? (

@@ -1989,7 +1989,37 @@
 [data-vneo] .vn-answer .v7-source-n {
   grid-column: 1;
 }
+/* the one page in Arabic: its letters join, so no tightened spacing */
+[data-vneo] .vn-ar :is([dir='rtl'], [dir='rtl'] *) {
+  letter-spacing: 0;
+  font-family:
+    var(--f-display), 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma,
+    sans-serif;
+}
+[data-vneo] .vn-ar .vn-article-head h1 {
+  margin-top: 0;
+  line-height: 1.35;
+}
+[data-vneo] .vn-ar .vn-answer-lede {
+  line-height: 1.8;
+}
+[data-vneo] .vn-ar .vn-article-body {
+  line-height: 1.95;
+}
+[data-vneo] .vn-ar .vn-article-body h2 {
+  line-height: 1.5;
+}
+[data-vneo] .vn-ar .vn-answer-table {
+  line-height: 1.8;
+  text-align: right;
+}
+[data-vneo] .vn-ar .vn-answer-table :is(th, td) {
+  padding: 12px 0 12px 20px;
+}
 @media (max-width: 640px) {
+  [data-vneo] .vn-ar .vn-answer-table :is(th, td) {
+    padding: 0;
+  }
   [data-vneo] .vn-answer-table thead {
     position: absolute;
     width: 1px;

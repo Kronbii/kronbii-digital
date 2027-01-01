@@ -9,6 +9,7 @@ import {
   projectModified,
 } from '@/content/authority/dates'
 import { answers } from '@/content/authority/answers'
+import { arabic } from '@/content/authority/arabic'
 import { needs } from '@/content/authority/needs'
 import { topics } from '@/content/authority/topics'
 import { projectPlate } from '@/content/v2/record'
@@ -106,6 +107,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    {
+      url: `${base}${arabic.path}`,
+      lastModified: arabic.updated,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     {
       url: `${base}/questions`,
       lastModified: newest(answers.map((a) => a.updated)),

@@ -4,3 +4,4 @@ export { articles, articleMap, readyArticles, reviewArticles, getArticle } from 
 export { topics, topicMap, getTopic } from './topics'
 export { needs } from './needs'
 export { answers } from './answers'
+export { arabic } from './arabic'

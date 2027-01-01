@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Rami Kronbi',
   shortName: 'Rami Kronbi',
   /** Other spellings in print: Rafik Hariri University's news writes "Ramy". Structured data only. */
-  alternateNames: ['Ramy Kronbi', 'Kronbii'],
+  alternateNames: ['Ramy Kronbi', 'Kronbii', 'رامي كرنبي'],
   title:
     'Rami Kronbi — Robotics, computer vision & embedded systems engineer in Lebanon',
   description:

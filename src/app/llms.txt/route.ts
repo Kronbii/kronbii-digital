@@ -1,4 +1,5 @@
-import { readyArticles, readyProjects } from '@/content/authority'
+import { plainText } from '@/components/vneo/inline-text'
+import { arabic, readyArticles, readyProjects } from '@/content/authority'
 import { about } from '@/content/vneo/about'
 import {
   abs,
@@ -45,6 +46,7 @@ export function GET() {
     '## About',
     '',
     `- [About](${abs('/about')}): ${about.description}`,
+    `- [In Arabic](${abs(arabic.path)}): ${plainText(arabic.answer)}`,
     `- [Full text](${abs('/llms-full.txt')}): every project and write-up in one file.`,
     `- [Writing feed](${abs('/feed.xml')}): every article in full, as RSS.`,
     '',

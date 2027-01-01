@@ -10,6 +10,7 @@ import {
   type ProjectRecord,
   type TopicRecord,
   type AnswerRecord,
+  type ArabicPage,
 } from '@/content/authority'
 import {
   projectImages,
@@ -243,6 +244,24 @@ export function answerJsonLd(a: AnswerRecord) {
     mainEntityOfPage: url(path),
     inLanguage: 'en',
     isPartOf: { '@id': `${siteConfig.url}/#website` },
+    author: personRef,
+    datePublished: a.published,
+    dateModified: a.updated,
+  }
+}
+
+/** The one page in Arabic: about me, and written by me. */
+export function arabicJsonLd(a: ArabicPage) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url(a.path)}#page`,
+    name: a.title,
+    description: a.metaDescription,
+    url: url(a.path),
+    inLanguage: 'ar',
+    isPartOf: { '@id': `${siteConfig.url}/#website` },
+    about: personRef,
     author: personRef,
     datePublished: a.published,
     dateModified: a.updated,
