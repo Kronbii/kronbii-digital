@@ -1608,7 +1608,7 @@ void loop() {
       { kind: 'h2', text: 'A read that returned success early' },
       {
         kind: 'p',
-        text: 'The W25M flash wrapper split reads at die boundaries and assumed the die driver returned the whole requested length. The W25N01G die driver clamps every transfer to a NAND page and returns the clamped count. The wrapper checked only that the count was non-zero, advanced by the full length it had asked for, and reported success, so any read across a page boundary left the tail of the buffer unfilled. #15705 honours the returned count. As of 23 October 2026 three Betaflight maintainers have approved it, and it is waiting to merge.',
+        text: 'The W25M flash wrapper split reads at die boundaries and assumed the die driver returned the whole requested length. The W25N01G die driver clamps every transfer to a NAND page and returns the clamped count. The wrapper checked only that the count was non-zero, advanced by the full length it had asked for, and reported success, so any read across a page boundary left the tail of the buffer unfilled. #15705 honours the returned count. Three Betaflight maintainers approved it, and it was merged on 29 October 2026.',
       },
       { kind: 'h2', text: 'A timeout that was never refreshed' },
       {

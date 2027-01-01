@@ -10,6 +10,7 @@ import {
   hubArticles,
   hubProjects,
   hubs,
+  needs,
   topicHref,
 } from '@/content/vneo/topics'
 
@@ -18,6 +19,7 @@ const copy = {
   description:
     'Topic hubs connecting the projects and essays Rami Kronbi has published across robotics, computer vision, drones, embedded control, edge AI, and civic technology.',
   lede: 'The fields the work sits in, each with the projects and the notes behind it.',
+  needs: 'If you need something done',
 }
 
 const count = (n: number, one: string, many: string) =>
@@ -38,7 +40,7 @@ export default function Topics() {
             path: '/topics',
             name: 'Topics — Rami Kronbi',
             description: copy.description,
-            topics: hubs,
+            topics: [...hubs, ...needs],
           }),
           liveCrumbs([
             { label: 'Home', href: '/' },
@@ -72,6 +74,17 @@ export default function Topics() {
                   {count(hubProjects(t.slug).length, 'project', 'projects')} ·{' '}
                   {count(hubArticles(t.slug).length, 'note', 'notes')}
                 </small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h2 className="vn-topic-h">{copy.needs}</h2>
+        <ul className="vn-notes-list">
+          {needs.map((n) => (
+            <li key={n.slug}>
+              <Link href={topicHref(n.slug)}>
+                <b>{n.title}</b>
+                <span>{n.line}</span>
               </Link>
             </li>
           ))}

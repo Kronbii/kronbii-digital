@@ -272,7 +272,7 @@ interface CollectionInput {
   description: string
   projects?: ProjectRecord[]
   articles?: ArticleRecord[]
-  topics?: TopicRecord[]
+  topics?: Pick<TopicRecord, 'slug' | 'title' | 'definition'>[]
 }
 
 export function collectionJsonLd({

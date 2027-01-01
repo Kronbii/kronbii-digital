@@ -8,6 +8,7 @@ import {
   newest,
   projectModified,
 } from '@/content/authority/dates'
+import { needs } from '@/content/authority/needs'
 import { topics } from '@/content/authority/topics'
 import { projectPlate } from '@/content/v2/record'
 import { racePhoto } from '@/content/vneo/site'
@@ -69,7 +70,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/topics`,
-      lastModified: newest([...projectDates, ...articleDates]),
+      lastModified: newest([
+        ...projectDates,
+        ...articleDates,
+        ...needs.map((n) => n.updated),
+      ]),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
@@ -99,6 +104,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: topicDate(topic.slug),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    ...needs.map((n) => ({
+      url: `${base}/topics/${n.slug}`,
+      lastModified: n.updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
   ]
 }

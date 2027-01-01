@@ -7,7 +7,16 @@ import {
 import { articlePublished } from '@/content/authority/dates'
 import { about } from '@/content/vneo/about'
 import { hubs, topicHref } from '@/content/vneo/topics'
-import { abs, care, contact, elsewhere, intro, needs, plain } from '@/lib/llms'
+import {
+  abs,
+  care,
+  contact,
+  elsewhere,
+  intro,
+  needs,
+  needsInFull,
+  plain,
+} from '@/lib/llms'
 
 /*
  * llms-full.txt: the text of the site in one plain file, for an assistant
@@ -67,6 +76,7 @@ export function GET() {
       '',
       ...(t.intro ?? []).flatMap((p) => [plainText(p), '']),
     ]),
+    ...needsInFull,
     '## Projects',
     '',
     ...readyProjects.flatMap((p) => [

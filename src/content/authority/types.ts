@@ -153,3 +153,26 @@ export interface TopicRecord {
   questions: string[]
   reviewMentions?: string[]
 }
+
+/** A page for somebody who needs something done: what I can do, where I did it, and how to write to me. */
+export interface NeedRecord {
+  slug: string
+  title: string
+  metaTitle: string
+  metaDescription: string
+  /** The answer, in the words people search with. */
+  definition: string
+  /** One short line for the list on /topics. */
+  line: string
+  intro: string[]
+  mail: { button: string; subject: string }
+  /** What I can do, each with the page that shows it done. */
+  can: { what: string; how: string; href: string }[]
+  /** Shown as cards. */
+  projects: string[]
+  photo?: { src: string; alt: string; caption: string }
+  questions: Question[]
+  topics: string[]
+  /** The day its words last changed (YYYY-MM-DD). */
+  updated: string
+}

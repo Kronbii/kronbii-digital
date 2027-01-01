@@ -168,7 +168,7 @@ export const plain: Record<string, PlainWork> = {
   'upstream-open-source-contributions': {
     kind: 'Open source · drones',
     line: 'Bug fixes accepted into Betaflight, the open-source firmware that flies FPV drones, and into the OpenFront browser game.',
-    proof: '3 fixes merged by the maintainers',
+    proof: '4 fixes merged by the maintainers',
     part: 'Sole author of each fix',
     field: 'open',
   },
