@@ -1886,10 +1886,10 @@ export const projects: ProjectRecord[] = [
     title: 'OmniSign — Lebanese Sign Language recognition',
     metaTitle: 'OmniSign: real-time Lebanese Sign Language recognition',
     metaDescription:
-      'OmniSign recognizes Lebanese Sign Language in real time on phones and small boards. Rami Kronbi co-founded it and built its computer-vision pipeline.',
+      'OmniSign (TwoSign) recognizes Lebanese Sign Language in real time on phones and small boards. Rami Kronbi co-founded it and built its computer-vision pipeline.',
     summary:
-      'OmniSign recognizes Lebanese Sign Language from a camera in real time, the alphabet and more than 30 everyday words and expressions, and turns it into text and speech. It runs on phones and on small boards like a Raspberry Pi 5 or a Jetson. I co-founded it and built its computer-vision pipeline; we collected more than 40,000 signs across Lebanon with deaf community partners, and it won First Prize in the Public Choice category at the National FYP Demo Day 2025.',
-    role: 'Co-founder; I built the computer-vision pipeline, worked on the models, and built the embedded deployment with Layth Ayache.',
+      'OmniSign recognizes Lebanese Sign Language from a camera in real time, the alphabet and more than 30 everyday words and expressions, and turns it into text and speech. It runs on phones and on small boards like a Raspberry Pi 5 or a Jetson. I co-founded it with Layth Ayache and Tayseer Laz and built its computer-vision pipeline; we collected more than 40,000 signs across Lebanon with deaf community partners, and it won First Prize in the Public Choice category at the National FYP Demo Day 2025.',
+    role: 'Co-founder, with Layth Ayache and Tayseer Laz; I built the computer-vision pipeline, worked on the models, and built the embedded deployment with Layth.',
     form: 'artifact',
     schemaType: 'CreativeWork',
     hero: {
@@ -1943,7 +1943,7 @@ export const projects: ProjectRecord[] = [
       problem:
         'Lebanese Sign Language has its own signs and regional variations, and almost no data. General sign-language models don’t carry over, so the dataset had to be built from scratch, with the people who sign it.',
       how: 'MediaPipe extracts hand, pose, and face landmarks from each frame. Isolated signs, like the alphabet, are classified from the hand landmarks; signs that unfold over time are read from a 30-frame window by an LSTM. The models run on phones, on a Raspberry Pi 5, on Jetson boards, and on a DX Robotics board, and the result is shown as text and spoken aloud.',
-      role: 'I co-founded OmniSign and built its computer-vision pipeline: the landmark extraction, the data collection and cleaning, and the path from camera to prediction. I worked on the models with Layth Ayache, who led the AI and ML work, and we built the embedded deployment together. I tested it on an iPhone 13 Pro and a Raspberry Pi 5. The team: Layth Ayache, Tayseer Laz, Abou Baker Hussien Al Khatib, and Nour El Hariri, supervised by Dr. Oussama Mustapha at RHU.',
+      role: 'I co-founded OmniSign, which we also call TwoSign, with Layth Ayache and Tayseer Laz, and built its computer-vision pipeline: the landmark extraction, the data collection and cleaning, and the path from camera to prediction. I worked on the models with Layth, who led the AI and ML work, and we built the embedded deployment together. I tested it on an iPhone 13 Pro and a Raspberry Pi 5. Abou Baker Hussien Al Khatib and Nour El Hariri were on the team while it was a final-year project at RHU, supervised by Dr. Oussama Mustapha.',
     },
     stages: [
       {
@@ -2006,6 +2006,8 @@ export const projects: ProjectRecord[] = [
     articleSlug: 'building-real-time-lebanese-sign-language-translation',
     topics: ['computer-vision', 'edge-ai', 'embedded-systems', 'applied-ai'],
     keywords: [
+      'OmniSign',
+      'TwoSign',
       'Lebanese Sign Language',
       'sign language recognition',
       'MediaPipe',

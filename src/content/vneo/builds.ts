@@ -111,7 +111,7 @@ const entries: Entry[] = [
     slug: 'omnisign-lebanese-sign-language',
     poster: 'hand',
     at: '56% 50%',
-    line: 'Turns Lebanese Sign Language into text from a camera, in real time.',
+    line: 'Turns Lebanese Sign Language into text from a camera, in real time. I co-founded it.',
     groups: ['vision', 'people'],
     cover: {},
   },

@@ -37,7 +37,7 @@ export const awards = {
     {
       place: '1st',
       what: 'Public Choice, National FYP Demo Day',
-      forWhat: 'OmniSign',
+      forWhat: 'OmniSign, which I co-founded',
       year: '2025',
       href: workHref('omnisign-lebanese-sign-language', VN),
     },
