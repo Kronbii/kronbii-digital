@@ -1,0 +1,127 @@
+/* One hand that signs the letter you press (alphabet.tsx): a print as wide as the page, always dark. */
+[data-vneo] .vn-ab {
+  --ink: #f0f0ec;
+  --ink2: rgb(240 240 236 / 0.78);
+  position: relative;
+  margin-top: clamp(64px, 8vw, 130px);
+  overflow: hidden;
+  color: var(--ink);
+  background: #2d3224;
+}
+[data-vneo] .vn-ab-print {
+  position: relative;
+  height: 92vw;
+  max-height: 760px;
+  background: #2d3224 url('/images/vneo/signs/lamp.webp') 92% 50% / cover;
+}
+[data-vneo] .vn-ab-print canvas {
+  position: absolute;
+  right: -18vw;
+  bottom: 0;
+  width: auto;
+  height: 96%;
+}
+[data-vneo] .vn-ab-big {
+  position: absolute;
+  inset: 0 60% 10% 3%;
+  color: #cbcf97;
+  font-size: min(20vw, 9.5rem);
+}
+[data-vneo] .vn-ab-big span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateX(14%);
+  transition:
+    opacity 0.16s,
+    transform 0s 0.2s;
+}
+[data-vneo] .vn-ab-big span.is-word {
+  font-size: 0.55em;
+}
+[data-vneo] .vn-ab-big span[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-vneo] .vn-ab-text {
+  position: relative;
+  z-index: 1;
+  padding: 34px var(--gutter) 4px;
+}
+[data-vneo] .vn-ab-text h2 {
+  font-size: clamp(2.1rem, 4.2vw, 4.4rem);
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+[data-vneo] .vn-ab-text p {
+  max-width: 44ch;
+  margin-top: 16px;
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+[data-vneo] .vn-ab-keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 420px;
+  margin: 14px auto 28px;
+  padding: 0 12px;
+}
+[data-vneo] .vn-ab-keys button {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 1.7rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+[data-vneo] .vn-ab-keys button:hover,
+[data-vneo] .vn-ab-keys button[aria-pressed='true'] {
+  color: #e0a04a;
+}
+@media (min-width: 860px) {
+  [data-vneo] .vn-ab {
+    display: grid;
+    grid-template-rows: 1fr auto auto 1fr;
+    height: min(calc(100 * var(--svh, 1svh)), 56vw);
+    min-height: 600px;
+  }
+  [data-vneo] .vn-ab-print {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    max-height: none;
+    background-position: 50% 50%;
+  }
+  [data-vneo] .vn-ab-print canvas {
+    right: -7vw;
+    height: 97%;
+  }
+  [data-vneo] .vn-ab-big {
+    inset: 0 39% 0 43%;
+    font-size: clamp(7.5rem, 13vw, 16rem);
+  }
+  [data-vneo] .vn-ab-text {
+    grid-row: 2;
+    width: 42%;
+    padding-block: 0;
+  }
+  [data-vneo] .vn-ab-keys {
+    position: relative;
+    z-index: 1;
+    grid-row: 3;
+    justify-self: start;
+    width: min(420px, 36vw);
+    margin: 22px 0 0 calc(var(--gutter) - 10px);
+    padding: 0;
+  }
+}

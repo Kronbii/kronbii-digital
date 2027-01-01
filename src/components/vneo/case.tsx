@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -66,6 +67,11 @@ const T = {
   next: 'Next project',
   replay: 'Play again',
 }
+
+/** Only OmniSign's page carries the hand and its letters. */
+const Alphabet = dynamic(() =>
+  import('./signs/alphabet').then((m) => m.Alphabet)
+)
 
 /** Imagen's photographs belong to its client; that page shows none. */
 const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
@@ -315,6 +321,8 @@ export function Case({ slug }: { slug: string }) {
           </dl>
           {first ? <InlineFigure m={first} /> : null}
         </section>
+
+        {slug === 'omnisign-lebanese-sign-language' ? <Alphabet /> : null}
 
         <section className="v7-case-sec" aria-labelledby="steps-h">
           <h2 id="steps-h" className="v7-case-h" data-lens="">
