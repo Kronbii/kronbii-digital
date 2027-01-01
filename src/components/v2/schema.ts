@@ -9,6 +9,7 @@ import {
   type ArticleRecord,
   type ProjectRecord,
   type TopicRecord,
+  type AnswerRecord,
 } from '@/content/authority'
 import {
   projectImages,
@@ -227,6 +228,25 @@ export function articleJsonLd(article: ArticleRecord) {
     }
   }
   return schema
+}
+
+/** A question with a page of its own (content/authority/answers.ts), as the short article it is. */
+export function answerJsonLd(a: AnswerRecord) {
+  const path = `/questions/${a.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url(path)}#article`,
+    headline: a.question,
+    description: a.metaDescription,
+    url: url(path),
+    mainEntityOfPage: url(path),
+    inLanguage: 'en',
+    isPartOf: { '@id': `${siteConfig.url}/#website` },
+    author: personRef,
+    datePublished: a.published,
+    dateModified: a.updated,
+  }
 }
 
 /** Events a write-up records, as their own nodes: the talk I gave at DevFest. */

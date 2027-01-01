@@ -1935,6 +1935,85 @@
   font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
+/* a question on a page of its own: its answer first, then a small table */
+[data-vneo] .vn-answer-lede {
+  margin-top: 22px;
+  font-size: clamp(1.2rem, 1.9vw, 1.4rem);
+  line-height: 1.5;
+}
+[data-vneo] .vn-answer-by {
+  margin-top: 18px;
+  color: var(--ink3);
+  font-size: 0.95rem;
+}
+[data-vneo] .vn-answer-by a {
+  color: var(--ink2);
+}
+[data-vneo] .vn-answer-list {
+  max-width: 68ch;
+  margin: 0 0 1.2em;
+  color: rgba(var(--ink-rgb), 0.88);
+}
+[data-vneo] .vn-answer-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+}
+[data-vneo] .vn-answer-table {
+  width: 100%;
+  margin: 0 0 1.6em;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+[data-vneo] .vn-answer-table :is(th, td) {
+  padding: 12px 20px 12px 0;
+  border-top: 1px solid var(--hair);
+  vertical-align: top;
+  font-weight: 400;
+}
+[data-vneo] .vn-answer-table thead th {
+  border-top: 0;
+  color: var(--ink3);
+  font-size: 0.95rem;
+}
+[data-vneo] .vn-answer-table tbody th {
+  font-weight: 600;
+}
+[data-vneo] .vn-answer-table td {
+  color: var(--ink2);
+}
+[data-vneo] .vn-answer .v7-sources a {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-vneo] .vn-answer .v7-source-n {
+  grid-column: 1;
+}
+@media (max-width: 640px) {
+  [data-vneo] .vn-answer-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-vneo] .vn-answer-table :is(tbody, tr, th, td) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  [data-vneo] .vn-answer-table tr {
+    padding: 16px 0;
+    border-top: 1px solid var(--hair);
+  }
+  [data-vneo] .vn-answer-table td {
+    margin-top: 6px;
+  }
+  [data-vneo] .vn-answer-table td::before {
+    content: attr(data-k) ': ';
+    color: var(--ink3);
+  }
+}
 [data-vneo] .vn-case-note {
   margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
 }

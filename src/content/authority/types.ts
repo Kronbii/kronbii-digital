@@ -176,3 +176,32 @@ export interface NeedRecord {
   /** The day its words last changed (YYYY-MM-DD). */
   updated: string
 }
+
+/** A small table in an answer: on a phone each row stacks under its first cell. */
+export interface AnswerTable {
+  kind: 'table'
+  head: string[]
+  rows: string[][]
+}
+
+/** One question people ask, on a page of its own (/questions/…), answered in its first lines. */
+export interface AnswerRecord {
+  slug: string
+  /** The page's title, as somebody would type it. */
+  question: string
+  metaTitle: string
+  metaDescription: string
+  /** The answer itself, before anything else. */
+  answer: string
+  body: (ArticleParagraph | ArticleHeading | ArticleList | AnswerTable)[]
+  sources: AuthoritySource[]
+  topics: string[]
+  /** The day it was first public, and the day its words last changed (YYYY-MM-DD). */
+  published: string
+  updated: string
+}
+
+export interface ArticleList {
+  kind: 'list'
+  items: string[]
+}
