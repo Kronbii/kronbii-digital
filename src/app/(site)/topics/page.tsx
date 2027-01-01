@@ -22,6 +22,7 @@ const copy = {
   lede: 'The fields the work sits in, each with the projects and the notes behind it.',
   needs: 'If you need something done',
   questions: 'Questions, answered',
+  arabic: 'بالعربية',
 }
 
 const count = (n: number, one: string, many: string) =>
@@ -93,6 +94,9 @@ export default function Topics() {
         </ul>
         <p className="v7-ch-links">
           <Go href="/questions">{copy.questions}</Go>
+          <Go href="/ar">
+            <span lang="ar">{copy.arabic}</span>
+          </Go>
         </p>
       </section>
     </>

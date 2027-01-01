@@ -205,3 +205,14 @@ export interface ArticleList {
   kind: 'list'
   items: string[]
 }
+
+/** The one page in Arabic (/ar). */
+export interface ArabicPage extends Pick<
+  AnswerRecord,
+  'metaTitle' | 'metaDescription' | 'answer' | 'body' | 'published' | 'updated'
+> {
+  path: string
+  title: string
+  /** The words before the date. */
+  by: string
+}
