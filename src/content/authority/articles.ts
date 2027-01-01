@@ -1292,7 +1292,7 @@ void loop() {
       },
       {
         kind: 'p',
-        text: 'OmniSign is a team project. I co-founded it with Layth Ayache, who leads the AI and ML work, Tayseer Laz, Abou Baker Hussien Al Khatib, and Nour El Hariri, with Dr. Oussama Mustapha at RHU as our research advisor. It won First Prize in the Public Choice category at the National FYP Demo Day 2025, at LAU. It recognizes the alphabet and more than 30 everyday words and expressions today; a wider vocabulary, starting with clinical terms, is next.',
+        text: 'OmniSign, which we also call TwoSign, is a team project. I co-founded it with Layth Ayache, who leads the AI and ML work, and Tayseer Laz. Abou Baker Hussien Al Khatib and Nour El Hariri were on the team while it was a final-year project at RHU, with Dr. Oussama Mustapha as our research advisor. It won First Prize in the Public Choice category at the National FYP Demo Day 2025, at LAU. It recognizes the alphabet and more than 30 everyday words and expressions today; a wider vocabulary, starting with clinical terms, is next.',
       },
     ],
     sources: [

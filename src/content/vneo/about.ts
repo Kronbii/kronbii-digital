@@ -225,9 +225,9 @@ export const about: {
           ),
         },
         {
-          when: '2025 – 2026',
-          what: 'Co-founder, OmniSign',
-          note: 'Real-time Lebanese Sign Language recognition, on phones and small devices.',
+          when: '2025 – now',
+          what: 'Co-founder, OmniSign (TwoSign)',
+          note: 'Real-time Lebanese Sign Language recognition, on phones and small devices, with Layth Ayache and Tayseer Laz.',
           href: workHref('omnisign-lebanese-sign-language', VN),
         },
         {

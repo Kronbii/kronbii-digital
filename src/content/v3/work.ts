@@ -176,7 +176,7 @@ export const plain: Record<string, PlainWork> = {
     kind: 'AI · accessibility',
     line: 'Recognizes Lebanese Sign Language from a camera in real time, the alphabet and everyday words, and turns it into text on phones, the web, and offline devices.',
     proof: '1st prize, Public Choice · National FYP Demo Day 2025',
-    part: 'Co-founder; I built the computer-vision pipeline',
+    part: 'Co-founder, with Layth Ayache and Tayseer Laz; I built the computer-vision pipeline',
     field: 'vision',
   },
   'basira-retinal-screening': {

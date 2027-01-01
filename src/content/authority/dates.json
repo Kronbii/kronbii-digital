@@ -15,7 +15,7 @@
     "local-first-ai-support-triage": "2026-11-03",
     "ree-personal-finance-tracker": "2026-11-03",
     "juno": "2026-11-03",
-    "omnisign-lebanese-sign-language": "2026-11-03",
+    "omnisign-lebanese-sign-language": "2027-01-01",
     "posture-aware-classroom-desk": "2026-12-25",
     "runway-inspection-uav": "2026-11-03",
     "emotion-recognition-autism-support": "2026-11-03",
@@ -53,7 +53,7 @@
     "building-a-local-first-ai-support-triage-council": "2026-10-23",
     "designing-an-offline-first-personal-finance-desktop-app": "2026-10-23",
     "rebuilding-my-finance-app-around-local-first-sync": "2026-10-23",
-    "building-real-time-lebanese-sign-language-translation": "2026-10-24",
+    "building-real-time-lebanese-sign-language-translation": "2027-01-01",
     "connecting-posture-estimation-to-a-motorized-desk": "2026-10-24",
     "running-fod-detection-on-a-uav": "2026-10-24",
     "lessons-from-an-edge-emotion-recognition-prototype": "2026-10-25",
@@ -155,5 +155,5 @@
       "mentoring-two-healthcare-teams-at-injaz": "2026-10-25"
     }
   },
-  "about": "2026-12-25"
+  "about": "2027-01-01"
 }
