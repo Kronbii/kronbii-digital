@@ -46,17 +46,25 @@ export function Alphabet() {
   const root = useRef<HTMLElement>(null)
   const cv = useRef<HTMLCanvasElement>(null)
   const ask = useRef<(n: string) => void>(() => {})
+  const hint = useRef<(n: string) => void>(() => {})
+  // what was asked for, and what the hand is showing
+  const [wish, setWish] = useState('')
   const [now, setNow] = useState('')
   useEffect(() => {
     const el = root.current!
     const g = cv.current!.getContext('2d')!
     const got = new Map<string, Promise<HTMLImageElement>>()
+    const coming = new Map<string, HTMLImageElement>()
     const pic = (n: string) => {
       const p =
         got.get(n) ??
         new Promise<HTMLImageElement>((ok, no) => {
           const i = new Image()
-          i.onload = () => ok(i)
+          coming.set(n, i)
+          i.onload = () => {
+            coming.delete(n)
+            ok(i)
+          }
           i.onerror = no
           i.src = `${AT}/${n === 'rest' ? n : `l-${n}`}.webp`
         })
@@ -67,6 +75,15 @@ export function Alphabet() {
         if (k !== 'rest') got.delete(k)
       }
       return p
+    }
+    /** nobody waits for the letters that were passed over */
+    const drop = (...but: string[]) => {
+      for (const [k, i] of coming) {
+        if (k === 'rest' || but.includes(k)) continue
+        coming.delete(k)
+        got.delete(k)
+        i.src = ''
+      }
     }
     const show = async (n: string, f: number) => {
       const i = await pic(n)
@@ -79,14 +96,17 @@ export function Alphabet() {
     /** lets go of the sign it holds and makes the next one; a newer wish ends it */
     const to = async (n: string) => {
       const me = ++turn
+      setWish(n)
+      const next = pic(n)
+      next.catch(() => {})
       try {
-        await pic(n)
-        if (me !== turn) return
         if (calm) {
-          at = n
+          await next
+          if (me !== turn) return
           setNow(n)
           return await show(n, 4)
         }
+        // the hand opens at once, and waits open if the drawing is on its way
         if (at && at !== n) {
           // the letter goes with the sign that made it
           setNow('')
@@ -100,6 +120,7 @@ export function Alphabet() {
           await show('rest', 0)
           await wait(STEP)
         }
+        await next
         for (const f of [0, 1, 2, 3, 4]) {
           if (me !== turn) return
           at = n
@@ -109,7 +130,10 @@ export function Alphabet() {
         }
       } catch {
         // the drawing did not arrive; the next press asks for it again
+        if (me !== turn) return
         got.delete(n)
+        coming.delete(n)
+        setWish('')
       }
     }
     let alive = true
@@ -123,11 +147,21 @@ export function Alphabet() {
         await to(n)
         await wait(850)
       }
-      if (alive && !asked) setNow('salam')
+      if (!alive || asked) return
+      setWish('')
+      setNow('salam')
     }
+    let last = ''
     ask.current = (n) => {
       asked = true
+      last = n
+      drop(n)
       void to(n)
+    }
+    // the letter under the mouse is fetched before it is pressed
+    hint.current = (n) => {
+      if (asked) drop(last, n)
+      pic(n).catch(() => {})
     }
     const stop = whenSeen(
       el,
@@ -176,7 +210,8 @@ export function Alphabet() {
             key={l.name}
             type="button"
             aria-label={`${T.key} ${SAID[l.name!] ?? l.name}`}
-            aria-pressed={l.name === now}
+            aria-pressed={l.name === wish}
+            onPointerEnter={() => hint.current(l.name!)}
             onClick={() => ask.current(l.name!)}
           >
             <Ink g={l} />
