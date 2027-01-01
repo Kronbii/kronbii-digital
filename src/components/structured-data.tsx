@@ -137,7 +137,6 @@ export function StructuredData() {
         'Betaflight',
         'PID control',
         'NVIDIA Jetson',
-        'TensorRT',
         'PyTorch',
         'OpenCV',
         'Thermal imaging',

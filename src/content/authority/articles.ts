@@ -1290,9 +1290,15 @@ void loop() {
         kind: 'p',
         text: 'A translator only helps if it is there when the conversation happens. With Layth Ayache I built the embedded deployment, so the same models run on iOS and Android phones and offline on small boards: a Raspberry Pi 5, Jetson boards, and a DX Robotics board. I tested it on an iPhone 13 Pro and a Raspberry Pi 5, and the team tested the app in a clinic, at a café counter, and with a driver in his car.',
       },
+      { kind: 'h2', text: 'Who founded OmniSign' },
       {
         kind: 'p',
         text: 'OmniSign, which we also call TwoSign, is a team project. I co-founded it with Layth Ayache, who leads the AI and ML work, and Tayseer Laz. Abou Baker Hussien Al Khatib and Nour El Hariri were on the team while it was a final-year project at RHU, with Dr. Oussama Mustapha as our research advisor. It won First Prize in the Public Choice category at the National FYP Demo Day 2025, at LAU. It recognizes the alphabet and more than 30 everyday words and expressions today; a wider vocabulary, starting with clinical terms, is next.',
+      },
+      { kind: 'h2', text: 'Try it, or write to me' },
+      {
+        kind: 'p',
+        text: 'You can try the letters and nine words [in your browser](https://omnisign.laythayache.com/); the camera picture stays on your device. If you work with deaf people, teach, run a clinic or write about this, and OmniSign could be useful to you, write to me at [ramykronby@gmail.com](mailto:ramykronby@gmail.com?subject=OmniSign). More about the project, with the questions people ask, is on [its page](/projects/omnisign-lebanese-sign-language).',
       },
     ],
     sources: [

@@ -7,7 +7,7 @@ import {
 import { articlePublished } from '@/content/authority/dates'
 import { about } from '@/content/vneo/about'
 import { hubs, topicHref } from '@/content/vneo/topics'
-import { abs, contact, elsewhere, intro, plain } from '@/lib/llms'
+import { abs, care, contact, elsewhere, intro, needs, plain } from '@/lib/llms'
 
 /*
  * llms-full.txt: the text of the site in one plain file, for an assistant
@@ -41,6 +41,8 @@ export function GET() {
   return plain([
     ...intro,
     ...contact,
+    ...needs,
+    ...care,
     '## About',
     '',
     `Page: ${abs('/about')}`,
@@ -93,6 +95,18 @@ export function GET() {
         : []),
       ...(p.limits.length
         ? ['Limits:', ...p.limits.map((l) => `- ${l}`), '']
+        : []),
+      ...(p.questions?.length
+        ? [
+            'Questions:',
+            '',
+            ...p.questions.flatMap((x) => [
+              `#### ${x.q}`,
+              '',
+              plainText(x.a),
+              '',
+            ]),
+          ]
         : []),
       ...links(p.sources),
     ]),

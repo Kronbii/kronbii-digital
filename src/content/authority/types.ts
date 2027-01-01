@@ -77,6 +77,24 @@ export interface ProjectMeasurement {
   context?: string
 }
 
+/** A question people ask, in their words, and its answer. The answer stands on its own and may carry inline links. */
+export interface Question {
+  q: string
+  a: string
+}
+
+/** Who founded a project and who worked on it, for structured data and llms.txt. */
+export interface ProjectTeam {
+  /** The project's own name, and the others it goes by. */
+  name: string
+  alternateNames?: string[]
+  /** `me: true` is Rami. */
+  founders: { name: string; role: string; url?: string; me?: true }[]
+  members?: { name: string; role: string }[]
+  award?: string
+  sameAs?: string[]
+}
+
 export interface ProjectRecord {
   slug: string
   state: PublicationState
@@ -102,6 +120,10 @@ export interface ProjectRecord {
   articleSlug: string
   topics: string[]
   schemaType: 'SoftwareSourceCode' | 'CreativeWork'
+  team?: ProjectTeam
+  questions?: Question[]
+  /** The button that writes to Rami about this project: its words, and the line under the questions. */
+  contact?: { button: string; line: string }
   keywords: string[]
 }
 

@@ -1,8 +1,13 @@
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/v2/json-ld'
-import { liveCrumbs, projectJsonLd } from '@/components/v2/schema'
+import {
+  liveCrumbs,
+  projectJsonLd,
+  projectTeamJsonLd,
+} from '@/components/v2/schema'
 import { SceneFor } from '@/components/v7/chapter'
 import { Plate } from '@/components/v7/plate'
 import { AutoVideo } from '@/components/vneo/auto-video'
@@ -26,6 +31,7 @@ import { siteConfig } from '@/lib/site'
 
 import { BackButton } from './back'
 import { CalmShot } from './calm'
+import { Questions } from './questions'
 import { TopicLinks } from './topics'
 import { CaseShot } from './case-shot'
 import { HeroDiagram, hasDiagram } from './hero-diagram'
@@ -56,10 +62,16 @@ const T = {
   limits: 'Limits',
   keywords: 'Keywords',
   links: 'Links',
+  questions: 'Questions',
   note: 'Read the write-up',
   next: 'Next project',
   replay: 'Play again',
 }
+
+/** Only OmniSign's page carries the hand and its letters. */
+const Alphabet = dynamic(() =>
+  import('./signs/alphabet').then((m) => m.Alphabet)
+)
 
 /** Imagen's photographs belong to its client; that page shows none. */
 const PRIVATE_MEDIA = new Set(['imagen-raw-to-edit-dataset-pipeline'])
@@ -183,6 +195,7 @@ export function Case({ slug }: { slug: string }) {
   const src =
     p.sources.find((s) => s.kind === 'demo') ??
     p.sources.find((s) => s.kind === 'repository')
+  const mail = `mailto:${siteConfig.email}?subject=${encodeURIComponent(p.title.split(' — ')[0])}`
 
   return (
     <>
@@ -192,6 +205,7 @@ export function Case({ slug }: { slug: string }) {
           slug === 'brainiacs-autonomous-race-car'
             ? { ...projectJsonLd(p), image: `${siteConfig.url}${RACE_PHOTO}` }
             : projectJsonLd(p),
+          ...projectTeamJsonLd(p),
           liveCrumbs([
             { label: 'Home', href: '/' },
             { label: 'Projects', href: '/projects' },
@@ -229,13 +243,18 @@ export function Case({ slug }: { slug: string }) {
               {plain.part}
             </p>
             <p className="v7-ch-links">
-              {src ? (
+              {p.contact ? (
+                <Go href={mail} kind="main">
+                  {p.contact.button}
+                </Go>
+              ) : null}
+              {src && !p.contact ? (
                 <Go href={src.href} kind="main">
                   {src.label}
                 </Go>
               ) : null}
               {note ? (
-                <Go href={note} kind={src ? 'side' : 'main'}>
+                <Go href={note} kind={src || p.contact ? 'side' : 'main'}>
                   {T.note}
                 </Go>
               ) : null}
@@ -303,6 +322,8 @@ export function Case({ slug }: { slug: string }) {
           {first ? <InlineFigure m={first} /> : null}
         </section>
 
+        {slug === 'omnisign-lebanese-sign-language' ? <Alphabet /> : null}
+
         <section className="v7-case-sec" aria-labelledby="steps-h">
           <h2 id="steps-h" className="v7-case-h" data-lens="">
             {T.steps}
@@ -339,6 +360,19 @@ export function Case({ slug }: { slug: string }) {
                 </div>
               ))}
             </dl>
+          </section>
+        ) : null}
+
+        {p.questions?.length ? (
+          <section
+            id="questions"
+            className="v7-case-sec"
+            aria-labelledby="questions-h"
+          >
+            <h2 id="questions-h" className="v7-case-h" data-lens="">
+              {T.questions}
+            </h2>
+            <Questions items={p.questions} after={p.contact?.line} />
           </section>
         ) : null}
 

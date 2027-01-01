@@ -132,7 +132,66 @@ export function projectJsonLd(project: ProjectRecord) {
   }
   const plate = projectPlate(project)
   if (plate) schema.image = url(plate.src)
+  const team = project.team
+  if (team) {
+    schema.creator = team.founders.map(founderNode)
+    if (team.members) schema.contributor = team.members.map(memberNode)
+    if (team.alternateNames) schema.alternateName = team.alternateNames
+    if (team.award) schema.award = team.award
+    schema.about = [{ '@id': teamId(project) }, ...about(project.topics)]
+  }
   return schema
+}
+
+type Founder = NonNullable<ProjectRecord['team']>['founders'][number]
+const teamId = (project: ProjectRecord) =>
+  `${url(`/projects/${project.slug}`)}#team`
+const founderNode = (f: Founder) =>
+  f.me
+    ? { ...personRef, '@type': 'Person', name: f.name, url: siteConfig.url }
+    : { '@type': 'Person', name: f.name, ...(f.url ? { url: f.url } : {}) }
+const memberNode = (m: { name: string }) => ({
+  '@type': 'Person',
+  name: m.name,
+})
+
+/** The team behind a project as its own node: who founded it and where to write. None for a project without one. */
+export function projectTeamJsonLd(project: ProjectRecord) {
+  const team = project.team
+  if (!team) return []
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Project',
+      '@id': teamId(project),
+      name: team.name,
+      ...(team.alternateNames ? { alternateName: team.alternateNames } : {}),
+      description: project.metaDescription,
+      url: url(`/projects/${project.slug}`),
+      founder: team.founders.map(founderNode),
+      member: [
+        ...team.founders.map((f) => ({
+          '@type': 'OrganizationRole',
+          roleName: f.role,
+          member: founderNode(f),
+        })),
+        ...(team.members ?? []).map((m) => ({
+          '@type': 'OrganizationRole',
+          roleName: m.role,
+          member: memberNode(m),
+        })),
+      ],
+      ...(team.award ? { award: team.award } : {}),
+      ...(team.sameAs ? { sameAs: team.sameAs } : {}),
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: `${team.name} enquiries`,
+        name: siteConfig.name,
+        email: siteConfig.email,
+        url: url(`/projects/${project.slug}#questions`),
+      },
+    },
+  ]
 }
 
 export function articleJsonLd(article: ArticleRecord) {
