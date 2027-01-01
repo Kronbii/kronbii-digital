@@ -17,7 +17,7 @@ const SRC = '/audio/stay-loop.m4a'
 // loop is on its way, and the loop takes over from it mid-phrase without a seam.
 const OPENING = '/audio/stay-opening.m4a'
 const KEY = 'vn-sound'
-// Very low, just there in the background (Rami, 2027-01-01): about -35 LUFS where the music plays full.
+// Very low, just there in the background (Rami, 2027-01-01): about -37 LUFS.
 const VOLUME = 0.16
 const FADE_IN = 1.5
 const FADE_OUT = 0.8
