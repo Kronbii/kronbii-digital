@@ -1,6 +1,17 @@
 import { readyArticles, readyProjects } from '@/content/authority'
 import { about } from '@/content/vneo/about'
-import { abs, contact, elsewhere, fields, intro, plain } from '@/lib/llms'
+import {
+  abs,
+  care,
+  contact,
+  credits,
+  elsewhere,
+  fields,
+  intro,
+  needs,
+  plain,
+  questions,
+} from '@/lib/llms'
 
 /*
  * llms.txt (https://llmstxt.org/): a short plain-text map of the site for AI
@@ -14,6 +25,9 @@ export function GET() {
   return plain([
     ...intro,
     ...contact,
+    ...needs,
+    ...questions,
+    ...care,
     ...fields,
     '## Projects',
     '',
@@ -21,6 +35,7 @@ export function GET() {
       (p) => `- [${p.title}](${abs(`/projects/${p.slug}`)}): ${p.summary}`
     ),
     '',
+    ...credits,
     '## Writing',
     '',
     ...readyArticles.map(

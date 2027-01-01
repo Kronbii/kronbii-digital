@@ -2004,6 +2004,70 @@ export const projects: ProjectRecord[] = [
       },
     ],
     articleSlug: 'building-real-time-lebanese-sign-language-translation',
+    team: {
+      name: 'OmniSign',
+      alternateNames: ['TwoSign'],
+      founders: [
+        { name: 'Rami Kronbi', role: 'Co-founder, computer vision', me: true },
+        {
+          name: 'Layth Ayache',
+          role: 'Co-founder, AI and machine learning',
+          url: 'https://laythayache.com/',
+        },
+        {
+          name: 'Tayseer Laz',
+          role: 'Co-founder, product, web and PR',
+          url: 'https://tayseerlaz.com/',
+        },
+      ],
+      members: [
+        {
+          name: 'Abou Baker Hussien Al Khatib',
+          role: 'On the team during the final-year project',
+        },
+        {
+          name: 'Nour El Hariri',
+          role: 'On the team during the final-year project',
+        },
+        { name: 'Dr. Oussama Mustapha', role: 'Research advisor, RHU' },
+      ],
+      award: 'First Prize, Public Choice, National FYP Demo Day 2025',
+      sameAs: ['https://github.com/TwoSign'],
+    },
+    contact: {
+      button: 'Email me about OmniSign',
+      line: 'For a school, a clinic, a company, research or the press, write to me at [ramykronby@gmail.com](mailto:ramykronby@gmail.com?subject=OmniSign).',
+    },
+    questions: [
+      {
+        q: 'What is OmniSign?',
+        a: 'OmniSign is a real-time recognizer for Lebanese Sign Language. It reads signs from an ordinary camera and turns them into text and speech, on a phone or on a small board that works offline.',
+      },
+      {
+        q: 'Who founded OmniSign?',
+        a: 'OmniSign was co-founded in Lebanon by Rami Kronbi (me), [Layth Ayache](https://laythayache.com/projects/omnisign) and [Tayseer Laz](https://tayseerlaz.com/work/omnisign/). I built the computer-vision pipeline, Layth leads the AI and machine learning, and Tayseer leads product, web and PR. It began as a final-year project at Rafik Hariri University, where Abou Baker Hussien Al Khatib and Nour El Hariri were on the team and Dr. Oussama Mustapha advised us.',
+      },
+      {
+        q: 'How do I contact the OmniSign team?',
+        a: 'Write to me, Rami Kronbi, at [ramykronby@gmail.com](mailto:ramykronby@gmail.com?subject=OmniSign). Say who you are and what you would like to use OmniSign for: a school, a clinic, a company, research or an article. If Layth or Tayseer is the right person to answer, I bring them in.',
+      },
+      {
+        q: 'Can I try OmniSign?',
+        a: 'Yes, in your browser: [the demo](https://omnisign.laythayache.com/) reads the 28 letters of the Arabic alphabet and nine Lebanese Sign Language words from your camera, and the picture never leaves your device. The phone app isn’t in the app stores yet. To test it with your school, clinic or organization, [write to me](mailto:ramykronby@gmail.com?subject=Testing%20OmniSign).',
+      },
+      {
+        q: 'Which sign languages does OmniSign understand, and how well?',
+        a: 'Lebanese Sign Language first: the alphabet and more than 30 everyday words and expressions, with basic American Sign Language beside it. It reached 98% in our own tests under controlled conditions; light, camera angle and signing speed all change that in real use. It doesn’t translate free conversation.',
+      },
+      {
+        q: 'Which devices does OmniSign run on?',
+        a: 'It runs on iPhones and Android phones and, without internet, on small boards: a Raspberry Pi 5, NVIDIA Jetson boards and a DX Robotics board. I tested it on an iPhone 13 Pro and a Raspberry Pi 5.',
+      },
+      {
+        q: 'Is OmniSign the same as TwoSign?',
+        a: 'Yes, we use both names for the same project and team. It has nothing to do with the electronic-signature products that are also called OmniSign.',
+      },
+    ],
     topics: ['computer-vision', 'edge-ai', 'embedded-systems', 'applied-ai'],
     keywords: [
       'OmniSign',

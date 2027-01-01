@@ -175,6 +175,65 @@
   font-weight: 600;
 }
 
+/* ---------- questions people ask, each opening on its answer ---------- */
+[data-vneo] .vn-qa {
+  margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
+  border-top: 1px solid var(--hair2);
+}
+[data-vneo] .vn-qa details {
+  border-bottom: 1px solid var(--hair2);
+}
+[data-vneo] .vn-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+[data-vneo] .vn-qa summary::-webkit-details-marker {
+  display: none;
+}
+[data-vneo] .vn-qa h3 {
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  letter-spacing: -0.01em;
+}
+[data-vneo] .vn-qa summary i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  position: relative;
+}
+[data-vneo] .vn-qa summary i::before,
+[data-vneo] .vn-qa summary i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: var(--sage);
+}
+[data-vneo] .vn-qa summary i::after {
+  transform: rotate(90deg);
+  transition: transform 0.3s var(--ease);
+}
+[data-vneo] .vn-qa details[open] summary i::after {
+  transform: rotate(0deg);
+}
+[data-vneo] .vn-qa details p {
+  padding-bottom: 20px;
+  max-width: 70ch;
+  color: var(--ink2);
+}
+[data-vneo] .vn-qa-after {
+  margin-top: 22px;
+  max-width: 70ch;
+}
+
 /* ---------- a project: the engineering, folded ---------- */
 [data-vneo] .vn-engineers {
   margin-top: clamp(20px, calc(3 * var(--vh, 1vh)), 32px);
