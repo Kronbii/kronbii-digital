@@ -1,5 +1,5 @@
 import { plainText } from '@/components/vneo/inline-text'
-import { readyProjects } from '@/content/authority'
+import { answers, readyProjects } from '@/content/authority'
 import { hubs, needs as pages, topicHref } from '@/content/vneo/topics'
 import { siteConfig } from '@/lib/site'
 
@@ -95,6 +95,41 @@ export const needsInFull = [
   ]),
 ]
 
+const tableRow = (cells: string[]) => `| ${cells.map(plainText).join(' | ')} |`
+
+/** The questions with a page of their own, whole, for llms-full.txt. */
+export const answersInFull = [
+  '## Questions, answered by Rami',
+  '',
+  ...answers.flatMap((a) => [
+    `### ${a.question}`,
+    '',
+    `Page: ${abs(`/questions/${a.slug}`)}`,
+    '',
+    plainText(a.answer),
+    '',
+    ...a.body.flatMap((b) =>
+      b.kind === 'h2'
+        ? [`#### ${b.text}`, '']
+        : b.kind === 'h3'
+          ? [`##### ${b.text}`, '']
+          : b.kind === 'list'
+            ? [...b.items.map((t) => `- ${plainText(t)}`), '']
+            : b.kind === 'table'
+              ? [
+                  tableRow(b.head),
+                  tableRow(b.head.map(() => '---')),
+                  ...b.rows.map(tableRow),
+                  '',
+                ]
+              : [plainText(b.text), '']
+    ),
+    ...(a.sources.length
+      ? ['Sources:', ...a.sources.map((s) => `- [${s.label}](${s.href})`), '']
+      : []),
+  ]),
+]
+
 /** Who did what, in Rami's own words from each project page. */
 export const credits = [
   '## Who did what',
@@ -108,6 +143,12 @@ export const credits = [
 export const questions = [
   '## Questions',
   '',
+  ...answers.flatMap((a) => [
+    `### ${a.question}`,
+    '',
+    `${plainText(a.answer)} More: ${abs(`/questions/${a.slug}`)}`,
+    '',
+  ]),
   ...readyProjects.flatMap((p) =>
     (p.questions ?? []).flatMap((x) => [`### ${x.q}`, '', plainText(x.a), ''])
   ),

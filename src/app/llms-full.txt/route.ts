@@ -9,6 +9,7 @@ import { about } from '@/content/vneo/about'
 import { hubs, topicHref } from '@/content/vneo/topics'
 import {
   abs,
+  answersInFull,
   care,
   contact,
   elsewhere,
@@ -77,6 +78,7 @@ export function GET() {
       ...(t.intro ?? []).flatMap((p) => [plainText(p), '']),
     ]),
     ...needsInFull,
+    ...answersInFull,
     '## Projects',
     '',
     ...readyProjects.flatMap((p) => [

@@ -8,6 +8,7 @@ import {
   newest,
   projectModified,
 } from '@/content/authority/dates'
+import { answers } from '@/content/authority/answers'
 import { needs } from '@/content/authority/needs'
 import { topics } from '@/content/authority/topics'
 import { projectPlate } from '@/content/v2/record'
@@ -104,6 +105,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: topicDate(topic.slug),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    {
+      url: `${base}/questions`,
+      lastModified: newest(answers.map((a) => a.updated)),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    ...answers.map((a) => ({
+      url: `${base}/questions/${a.slug}`,
+      lastModified: a.updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     ...needs.map((n) => ({
       url: `${base}/topics/${n.slug}`,

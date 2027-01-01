@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { JsonLd } from '@/components/v2/json-ld'
 import { collectionJsonLd, liveCrumbs } from '@/components/v2/schema'
 import { BackButton } from '@/components/vneo/back'
+import { Go } from '@/components/vneo/go'
 import { pageMeta } from '@/components/vneo/meta'
 import { HOME } from '@/content/vneo/site'
 import {
@@ -20,6 +21,7 @@ const copy = {
     'Topic hubs connecting the projects and essays Rami Kronbi has published across robotics, computer vision, drones, embedded control, edge AI, and civic technology.',
   lede: 'The fields the work sits in, each with the projects and the notes behind it.',
   needs: 'If you need something done',
+  questions: 'Questions, answered',
 }
 
 const count = (n: number, one: string, many: string) =>
@@ -89,6 +91,9 @@ export default function Topics() {
             </li>
           ))}
         </ul>
+        <p className="v7-ch-links">
+          <Go href="/questions">{copy.questions}</Go>
+        </p>
       </section>
     </>
   )

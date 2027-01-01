@@ -3,3 +3,4 @@ export { projects, projectMap, readyProjects, reviewProjects, getProject } from 
 export { articles, articleMap, readyArticles, reviewArticles, getArticle } from './articles'
 export { topics, topicMap, getTopic } from './topics'
 export { needs } from './needs'
+export { answers } from './answers'
