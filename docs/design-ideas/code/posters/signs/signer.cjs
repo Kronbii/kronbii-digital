@@ -1,0 +1,14 @@
+// node signer.cjs <w> <h> <aa> <out.png> [centre x, centre y, height]: the one on the stage, in one piece
+const {chromium}=require(process.env.PLAYWRIGHT);const fs=require('fs');const {joints,P}=require('./pose.cjs')
+const common=fs.readFileSync(process.env.POSTERS+'/common.glsl','utf8').split('vec3 scene(vec2 p);')[0];const BIG=1.16
+/* the left hand makes the letter lam; the right one rests before the chest, drawn in a mirror */
+const hands=[{p:{...P.lam,r:[14,-6,-14]},E:[2.02,-2.72,-.25],W:[2.42,-1.00,-1.90]},{p:{...P.open2,t:'loose',f:[[[20,26,16],-7],[[16,22,14],-1],[[22,28,16],5],[[30,34,20],11]],r:[26,-10,22]},E:[1.92,-2.80,-.35],W:[.98,-1.72,-2.30]}]
+const [w,h,aa]=process.argv.slice(2,5).map(Number),out=process.argv[5],fr=(process.argv[6]||'0,-5.6,18.6').split(',').map(Number)
+const H=hands.map(({p,E,W})=>{const j=joints(p),b=E.map((v,i)=>(v-W[i])/BIG),R=j.Rh;return{J:j.J,ax:j.ax,R,arm:[0,1,2].map(i=>R[i*3]*b[0]+R[i*3+1]*b[1]+R[i*3+2]*b[2]),E,W}})
+;(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=gl','--enable-gpu','--ignore-gpu-blocklist','--renderer-process-limit=1']});const pg=await b.newPage();pg.on('console',m=>console.log(m.text().slice(0,1500)))
+const u=await pg.evaluate(async([frag,H,w,h,aa,fr])=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});const mk=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.log('SHADER '+g.getShaderInfoLog(x));return x}
+const pr=g.createProgram();g.attachShader(pr,mk(g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pr,mk(g.FRAGMENT_SHADER,frag));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))console.log('LINK '+g.getProgramInfoLog(pr));g.useProgram(pr)
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);const U=n=>g.getUniformLocation(pr,n)
+g.viewport(0,0,w,h);g.uniform2f(U('R'),w,h);g.uniform1f(U('AA'),aa);g.uniform4f(U('view'),1,0,0,h*.8);g.uniform4f(U('Fr'),...fr,.3);g.uniform3f(U('Lk'),-.55,.68,-.55)
+H.forEach((k,i)=>{g.uniform3fv(U('J'+i+'[0]'),k.J);g.uniform3fv(U('Ar'+i),k.arm);g.uniform3fv(U('Ax'+i),k.ax);g.uniform3fv(U('E'+i),k.E);g.uniform3fv(U('W'+i),k.W);g.uniformMatrix3fv(U('R'+i),true,k.R)})
+g.enable(g.SCISSOR_TEST);for(let y=0;y<h;y+=60)for(let x=0;x<w;x+=60){g.scissor(x,y,60,60);g.drawArrays(g.TRIANGLE_STRIP,0,4);g.finish();if(x===0)await new Promise(r=>setTimeout(r))}return cv.toDataURL('image/png')},[common+fs.readFileSync(__dirname+'/signer.glsl','utf8'),H,w,h,aa,fr]);fs.writeFileSync(out,Buffer.from(u.split(',')[1],'base64'));await b.close()})()

@@ -10,12 +10,13 @@ import { arrive } from './arrive'
 import { copies } from './pictures'
 import { Opening } from './poster'
 import { Eye, Go } from './go'
+import { Crowd } from './signs/crowd'
 import './rooms.css'
 
 /*
- * In the community, people first. Four years of NASA Space Apps Beirut open
- * it: the hall behind me, edge to edge, with the scale of it said once, beside
- * the picture it belongs to. Then the talk, with its slide, next to the other
+ * In the community, people first. OmniSign opens it (signs/crowd.tsx), then four
+ * years of NASA Space Apps Beirut: the hall behind me, edge to edge, with the
+ * scale of it said once, beside the picture it belongs to. Then the talk, with its slide, next to the other
  * rooms as three plain lines, large enough to read in passing.
  */
 
@@ -61,6 +62,8 @@ export function Rooms({ copy: c }: { copy: typeof rooms }) {
       aria-labelledby="community-h"
     >
       <Opening art="night" title={c.title} hot={c.hot} id="community-h" />
+
+      <Crowd />
 
       <article className="vn-rm-lead">
         <div className="vn-rm-hall">
