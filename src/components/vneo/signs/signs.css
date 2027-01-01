@@ -1,0 +1,124 @@
+/* OmniSign in the community: the poster with the people, then the words and the app in use. */
+[data-vneo] .vn-sg {
+  position: relative;
+  margin: clamp(40px, 5vw, 88px) 0 clamp(72px, 7vw, 120px);
+}
+[data-vneo] .vn-sg h3 {
+  margin-left: -0.04em;
+  font-size: clamp(3rem, 7.4vw, 8.2rem);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+[data-vneo] .vn-sg-line {
+  max-width: 24ch;
+  font-size: clamp(1.35rem, 2.1vw, 2.1rem);
+  font-weight: 560;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+[data-vneo] .vn-sg-who {
+  max-width: 52ch;
+  margin-top: 14px;
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+[data-vneo] .vn-sg-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 2.2vw, 34px);
+}
+[data-vneo] .vn-sg-poster {
+  position: relative;
+  height: min(calc(100 * var(--svh, 1svh)), 60vw);
+  min-height: 440px;
+  overflow: hidden;
+  background: #1a1c14 url('/images/vneo/signs/stage.webp') 50% 0 / cover;
+}
+/* one person: seven drawings side by side, --f says which */
+[data-vneo] .vn-sg-one {
+  --f: 4;
+  --u: calc(min(calc(100 * var(--svh, 1svh)), 60vw) * 0.0715 * var(--k));
+  position: absolute;
+  bottom: calc(var(--u) * -0.35 - var(--low) * 1%);
+  /* the spine is not in the middle of the picture: the arm needs the room */
+  left: calc(var(--x) * 1%);
+  width: calc(var(--u) * 8.636);
+  aspect-ratio: 560 / 747;
+  margin-left: calc(var(--u) * (-4.318 - 0.9 * var(--flip)));
+  background-size: 700% 100%;
+  background-position: calc(var(--f) * 100% / 6) 0;
+  transform: scaleX(var(--flip));
+}
+[data-vneo] [data-near] .vn-sg-one {
+  background-image: var(--pic);
+}
+@media (min-width: 860px) and (min-resolution: 1.25dppx), (min-width: 1700px) {
+  [data-vneo] [data-near] .vn-sg-one {
+    background-image: var(--pic2);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  [data-vneo] .vn-sg-one {
+    --u: calc(7.9vw * var(--k));
+    left: calc(var(--px) * 1%);
+  }
+  [data-vneo] .vn-sg-one[data-wide] {
+    display: none;
+  }
+  [data-vneo] .vn-sg-poster {
+    height: 104vw;
+    background-position: 54% 0;
+    background-size: auto 92%;
+  }
+}
+/* on the dark page the hall comes out of the dark, as the other posters go into it */
+:root:not([data-theme='light']) [data-vneo] .vn-sg-poster::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 76%;
+  background: linear-gradient(var(--bg), transparent);
+}
+[data-vneo] .vn-sg-poster::after {
+  content: '';
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgb(20 21 15 / 0.72) 55%,
+    var(--bg) 99%
+  );
+  pointer-events: none;
+}
+:root[data-theme='light'] [data-vneo] .vn-sg-poster::after {
+  background: linear-gradient(transparent, rgb(20 21 15 / 0.82));
+}
+[data-vneo] .vn-sg-poster h3 {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--gutter) clamp(6px, 1.2vw, 20px);
+  color: #f0f0ec;
+  font-size: clamp(3.2rem, 10vw, 11rem);
+  pointer-events: none;
+}
+[data-vneo] .vn-sg-under img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(20px * var(--round));
+}
+[data-vneo] .vn-sg-under {
+  display: grid;
+  gap: 32px;
+  padding: clamp(24px, 2.6vw, 44px) var(--gutter) 0;
+}
+@media (min-width: 860px) {
+  [data-vneo] .vn-sg-under {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 110px);
+  }
+}
