@@ -53,6 +53,11 @@
   background-size: 700% 100%;
   background-position: calc(var(--f) * 100% / 6) 0;
   transform: scaleX(var(--flip));
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+[data-vneo] .vn-sg-one[data-there] {
+  opacity: 1;
 }
 [data-vneo] [data-near] .vn-sg-one {
   background-image: var(--pic);

@@ -40,16 +40,41 @@ const PEOPLE: Person[] = [
   { who: 3, x: 71.5, px: 75, k: 1.02, low: 2, flip: true, at: 4 },
 ]
 
+/** Resolves once the whole picture of somebody is here; on a phone two of them stay away. */
+async function whole(p: HTMLElement) {
+  const { display, backgroundImage } = getComputedStyle(p)
+  const src = /url\("?([^")]+)/.exec(backgroundImage)?.[1]
+  if (display === 'none' || !src) return
+  const img = new Image()
+  img.src = src
+  await img.decode().catch(() => {})
+}
+
 export function Crowd() {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = box.current!
-    // the drawings are fetched shortly before they are needed
-    const fetch = whenSeen(el, () => (el.dataset.near = ''), '120%')
     const all = Array.from(el.querySelectorAll<HTMLElement>('.vn-sg-one'))
+    const calm = still()
+    let seen = false
+    let gone = false
+    // the drawings are fetched before they are needed, and nobody is shown in
+    // halves: on a slow connection they come in one by one
+    const fetch = whenSeen(
+      el,
+      () => {
+        el.dataset.near = ''
+        all.forEach(async (p, i) => {
+          await whole(p)
+          if (gone) return
+          p.dataset.there = ''
+          if (seen && !calm) raise(i, 5)
+        })
+      },
+      '200%'
+    )
     const set = (p: HTMLElement, f: number) =>
       p.style.setProperty('--f', `${f}`)
-    if (still()) return fetch
     const busy = new Map<HTMLElement, number>()
     const play = (p: HTMLElement, frames: number[], wait = 0) => {
       if (busy.has(p)) return
@@ -63,17 +88,20 @@ export function Crowd() {
       }, FRAME)
       busy.set(p, id)
     }
-    all.forEach((p) => set(p, 0))
+    const raise = (i: number, wait: number) =>
+      play(all[i], [...RAISE, 4, 4, ...CLAP], wait)
+    if (!calm) all.forEach((p) => set(p, 0))
     const stop = whenSeen(
       el,
-      () =>
-        all.forEach((p, i) => play(p, [...RAISE, 4, 4, ...CLAP], PEOPLE[i].at)),
+      () => {
+        seen = true
+        if (calm) return
+        all.forEach((p, i) => 'there' in p.dataset && raise(i, PEOPLE[i].at))
+      },
       '-42%'
     )
     // whoever is pointed at, or touched, claps again
     const near = (e: PointerEvent) => {
-      if (getComputedStyle(all[0]).getPropertyValue('--f').trim() === '0')
-        return
       let best: HTMLElement | null = null
       let d = Infinity
       for (const p of all) {
@@ -85,11 +113,16 @@ export function Crowd() {
           best = p
         }
       }
-      if (best && d < best.offsetWidth * 0.3) play(best, CLAP)
+      // an arm that is still down goes up first, by itself
+      if (!best || best.style.getPropertyValue('--f') === '0') return
+      if (d < best.offsetWidth * 0.3) play(best, CLAP)
     }
-    el.addEventListener('pointermove', near)
-    el.addEventListener('pointerdown', near)
+    if (!calm) {
+      el.addEventListener('pointermove', near)
+      el.addEventListener('pointerdown', near)
+    }
     return () => {
+      gone = true
       fetch()
       stop()
       busy.forEach((id) => clearInterval(id))
