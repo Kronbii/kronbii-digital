@@ -58,21 +58,23 @@ export function Crowd() {
     const calm = still()
     let seen = false
     let gone = false
-    // the drawings are fetched before they are needed, and nobody is shown in
-    // halves: on a slow connection they come in one by one
-    const fetch = whenSeen(
-      el,
-      () => {
-        el.dataset.near = ''
-        all.forEach(async (p, i) => {
-          await whole(p)
-          if (gone) return
-          p.dataset.there = ''
-          if (seen && !calm) raise(i, 5)
-        })
-      },
-      '200%'
-    )
+    // nobody is shown in halves: on a slow connection they come in one by one
+    const fetch = () => {
+      if (gone || 'near' in el.dataset) return
+      el.dataset.near = ''
+      all.forEach(async (p, i) => {
+        await whole(p)
+        if (gone) return
+        p.dataset.there = ''
+        if (seen && !calm) raise(i, 5)
+      })
+    }
+    // the drawings are fetched while somebody is still on the first screen, so
+    // that nobody who jumps here finds an empty hall, or else on the way
+    const ahead = whenSeen(el, fetch, '200%')
+    const quiet = () => window.setTimeout(fetch, 1200)
+    if (document.readyState === 'complete') quiet()
+    else window.addEventListener('load', quiet, { once: true })
     const set = (p: HTMLElement, f: number) =>
       p.style.setProperty('--f', `${f}`)
     const busy = new Map<HTMLElement, number>()
@@ -123,7 +125,8 @@ export function Crowd() {
     }
     return () => {
       gone = true
-      fetch()
+      ahead()
+      window.removeEventListener('load', quiet)
       stop()
       busy.forEach((id) => clearInterval(id))
       el.removeEventListener('pointermove', near)
