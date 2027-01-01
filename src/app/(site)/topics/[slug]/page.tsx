@@ -10,11 +10,18 @@ import { CalmShot } from '@/components/vneo/calm'
 import '@/components/vneo/figures.css'
 import { Inline } from '@/components/vneo/inline'
 import { pageMeta, notFoundMeta } from '@/components/vneo/meta'
+import { NeedPage } from '@/components/vneo/need'
 import { RobotsShot } from '@/components/vneo/robots'
 import { TopicLinks } from '@/components/vneo/topics'
 import { allBuilds } from '@/content/vneo/builds'
 import { HOME, vneo, writingHref } from '@/content/vneo/site'
-import { hubArticles, hubProjects, hubs } from '@/content/vneo/topics'
+import {
+  hubArticles,
+  hubProjects,
+  hubs,
+  need,
+  needs,
+} from '@/content/vneo/topics'
 
 /** The robot pack, which closed the home page before the quad, opens this hub. */
 const PACK_HUB = 'robotics-perception'
@@ -27,12 +34,12 @@ const hub = (slug: string) => hubs.find((t) => t.slug === slug)
 
 export const dynamicParams = false
 export function generateStaticParams() {
-  return hubs.map((t) => ({ slug: t.slug }))
+  return [...hubs, ...needs].map((t) => ({ slug: t.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const t = hub(slug)
+  const t = hub(slug) ?? need(slug)
   if (!t) return notFoundMeta
   return pageMeta({
     path: `/topics/${t.slug}`,
@@ -44,6 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** A topic hub: what the field is, and the work and writing behind it. */
 export default async function Topic({ params }: Props) {
   const { slug } = await params
+  const n = need(slug)
+  if (n) return <NeedPage need={n} />
   const t = hub(slug)
   if (!t) notFound()
   const projects = hubProjects(t.slug)

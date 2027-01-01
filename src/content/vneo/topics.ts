@@ -4,7 +4,12 @@
  * set), and links only to pages the site has.
  */
 
-import { readyArticles, readyProjects, topics } from '@/content/authority'
+import {
+  needs,
+  readyArticles,
+  readyProjects,
+  topics,
+} from '@/content/authority'
 import { workBySlug } from '@/content/v3/work'
 
 export const hubProjects = (slug: string) =>
@@ -15,3 +20,7 @@ export const hubs = topics.filter(
   (t) => hubProjects(t.slug).length + hubArticles(t.slug).length >= 2
 )
 export const topicHref = (slug: string) => `/topics/${slug}`
+
+/** The pages for somebody who needs something done stand beside the hubs, at the same addresses. */
+export const need = (slug: string) => needs.find((n) => n.slug === slug)
+export { needs }

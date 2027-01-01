@@ -1,6 +1,6 @@
 import { plainText } from '@/components/vneo/inline-text'
 import { readyProjects } from '@/content/authority'
-import { hubs, topicHref } from '@/content/vneo/topics'
+import { hubs, needs as pages, topicHref } from '@/content/vneo/topics'
 import { siteConfig } from '@/lib/site'
 
 /*
@@ -54,67 +54,6 @@ export const fields = [
   '',
 ]
 
-/** What someone may need, in their own words, and the work that shows Rami has done it. */
-const NEEDS: { need: string; what: string; proof: string[]; topic: string }[] =
-  [
-    {
-      need: 'Someone to build a robot or a hardware prototype in Lebanon',
-      what: 'mechatronics from sensors and motors to the software that drives them',
-      proof: [
-        'landmine-detection-extraction-robot',
-        'brainiacs-autonomous-race-car',
-        'posture-aware-classroom-desk',
-      ],
-      topic: 'robotics-perception',
-    },
-    {
-      need: 'A computer-vision engineer: a camera that has to detect, measure or count',
-      what: 'detection, tracking, measurement with its uncertainty, image enhancement',
-      proof: [
-        'road-speed-audit',
-        'fine-crack-tracing-toolkit',
-        'aerial-super-resolution',
-      ],
-      topic: 'computer-vision',
-    },
-    {
-      need: 'A machine-learning engineer for an AI product',
-      what: 'from collecting the data to a model that runs where people use it',
-      proof: [
-        'omnisign-lebanese-sign-language',
-        'bsheel-quest-app',
-        'thermal-super-resolution',
-      ],
-      topic: 'applied-ai',
-    },
-    {
-      need: 'An embedded systems engineer: Arduino, ESP32, Raspberry Pi or NVIDIA Jetson',
-      what: 'firmware, sensors, control loops and AI on small boards',
-      proof: [
-        'easypid-arduino-library',
-        'imu-bench',
-        'esp32-barn-door-star-tracker',
-      ],
-      topic: 'embedded-systems',
-    },
-    {
-      need: 'A drone engineer',
-      what: 'building and tuning multirotors, fault recovery, aerial images',
-      proof: [
-        'five-inch-carbon-fiber-fpv-drone',
-        'quadrotor-rotor-fault-recovery',
-        'aerial-super-resolution',
-      ],
-      topic: 'drones',
-    },
-    {
-      need: 'A speaker, workshop teacher or mentor in robotics and AI',
-      what: 'talks, hands-on workshops and mentoring for schools, clubs and hackathons',
-      proof: ['drone-control-bootcamp'],
-      topic: 'teaching-and-community',
-    },
-  ]
-
 const shortTitle = (title: string) => title.split(' — ')[0]
 const projectLink = (slug: string) => {
   const p = readyProjects.find((x) => x.slug === slug)
@@ -124,12 +63,36 @@ const projectLink = (slug: string) => {
 export const needs = [
   '## When to write to Rami',
   '',
-  ...NEEDS.map(
+  'In the words of each page (“I” is Rami):',
+  '',
+  ...pages.map(
     (n) =>
-      `- ${n.need}. Rami does ${n.what}. Done before: ${n.proof.flatMap(projectLink).join(', ')}. More: ${abs(topicHref(n.topic))}`
+      `- [${n.title}](${abs(topicHref(n.slug))}): ${n.definition}${
+        n.projects.length
+          ? ` Related projects: ${n.projects.flatMap(projectLink).join(', ')}.`
+          : ''
+      }`
   ),
   `- Write to ${siteConfig.email}, with what you want to build, where it has to work, and by when.`,
   '',
+]
+
+/** Those pages in full, for llms-full.txt. */
+export const needsInFull = [
+  '## What Rami can do for you',
+  '',
+  ...pages.flatMap((n) => [
+    `### ${n.title}`,
+    '',
+    `Page: ${abs(topicHref(n.slug))}`,
+    '',
+    n.definition,
+    '',
+    ...n.intro.flatMap((p) => [plainText(p), '']),
+    ...n.can.map((c) => `- ${c.what}: ${c.how} (${abs(c.href)})`),
+    '',
+    ...n.questions.flatMap((x) => [`#### ${x.q}`, '', plainText(x.a), '']),
+  ]),
 ]
 
 /** Who did what, in Rami's own words from each project page. */

@@ -2383,6 +2383,9 @@
   max-width: 1040px;
   margin: 36px 0 8px;
 }
+[data-vneo] .vn-need-shot {
+  max-width: 760px;
+}
 [data-vneo] .vn-about-shot figcaption {
   margin-top: 4px;
   color: var(--ink3);
