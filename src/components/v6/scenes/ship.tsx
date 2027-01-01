@@ -3,12 +3,13 @@
 import { B, BAR, driver, type Impact } from '../armed'
 import { Shot } from '../shot'
 
-/* 09 SHIP: five upstream pull requests: three merged, one open, one closed. */
+/* 09 SHIP: five upstream pull requests: four merged, one closed. */
 
 const IMPACTS: Impact[] = [
   { t: 0, k: 0.6, flash: 0.3, ghost: 0.5 },
   { t: B, k: 0.25 },
   { t: 2 * B, k: 0.25 },
+  { t: 2.5 * B, k: 0.25 },
 ]
 
 const LANES = [
@@ -40,7 +41,8 @@ const LANES = [
     ],
   },
   {
-    lane: 'M1180 640 C 1230 640 1200 780 1260 780 H 1560',
+    lane: 'M1180 640 C 1230 640 1200 780 1260 780 H 1510',
+    merge: 'M1510 780 C 1570 780 1540 640 1590 640',
     fork: 1180,
     commits: [
       [1300, 780],
@@ -56,7 +58,7 @@ const LANES = [
     ],
   },
 ]
-const DOTS = [600, 930, 1260]
+const DOTS = [600, 930, 1260, 1590]
 
 /** The pull requests, as the record lists them. */
 const PRS = [
@@ -92,9 +94,9 @@ const PRS = [
     no: '#15705',
     what: 'W25M flash read',
     at: [1260, 806],
-    pill: 'Open',
-    kind: 'open',
-    pillAt: [1540, 720],
+    pill: 'Merged',
+    kind: 'merged',
+    pillAt: [1550, 662],
   },
   {
     repo: 'PX4',
@@ -167,7 +169,7 @@ function build(root: HTMLElement, tl: gsap.core.Timeline) {
     { scale: 1, duration: 0.12, ease: 'back.out(3)', stagger: 0.03 },
     0.3
   )
-  // the outcomes, on eighths: three merges, one open, one closed
+  // the outcomes, on eighths: four merges, one closed
   const OUT: [number, number][] = [
     [0, B],
     [1, 1.5 * B],
@@ -196,29 +198,17 @@ function build(root: HTMLElement, tl: gsap.core.Timeline) {
       at
     )
   })
-  tl.fromTo(
-    '.s11-dot3',
-    { opacity: 1 },
-    {
-      opacity: 0.35,
-      duration: 0.12,
-      ease: 'none',
-      repeat: 4,
-      yoyo: true,
-      immediateRender: false,
-    },
-    2.5 * B + 0.2
-  )
   let shown = -1
   const c = driver((l) => {
-    const n = l >= 2 * B ? 3 : l >= 1.5 * B ? 2 : l >= B ? 1 : 0
+    const n =
+      l >= 2.5 * B ? 4 : l >= 2 * B ? 3 : l >= 1.5 * B ? 2 : l >= B ? 1 : 0
     if (n !== shown && count.firstChild) {
       count.firstChild.nodeValue = String(n)
       shown = n
     }
   })
   tl.fromTo(c, { p: 0 }, { p: BAR, duration: BAR, ease: 'none' }, 0)
-  ;[B, 1.5 * B, 2 * B].forEach((at) =>
+  ;[B, 1.5 * B, 2 * B, 2.5 * B].forEach((at) =>
     tl.fromTo(
       '.s11-count',
       { scale: 1.25 },
@@ -255,7 +245,7 @@ export function ShipShot({
       </div>
       <div className="m s11-sub">Betaflight · PX4 · OpenFront</div>
       <div className="fig s11-count">
-        3<small> / 5</small>
+        4<small> / 5</small>
       </div>
       <div className="m s11-count-k">Pull requests merged</div>
       <svg className="s11-svg" viewBox="0 0 1920 1080">
@@ -299,7 +289,6 @@ export function ShipShot({
             r={11}
           />
         ))}
-        <circle className="s11-open s11-dot3" cx={1560} cy={780} r={11} />
         <g className="s11-x s11-dot4">
           <path d="M1789 489 L1811 511 M1811 489 L1789 511" />
         </g>

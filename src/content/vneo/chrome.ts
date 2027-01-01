@@ -53,6 +53,6 @@ export const vneoChrome = {
       { label: 'Topics', href: '/topics' },
       { label: 'About', href: '/about' },
     ],
-    copyright: `© 2026 ${siteConfig.name} · ${siteConfig.location}`,
+    copyright: `© 2027 ${siteConfig.name} · ${siteConfig.location}`,
   },
 }

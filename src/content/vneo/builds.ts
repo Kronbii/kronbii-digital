@@ -177,7 +177,7 @@ const entries: Entry[] = [
     at: '66% 50%',
     line: 'Bug fixes merged into Betaflight, the firmware that flies FPV drones, and OpenFront.',
     groups: ['open'],
-    figure: { big: '3 fixes', small: 'merged by the maintainers' },
+    figure: { big: '4 fixes', small: 'merged by the maintainers' },
   },
   {
     slug: 'easypid-arduino-library',

@@ -102,7 +102,7 @@ export const reel = (
       id: 'ship',
       tab: 'Ship',
       slug: 'upstream-open-source-contributions',
-      line: 'Fixes sent to the open-source projects themselves: three merged by their maintainers.',
+      line: 'Fixes sent to the open-source projects themselves: four merged by their maintainers.',
     },
   ] as const
 ).map((r) => {

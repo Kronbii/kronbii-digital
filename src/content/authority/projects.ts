@@ -2379,7 +2379,7 @@ export const projects: ProjectRecord[] = [
         src: '/images/authority/upstream/betaflight-15705.jpg',
         step: 'Betaflight #15705 — short die reads in W25M flash',
         alt: 'GitHub page of Betaflight pull request #15705, “honour short die reads in w25m_readBytes”, open with approvals from blckmn, haslinghuis, and nerdCopter.',
-        caption: 'Betaflight #15705, approved by three maintainers and waiting to merge.',
+        caption: 'Betaflight #15705 with its three approvals, before it was merged on 29 October 2026.',
       },
       {
         src: '/images/authority/upstream/openfront-4868.jpg',
@@ -2393,7 +2393,7 @@ export const projects: ProjectRecord[] = [
       problem:
         'Flight-controller firmware and estimators fail in narrow, hardware-dependent ways: a debug channel that two drivers write with different meanings, a flash read that silently returns short, a height fusion path that never refreshes its timeout. The same discipline applies to a browser game HUD that a mobile browser can zoom into a stuck state.',
       how: 'I read the code path until the mechanism is explicit, reproduce or reason through the fault, change the smallest surface that removes it, add a regression test where the project has a test harness, and write the pull request so a maintainer can check the reasoning without re-deriving it.',
-      role: 'I wrote each pull request. Betaflight #15706, OpenFront #4868, and OpenFront #4985 were merged by the maintainers; Betaflight #15705 is approved by three maintainers and waiting to merge; PX4 #28286 was closed as a duplicate of #28283, which applies the same fix and was merged.',
+      role: 'I wrote each pull request. Betaflight #15706 and #15705, and OpenFront #4868 and #4985, were merged by the maintainers; PX4 #28286 was closed as a duplicate of #28283, which applies the same fix and was merged.',
     },
     stages: [
       {
@@ -2406,7 +2406,7 @@ export const projects: ProjectRecord[] = [
         step: '02',
         title: 'Betaflight #15705 — short die reads in W25M flash',
         detail:
-          'The W25M wrapper split reads at die boundaries but assumed the die driver returned the full requested length. The W25N01G die driver clamps each transfer to a NAND page, so multi-page reads left the tail of the buffer unfilled while reporting success. The fix honours the returned count. Approved by three Betaflight maintainers and waiting to merge, as of 23 October 2026; 1 file, +16/−15.',
+          'The W25M wrapper split reads at die boundaries but assumed the die driver returned the full requested length. The W25N01G die driver clamps each transfer to a NAND page, so multi-page reads left the tail of the buffer unfilled while reporting success. The fix honours the returned count. Approved by three Betaflight maintainers and merged 2026-10-29; 1 file, +16/−15.',
       },
       {
         step: '03',
@@ -2425,9 +2425,10 @@ export const projects: ProjectRecord[] = [
       {
         label: 'Pull requests',
         value: '5',
-        context: 'three merged, one approved and waiting, one closed as a duplicate of a merged fix',
+        context: 'four merged, one closed as a duplicate of a merged fix',
       },
       { label: 'Betaflight #15706', value: 'merged', context: '2026-09-16' },
+      { label: 'Betaflight #15705', value: 'merged', context: '2026-10-29' },
       { label: 'OpenFront #4868', value: 'merged', context: '2026-08-07' },
       { label: 'OpenFront #4985', value: 'merged', context: '2026-08-13' },
       {

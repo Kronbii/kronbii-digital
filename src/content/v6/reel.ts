@@ -72,7 +72,7 @@ export const shotAlt: Record<ShotId, string> = {
   tune: 'A simulated step response settling as the damping rises, beside the easyPID library’s name and features.',
   trace:
     'A crack mask scanned in and thinned to a one-pixel skeleton, its ends and junctions marked and a break bridged, then each centreline redrawn and coloured by the crack’s width, exporting CSV, JSON and GeoJSON.',
-  ship: 'A git graph of five upstream pull requests: three merge into main, one stays open, one is closed.',
+  ship: 'A git graph of five upstream pull requests: four merge into main, one is closed.',
 }
 
 /** The source a visitor most likely wants: a live demo, else the code. */
